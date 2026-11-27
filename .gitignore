@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtuelle Umgebungen
+venv/
+.venv/
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Lokale Konfiguration und Geheimnisse
+.env
+*.local.*
+*.key
+*.pem
+
+# Editor und System
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log

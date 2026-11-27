@@ -1,0 +1,13 @@
+=== Variante A (fällige Arbeit rückgängig) → erwartet: test_datei_in_wartezeit ROT ===
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_waechter.py::test_datei_in_wartezeit_kein_fehlalarm
+1 failed in 22.85s
+=== Variante B (Uhr ab Arbeitsbeginn rückgängig) → erwartet: Ruhephase-Tests ROT ===
+FAILED acceptance/test_abnahme_waechter.py::test_neue_datei_nach_ruhephase_kein_fehlalarm
+FAILED acceptance/test_abnahme_waechter.py::test_mehrere_neue_dateien_nach_ruhephase_kein_fehlalarm
+2 failed in 21.79s
+=== Variante C (Lebenszeichen beim Zurückstellen rückgängig) → erwartet: test_datei_die_laenger_geschrieben_wird ROT ===
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_waechter.py::test_datei_die_laenger_geschrieben_wird_kein_fehlalarm
+1 failed in 15.40s
+=== FERTIG ===

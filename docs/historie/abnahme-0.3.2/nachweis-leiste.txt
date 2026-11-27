@@ -1,0 +1,175 @@
+Nachweis Leistenmenü 0.3.2 – GTK3-Prozess (python -m crosswalk.gui.tray, echtes main() mit Sprachaktivierung)
+Umgebung: Xvfb + D-Bus-Sitzung, GTK 3.24. AyatanaAppIndicator3
+ist in der Prüfumgebung nicht installiert; der Anzeige-Host ist
+eine Attrappe, die Icon-Pfad und Tooltip mitschreibt. Menü,
+Beschriftungen, Statuszeile und Tooltip kommen aus dem echten
+Code. Nachweis je Sprache: Knopf „Jetzt sichern" (bzw.
+Übersetzung), Zustand „Sicherung läuft" in Zeile und Tooltip,
+Einzahl/Mehrzahl bei ausstehenden Dateien und der Wechsel
+Pausieren ↔ Fortsetzen.
+########## Sprache: de ##########
+== MENUE ==
+Crosswalk: Starte …
+Crosswalk öffnen
+Wiederherstellung öffnen
+Protokoll anzeigen
+Jetzt sichern
+Pausieren
+Hilfe
+    Dokumentation öffnen
+    Änderungsprotokoll
+    Über Crosswalk
+Beenden
+== STATUS zustand='Alles aktuell' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk: Alles aktuell
+tooltip: Alles aktuell
+pause:   Pausieren
+== STATUS zustand='Sicherung läuft' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk: Sicherung läuft
+tooltip: Sicherung läuft
+pause:   Pausieren
+== STATUS zustand='Sicherung läuft' ausstehend=3 pausiert=False ==
+zeile:   Crosswalk: 3 Dateien ausstehend
+tooltip: Sicherung läuft
+pause:   Pausieren
+== STATUS zustand='Sicherung läuft' ausstehend=1 pausiert=True ==
+zeile:   Crosswalk: 1 Datei ausstehend
+tooltip: Sicherung läuft
+pause:   Fortsetzen
+== STATUS zustand='Die Sicherung ist pausiert.' ausstehend=0 pausiert=True ==
+zeile:   Crosswalk: Die Sicherung ist pausiert.
+tooltip: Die Sicherung ist pausiert.
+pause:   Fortsetzen
+  [OK] Knopf im Menü: Jetzt sichern
+  [OK] Statuszeile laufend: Crosswalk: Sicherung läuft
+  [OK] Tooltip laufend: Sicherung läuft
+  [OK] Statuszeile 3 ausstehend: Crosswalk: 3 Dateien ausstehend
+  [OK] Einzahl ausstehend: Crosswalk: 1 Datei ausstehend
+  [OK] Pause/Fortsetzen-Umschaltung sichtbar: Fortsetzen
+  [OK] Statuszeile pausiert: Crosswalk: Die Sicherung ist pausiert.
+  [OK] Pause-Label pausiert: Fortsetzen
+########## Sprache: en ##########
+== MENUE ==
+Crosswalk: Starting …
+Open Crosswalk
+Open restore
+Show log
+Back up now
+Pause
+Help
+    Open documentation
+    Changelog
+    About Crosswalk
+Quit
+== STATUS zustand='Alles aktuell' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk: All up to date
+tooltip: All up to date
+pause:   Pause
+== STATUS zustand='Sicherung läuft' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk: Backup in progress
+tooltip: Backup in progress
+pause:   Pause
+== STATUS zustand='Sicherung läuft' ausstehend=3 pausiert=False ==
+zeile:   Crosswalk: 3 files pending
+tooltip: Backup in progress
+pause:   Pause
+== STATUS zustand='Sicherung läuft' ausstehend=1 pausiert=True ==
+zeile:   Crosswalk: 1 file pending
+tooltip: Backup in progress
+pause:   Resume
+== STATUS zustand='Die Sicherung ist pausiert.' ausstehend=0 pausiert=True ==
+zeile:   Crosswalk: The backup is paused.
+tooltip: The backup is paused.
+pause:   Resume
+  [OK] Knopf im Menü: Back up now
+  [OK] Statuszeile laufend: Crosswalk: Backup in progress
+  [OK] Tooltip laufend: Backup in progress
+  [OK] Statuszeile 3 ausstehend: Crosswalk: 3 files pending
+  [OK] Einzahl ausstehend: Crosswalk: 1 file pending
+  [OK] Pause/Fortsetzen-Umschaltung sichtbar: Resume
+  [OK] Statuszeile pausiert: Crosswalk: The backup is paused.
+  [OK] Pause-Label pausiert: Resume
+########## Sprache: fr ##########
+== MENUE ==
+Crosswalk : Démarrage …
+Ouvrir Crosswalk
+Ouvrir la restauration
+Afficher le journal
+Sauvegarder maintenant
+Mettre en pause
+Aide
+    Ouvrir la documentation
+    Journal des modifications
+    À propos de Crosswalk
+Quitter
+== STATUS zustand='Alles aktuell' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk : Tout est à jour
+tooltip: Tout est à jour
+pause:   Mettre en pause
+== STATUS zustand='Sicherung läuft' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk : Sauvegarde en cours
+tooltip: Sauvegarde en cours
+pause:   Mettre en pause
+== STATUS zustand='Sicherung läuft' ausstehend=3 pausiert=False ==
+zeile:   Crosswalk : 3 fichiers en attente
+tooltip: Sauvegarde en cours
+pause:   Mettre en pause
+== STATUS zustand='Sicherung läuft' ausstehend=1 pausiert=True ==
+zeile:   Crosswalk : 1 fichier en attente
+tooltip: Sauvegarde en cours
+pause:   Reprendre
+== STATUS zustand='Die Sicherung ist pausiert.' ausstehend=0 pausiert=True ==
+zeile:   Crosswalk : La sauvegarde est en pause.
+tooltip: La sauvegarde est en pause.
+pause:   Reprendre
+  [OK] Knopf im Menü: Sauvegarder maintenant
+  [OK] Statuszeile laufend: Crosswalk : Sauvegarde en cours
+  [OK] Tooltip laufend: Sauvegarde en cours
+  [OK] Statuszeile 3 ausstehend: Crosswalk : 3 fichiers en attente
+  [OK] Einzahl ausstehend: Crosswalk : 1 fichier en attente
+  [OK] Pause/Fortsetzen-Umschaltung sichtbar: Reprendre
+  [OK] Statuszeile pausiert: Crosswalk : La sauvegarde est en pause.
+  [OK] Pause-Label pausiert: Reprendre
+########## Sprache: es ##########
+== MENUE ==
+Crosswalk: Iniciando …
+Abrir Crosswalk
+Abrir la restauración
+Mostrar el registro
+Hacer copia ahora
+Pausar
+Ayuda
+    Abrir la documentación
+    Registro de cambios
+    Acerca de Crosswalk
+Salir
+== STATUS zustand='Alles aktuell' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk: Todo actualizado
+tooltip: Todo actualizado
+pause:   Pausar
+== STATUS zustand='Sicherung läuft' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk: Copia de seguridad en curso
+tooltip: Copia de seguridad en curso
+pause:   Pausar
+== STATUS zustand='Sicherung läuft' ausstehend=3 pausiert=False ==
+zeile:   Crosswalk: 3 archivos pendientes
+tooltip: Copia de seguridad en curso
+pause:   Pausar
+== STATUS zustand='Sicherung läuft' ausstehend=1 pausiert=True ==
+zeile:   Crosswalk: 1 archivo pendiente
+tooltip: Copia de seguridad en curso
+pause:   Reanudar
+== STATUS zustand='Die Sicherung ist pausiert.' ausstehend=0 pausiert=True ==
+zeile:   Crosswalk: La copia de seguridad está en pausa.
+tooltip: La copia de seguridad está en pausa.
+pause:   Reanudar
+  [OK] Knopf im Menü: Hacer copia ahora
+  [OK] Statuszeile laufend: Crosswalk: Copia de seguridad en curso
+  [OK] Tooltip laufend: Copia de seguridad en curso
+  [OK] Statuszeile 3 ausstehend: Crosswalk: 3 archivos pendientes
+  [OK] Einzahl ausstehend: Crosswalk: 1 archivo pendiente
+  [OK] Pause/Fortsetzen-Umschaltung sichtbar: Reanudar
+  [OK] Statuszeile pausiert: Crosswalk: La copia de seguridad está en pausa.
+  [OK] Pause-Label pausiert: Reanudar
+
+ERGEBNIS: 32/32 OK – ALLE SPRACHEN OK

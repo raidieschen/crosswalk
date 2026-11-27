@@ -1,0 +1,515 @@
+F.FFFF.F................................................................ [ 23%]
+....................................FF.........FF..FFFFFF.F..FF..FF..... [ 46%]
+........................................................................ [ 69%]
+...................FFFFFF............................................... [ 92%]
+.........................                                                [100%]
+=================================== FAILURES ===================================
+_______________________ test_versionsnummer_ist_die_neue _______________________
+
+    def test_versionsnummer_ist_die_neue():
+>       assert crosswalk.__version__ == VERSION, (
+            f"__version__ ist {crosswalk.__version__}, erwartet {VERSION}")
+E       AssertionError: __version__ ist 0.3.6, erwartet 0.3.7
+E       assert '0.3.6' == '0.3.7'
+E         
+E         - 0.3.7
+E         ?     ^
+E         + 0.3.6
+E         ?     ^
+
+acceptance/test_abnahme_basis.py:38: AssertionError
+______________________ test_version_aus_der_kommandozeile ______________________
+
+    def test_version_aus_der_kommandozeile():
+        import subprocess
+        import sys
+        aus = subprocess.run(
+            [sys.executable, "-m", "crosswalk", "--version"],
+            cwd=WURZEL, capture_output=True, text=True, timeout=60,
+        )
+>       assert aus.stdout.strip() == f"Crosswalk {VERSION}", (
+            f"--version liefert „{aus.stdout.strip() or aus.stderr.strip()}“")
+E       AssertionError: --version liefert „Crosswalk 0.3.6“
+E       assert 'Crosswalk 0.3.6' == 'Crosswalk 0.3.7'
+E         
+E         - Crosswalk 0.3.7
+E         ?               ^
+E         + Crosswalk 0.3.6
+E         ?               ^
+
+acceptance/test_abnahme_basis.py:54: AssertionError
+________________________ test_changelog_ist_fortlaufend ________________________
+
+    def test_changelog_ist_fortlaufend():
+        """Jede Version genau einmal, neueste oben, streng absteigend –
+        und der Vorgänger steht direkt darunter (keine Lieferung ohne
+        eigenen Eintrag, keine Lücke, keine Nummer doppelt)."""
+        text = _text("CHANGELOG.md")
+        nummern = re.findall(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+        assert len(nummern) == len(set(nummern)), (
+            f"Versionsnummer mehrfach im CHANGELOG: {nummern}")
+        assert nummern == sorted(nummern, key=_v, reverse=True), (
+            f"CHANGELOG nicht absteigend sortiert: {nummern}")
+>       assert nummern[:2] == [VERSION, VORGAENGER], (
+            f"Erwartet {VERSION}, darunter {VORGAENGER} – vorhanden: {nummern[:2]}")
+E       AssertionError: Erwartet 0.3.7, darunter 0.3.6 – vorhanden: ['0.3.6', '0.3.5']
+E       assert ['0.3.6', '0.3.5'] == ['0.3.7', '0.3.6']
+E         
+E         At index 0 diff: '0.3.6' != '0.3.7'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:68: AssertionError
+______________________ test_abnahmeprotokoll_zur_version _______________________
+
+    def test_abnahmeprotokoll_zur_version():
+        docs = WURZEL / "docs"
+        aktuell = sorted(p.name for p in docs.glob("ABNAHMEPROTOKOLL-*.md"))
+>       assert aktuell == [f"ABNAHMEPROTOKOLL-{VERSION}.md"], (
+            f"In docs/ gehört genau das Protokoll zu {VERSION}, "
+            f"ältere nach docs/historie/ – vorhanden: {aktuell}")
+E       AssertionError: In docs/ gehört genau das Protokoll zu 0.3.7, ältere nach docs/historie/ – vorhanden: ['ABNAHMEPROTOKOLL-0.3.6.md']
+E       assert ['ABNAHMEPROTOKOLL-0.3.6.md'] == ['ABNAHMEPROTOKOLL-0.3.7.md']
+E         
+E         At index 0 diff: 'ABNAHMEPROTOKOLL-0.3.6.md' != 'ABNAHMEPROTOKOLL-0.3.7.md'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:75: AssertionError
+_________________ test_changelog_beginnt_mit_der_basisversion __________________
+
+    def test_changelog_beginnt_mit_der_basisversion():
+        text = _text("CHANGELOG.md")
+        erste = re.search(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+>       assert erste and erste.group(1) == VERSION, "Oberster CHANGELOG-Eintrag ist nicht " + VERSION
+E       AssertionError: Oberster CHANGELOG-Eintrag ist nicht 0.3.7
+E       assert (<re.Match object; span=(527, 535), match='## 0.3.6'> and '0.3.6' == '0.3.7'
+E         
+E         - 0.3.7
+E         ?     ^
+E         + 0.3.6
+E         ?     ^)
+
+acceptance/test_abnahme_basis.py:87: AssertionError
+___________________ test_anwender_dokumentation_ist_aktuell ____________________
+
+    def test_anwender_dokumentation_ist_aktuell():
+        dateien = ["README.md", "docs/KONFIGURATION.md", "docs/ARCHITEKTUR.md"]
+        for rel in dateien:
+            text = _text(rel)
+>           assert VERSION in text or rel != "README.md", f"README nennt die Version {VERSION} nicht"
+E           AssertionError: README nennt die Version 0.3.7 nicht
+E           assert ('0.3.7' in '# Crosswalk\n\n**Deine Dateien aufs Netzlaufwerk – automatisch, mit älteren Ständen und Papierkorb.**\n\nCrosswalk is...**Stefan Fehr**, © 2026. Mit KI-Unterstützung entwickelt:\nUmsetzung Kimi (Moonshot AI), Prüfung Claude (Anthropic).\n' or 'README.md' != 'README.md')
+
+acceptance/test_abnahme_basis.py:102: AssertionError
+________ test_installation_legt_keine_index_theme_an[xdg-icon-resource] ________
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-1/test_installation_legt_keine_i0/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...i0/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-1/test_installation_legt_keine_i0/aufrufe.log'))
+
+    def test_installation_legt_keine_index_theme_an(umgebung):
+        home, env, log = umgebung
+        _lauf("install.sh", env)
+        hicolor = _icons(home) / "hicolor"
+        assert not (hicolor / "index.theme").exists(), (
+            "install.sh hat ~/.local/share/icons/hicolor/index.theme angelegt")
+        vorhanden = [g for g in GROESSEN
+                     if (hicolor / f"{g}x{g}" / "apps" / f"{SYMBOL}.png").is_file()]
+>       assert 48 in vorhanden and len(vorhanden) >= 3, (
+            f"App-Icon fehlt in hicolor (vorhanden: {vorhanden})")
+E       AssertionError: App-Icon fehlt in hicolor (vorhanden: [])
+E       assert (48 in [])
+
+acceptance/test_abnahme_installation.py:208: AssertionError
+_________ test_installation_legt_keine_index_theme_an[ohne-xdg-utils] __________
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-1/test_installation_legt_keine_i1/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...i1/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-1/test_installation_legt_keine_i1/aufrufe.log'))
+
+    def test_installation_legt_keine_index_theme_an(umgebung):
+        home, env, log = umgebung
+        _lauf("install.sh", env)
+        hicolor = _icons(home) / "hicolor"
+        assert not (hicolor / "index.theme").exists(), (
+            "install.sh hat ~/.local/share/icons/hicolor/index.theme angelegt")
+        vorhanden = [g for g in GROESSEN
+                     if (hicolor / f"{g}x{g}" / "apps" / f"{SYMBOL}.png").is_file()]
+>       assert 48 in vorhanden and len(vorhanden) >= 3, (
+            f"App-Icon fehlt in hicolor (vorhanden: {vorhanden})")
+E       AssertionError: App-Icon fehlt in hicolor (vorhanden: [])
+E       assert (48 in [])
+
+acceptance/test_abnahme_installation.py:208: AssertionError
+__ test_c9_installation_echter_lauf_menueintrag_umbenannt[xdg-icon-resource] ___
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-1/test_c9_installation_echter_la0/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...a0/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-1/test_c9_installation_echter_la0/aufrufe.log'))
+
+    def test_c9_installation_echter_lauf_menueintrag_umbenannt(umgebung):
+        """Echter Lauf: Ein alter ``crosswalk.desktop`` aus früheren Versionen
+        verschwindet, der neue Eintrag heißt wie die Kennung (seit 0.3.7
+        ``de.f43.Crosswalk.desktop``) und trägt ``StartupWMClass``;
+        ``uninstall.sh`` entfernt ihn wieder."""
+        home, env, log = umgebung
+        apps = home / ".local/share/applications"
+        apps.mkdir(parents=True, exist_ok=True)
+        (apps / "crosswalk.desktop").write_text(
+            "[Desktop Entry]\nType=Application\nName=Crosswalk\n")
+        _lauf("install.sh", env)
+        assert not (apps / "crosswalk.desktop").exists(), (
+            "alter Menüeintrag crosswalk.desktop nach dem Update noch vorhanden")
+        neu = apps / MENUE
+>       assert neu.is_file(), "neuer Menüeintrag fehlt"
+E       AssertionError: neuer Menüeintrag fehlt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-kimi/pytest-1/test_c9_installation_echter_la0/home/.local/share/applications/de.f43.Crosswalk.desktop').is_file
+
+acceptance/test_abnahme_installation.py:304: AssertionError
+____ test_c9_installation_echter_lauf_menueintrag_umbenannt[ohne-xdg-utils] ____
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-1/test_c9_installation_echter_la1/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...a1/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-1/test_c9_installation_echter_la1/aufrufe.log'))
+
+    def test_c9_installation_echter_lauf_menueintrag_umbenannt(umgebung):
+        """Echter Lauf: Ein alter ``crosswalk.desktop`` aus früheren Versionen
+        verschwindet, der neue Eintrag heißt wie die Kennung (seit 0.3.7
+        ``de.f43.Crosswalk.desktop``) und trägt ``StartupWMClass``;
+        ``uninstall.sh`` entfernt ihn wieder."""
+        home, env, log = umgebung
+        apps = home / ".local/share/applications"
+        apps.mkdir(parents=True, exist_ok=True)
+        (apps / "crosswalk.desktop").write_text(
+            "[Desktop Entry]\nType=Application\nName=Crosswalk\n")
+        _lauf("install.sh", env)
+        assert not (apps / "crosswalk.desktop").exists(), (
+            "alter Menüeintrag crosswalk.desktop nach dem Update noch vorhanden")
+        neu = apps / MENUE
+>       assert neu.is_file(), "neuer Menüeintrag fehlt"
+E       AssertionError: neuer Menüeintrag fehlt
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-kimi/pytest-1/test_c9_installation_echter_la1/home/.local/share/applications/de.f43.Crosswalk.desktop').is_file
+
+acceptance/test_abnahme_installation.py:304: AssertionError
+__________________ test_kennung_der_anwendung_und_der_leiste ___________________
+
+    def test_kennung_der_anwendung_und_der_leiste():
+>       assert _konstante("crosswalk/gui/app.py", "APP_ID") == KENNUNG
+E       AssertionError: assert 'org.crosswalk.Crosswalk' == 'de.f43.Crosswalk'
+E         
+E         - de.f43.Crosswalk
+E         + org.crosswalk.Crosswalk
+
+acceptance/test_abnahme_kennung.py:69: AssertionError
+____________________ test_dbus_schnittstelle_und_objektpfad ____________________
+
+    def test_dbus_schnittstelle_und_objektpfad():
+        """Der Objektpfad muss zu dem passen, den GApplication aus der
+        Kennung ableitet – sonst erreicht die Leiste die Aktionen nicht."""
+>       assert _konstante("crosswalk/gui/app.py", "STATUS_IFACE") == STATUS
+E       AssertionError: assert 'org.crosswalk.Status' == 'de.f43.Crosswalk.Status'
+E         
+E         - de.f43.Crosswalk.Status
+E         + org.crosswalk.Status
+
+acceptance/test_abnahme_kennung.py:76: AssertionError
+______________ test_alte_kennung_kommt_im_programm_nicht_mehr_vor ______________
+
+    def test_alte_kennung_kommt_im_programm_nicht_mehr_vor():
+        funde = []
+        for p in sorted(PAKET.rglob("*.py")):
+            for nr, zeile in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                if "org.crosswalk" in zeile or "org/crosswalk" in zeile:
+                    funde.append(f"{p.relative_to(WURZEL)}:{nr}: {zeile.strip()}")
+>       assert not funde, "Alte Kennung im Programm:\n" + "\n".join(funde)
+E       AssertionError: Alte Kennung im Programm:
+E         crosswalk/gui/app.py:36: APP_ID = "org.crosswalk.Crosswalk"
+E         crosswalk/gui/app.py:37: STATUS_IFACE = "org.crosswalk.Status"
+E         crosswalk/gui/tray.py:9: - Aktionen: org.crosswalk.Crosswalk (GApplication-Aktionen, z. B.
+E         crosswalk/gui/tray.py:11: - Status: Signal „Changed“ auf Interface org.crosswalk.Status
+E         crosswalk/gui/tray.py:36: APP_ID = "org.crosswalk.Crosswalk"
+E         crosswalk/gui/tray.py:37: OBJECT_PATH = "/org/crosswalk/Crosswalk"
+E         crosswalk/gui/tray.py:38: STATUS_IFACE = "org.crosswalk.Status"
+E       assert not ['crosswalk/gui/app.py:36: APP_ID = "org.crosswalk.Crosswalk"', 'crosswalk/gui/app.py:37: STATUS_IFACE = "org.crosswal....py:36: APP_ID = "org.crosswalk.Crosswalk"', 'crosswalk/gui/tray.py:37: OBJECT_PATH = "/org/crosswalk/Crosswalk"', ...]
+
+acceptance/test_abnahme_kennung.py:88: AssertionError
+_____________ test_alte_kennung_in_den_skripten_nur_zum_aufraeumen _____________
+
+    def test_alte_kennung_in_den_skripten_nur_zum_aufraeumen():
+        """In install.sh/uninstall.sh darf die alte Kennung nur noch in
+        Zeilen stehen, die Altbestand entfernen (``rm -…``), und in
+        Kommentaren."""
+        funde = []
+        for skript in ("install.sh", "uninstall.sh"):
+            for nr, zeile in enumerate(_text(skript).splitlines(), 1):
+                z = zeile.strip()
+                if "org.crosswalk" not in z or z.startswith("#"):
+                    continue
+                if not re.search(r"\brm\s+-", z):
+                    funde.append(f"{skript}:{nr}: {z}")
+>       assert not funde, "Alte Kennung außerhalb von Aufräumzeilen:\n" + "\n".join(funde)
+E       AssertionError: Alte Kennung außerhalb von Aufräumzeilen:
+E         install.sh:267: cat > "$HOME/.local/share/applications/org.crosswalk.Crosswalk.desktop" <<EOF
+E         install.sh:281: StartupWMClass=org.crosswalk.Crosswalk
+E       assert not ['install.sh:267: cat > "$HOME/.local/share/applications/org.crosswalk.Crosswalk.desktop" <<EOF', 'install.sh:281: StartupWMClass=org.crosswalk.Crosswalk']
+
+acceptance/test_abnahme_kennung.py:103: AssertionError
+__________________________ test_symbolname_im_fenster __________________________
+
+    def test_symbolname_im_fenster():
+        """Fenster und Über-Fenster nutzen das Symbol unter dem neuen Namen."""
+        funde = []
+        for p in sorted((PAKET / "gui").glob("*.py")):
+            text = p.read_text(encoding="utf-8")
+            for m in re.finditer(r'icon_name\(\s*["\']crosswalk["\']', text):
+                funde.append(f"{p.name}: {m.group(0)}")
+>       assert not funde, f"Altes Symbol „crosswalk“ im Fenster: {funde}"
+E       AssertionError: Altes Symbol „crosswalk“ im Fenster: ['window.py: icon_name("crosswalk"', 'window.py: icon_name("crosswalk"']
+E       assert not ['window.py: icon_name("crosswalk"', 'window.py: icon_name("crosswalk"']
+
+acceptance/test_abnahme_kennung.py:113: AssertionError
+_________________ test_paket_liefert_symbole_unter_der_kennung _________________
+
+    def test_paket_liefert_symbole_unter_der_kennung():
+        vorhanden = [g for g in GROESSEN
+                     if (WURZEL / "icons" / "hicolor" / f"{g}x{g}" / "apps"
+                         / f"{KENNUNG}.png").is_file()]
+>       assert 48 in vorhanden and len(vorhanden) >= 3, (
+            f"Symbole {KENNUNG}.png im Paket: {vorhanden}")
+E       AssertionError: Symbole de.f43.Crosswalk.png im Paket: []
+E       assert (48 in [])
+
+acceptance/test_abnahme_kennung.py:122: AssertionError
+___________ test_autostart_einschalten_schreibt_neu_und_entfernt_alt ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-1/test_autostart_einschalten_sch0')
+
+    def test_autostart_einschalten_schreibt_neu_und_entfernt_alt(tmp_path):
+        home = tmp_path / "home"
+        _alter_autostart(home)
+        aus = _autostart(home, "autostart.enable()")
+>       assert aus["dateien"] == sorted([f"{KENNUNG}.desktop", "fremd.desktop"]), (
+            f"Autostart-Ordner nach enable(): {aus['dateien']}")
+E       AssertionError: Autostart-Ordner nach enable(): ['crosswalk.desktop', 'fremd.desktop']
+E       assert ['crosswalk.d...remd.desktop'] == ['de.f43.Cros...remd.desktop']
+E         
+E         At index 0 diff: 'crosswalk.desktop' != 'de.f43.Crosswalk.desktop'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_kennung.py:188: AssertionError
+________ test_umzug_hinterlaesst_nur_neue_eintraege[xdg-icon-resource] _________
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-1/test_umzug_hinterlaesst_nur_ne0/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...e0/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-1/test_umzug_hinterlaesst_nur_ne0/aufrufe.log'))
+
+    def test_umzug_hinterlaesst_nur_neue_eintraege(umgebung):
+        home, env, log = umgebung
+        _altbestand(home)
+        _lauf("install.sh", env)
+        e = _eigene(home)
+>       assert e["apps"] == sorted([f"{KENNUNG}.desktop", "fremd.desktop"]), (
+            f"Menüeinträge nach dem Umzug: {e['apps']}")
+E       AssertionError: Menüeinträge nach dem Umzug: ['fremd.desktop', 'org.crosswalk.Crosswalk.desktop']
+E       assert ['fremd.deskt...walk.desktop'] == ['de.f43.Cros...remd.desktop']
+E         
+E         At index 0 diff: 'fremd.desktop' != 'de.f43.Crosswalk.desktop'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_kennung.py:262: AssertionError
+__________ test_umzug_hinterlaesst_nur_neue_eintraege[ohne-xdg-utils] __________
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-1/test_umzug_hinterlaesst_nur_ne1/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...e1/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-1/test_umzug_hinterlaesst_nur_ne1/aufrufe.log'))
+
+    def test_umzug_hinterlaesst_nur_neue_eintraege(umgebung):
+        home, env, log = umgebung
+        _altbestand(home)
+        _lauf("install.sh", env)
+        e = _eigene(home)
+>       assert e["apps"] == sorted([f"{KENNUNG}.desktop", "fremd.desktop"]), (
+            f"Menüeinträge nach dem Umzug: {e['apps']}")
+E       AssertionError: Menüeinträge nach dem Umzug: ['fremd.desktop', 'org.crosswalk.Crosswalk.desktop']
+E       assert ['fremd.deskt...walk.desktop'] == ['de.f43.Cros...remd.desktop']
+E         
+E         At index 0 diff: 'fremd.desktop' != 'de.f43.Crosswalk.desktop'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_kennung.py:262: AssertionError
+___ test_umzug_beendet_laufende_instanz_vor_dem_kopieren[xdg-icon-resource] ____
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-1/test_umzug_beendet_laufende_in0/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...n0/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-1/test_umzug_beendet_laufende_in0/aufrufe.log'))
+
+    def test_umzug_beendet_laufende_instanz_vor_dem_kopieren(umgebung):
+        """Der Platzhalter für ``pkill`` schreibt mit, ob der alte
+        Programmordner beim Aufruf noch unberührt war. Mindestens ein
+        Aufruf vor dem Anfassen muss Hauptanwendung und Leiste treffen."""
+        home, env, log = umgebung
+        _altbestand(home)
+        stub = home.parent / "stub-bin" / "pkill"
+        init = home / ".local/share/crosswalk/app/crosswalk/__init__.py"
+        stub.write_text(textwrap.dedent(f"""\
+            #!/bin/sh
+            if grep -q ALTBESTAND "{init}" 2>/dev/null; then stand=VORHER; else stand=NACHHER; fi
+            muster=""
+            for a in "$@"; do case "$a" in -*) ;; *) muster="$a";; esac; done
+            printf 'PKILL %s\\t%s\\n' "$stand" "$muster" >> "{log}"
+            exit 1
+            """))
+        stub.chmod(stub.stat().st_mode | stat.S_IXUSR)
+        _lauf("install.sh", env)
+        aufrufe = [z.split("\t", 1) for z in log.read_text().splitlines()
+                   if z.startswith("PKILL ")]
+        vorher = [m for stand, m in aufrufe if stand == "PKILL VORHER"]
+>       assert vorher, (f"install.sh beendet keine laufende Instanz, bevor es den "
+                        f"Programmordner anfasst (pkill-Aufrufe: {aufrufe})")
+E       AssertionError: install.sh beendet keine laufende Instanz, bevor es den Programmordner anfasst (pkill-Aufrufe: [])
+E       assert []
+
+acceptance/test_abnahme_kennung.py:304: AssertionError
+_____ test_umzug_beendet_laufende_instanz_vor_dem_kopieren[ohne-xdg-utils] _____
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-1/test_umzug_beendet_laufende_in1/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...n1/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-1/test_umzug_beendet_laufende_in1/aufrufe.log'))
+
+    def test_umzug_beendet_laufende_instanz_vor_dem_kopieren(umgebung):
+        """Der Platzhalter für ``pkill`` schreibt mit, ob der alte
+        Programmordner beim Aufruf noch unberührt war. Mindestens ein
+        Aufruf vor dem Anfassen muss Hauptanwendung und Leiste treffen."""
+        home, env, log = umgebung
+        _altbestand(home)
+        stub = home.parent / "stub-bin" / "pkill"
+        init = home / ".local/share/crosswalk/app/crosswalk/__init__.py"
+        stub.write_text(textwrap.dedent(f"""\
+            #!/bin/sh
+            if grep -q ALTBESTAND "{init}" 2>/dev/null; then stand=VORHER; else stand=NACHHER; fi
+            muster=""
+            for a in "$@"; do case "$a" in -*) ;; *) muster="$a";; esac; done
+            printf 'PKILL %s\\t%s\\n' "$stand" "$muster" >> "{log}"
+            exit 1
+            """))
+        stub.chmod(stub.stat().st_mode | stat.S_IXUSR)
+        _lauf("install.sh", env)
+        aufrufe = [z.split("\t", 1) for z in log.read_text().splitlines()
+                   if z.startswith("PKILL ")]
+        vorher = [m for stand, m in aufrufe if stand == "PKILL VORHER"]
+>       assert vorher, (f"install.sh beendet keine laufende Instanz, bevor es den "
+                        f"Programmordner anfasst (pkill-Aufrufe: {aufrufe})")
+E       AssertionError: install.sh beendet keine laufende Instanz, bevor es den Programmordner anfasst (pkill-Aufrufe: [])
+E       assert []
+
+acceptance/test_abnahme_kennung.py:304: AssertionError
+______________ test_menueintrag_heisst_wie_die_anwendungskennung _______________
+
+    def test_menueintrag_heisst_wie_die_anwendungskennung():
+>       _menueintrag()
+
+acceptance/test_abnahme_taskleiste.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _menueintrag() -> configparser.ConfigParser:
+        docs = _heredocs(_text("install.sh"))
+        treffer = [z for z in docs if z.endswith(NEU)]
+>       assert treffer, (
+            f"install.sh schreibt keinen Menüeintrag ~/{NEU} "
+            f"(gefunden: {sorted(docs)})")
+E       AssertionError: install.sh schreibt keinen Menüeintrag ~/.local/share/applications/de.f43.Crosswalk.desktop (gefunden: ['$BIN_DIR/crosswalk', '$HOME/.config/autostart/crosswalk.desktop', '$HOME/.local/share/applications/org.crosswalk.Crosswalk.desktop'])
+E       assert []
+
+acceptance/test_abnahme_taskleiste.py:57: AssertionError
+__________________ test_menueintrag_ordnet_auch_unter_x11_zu ___________________
+
+    def test_menueintrag_ordnet_auch_unter_x11_zu():
+>       eintrag = _menueintrag()["Desktop Entry"]
+                  ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_taskleiste.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _menueintrag() -> configparser.ConfigParser:
+        docs = _heredocs(_text("install.sh"))
+        treffer = [z for z in docs if z.endswith(NEU)]
+>       assert treffer, (
+            f"install.sh schreibt keinen Menüeintrag ~/{NEU} "
+            f"(gefunden: {sorted(docs)})")
+E       AssertionError: install.sh schreibt keinen Menüeintrag ~/.local/share/applications/de.f43.Crosswalk.desktop (gefunden: ['$BIN_DIR/crosswalk', '$HOME/.config/autostart/crosswalk.desktop', '$HOME/.local/share/applications/org.crosswalk.Crosswalk.desktop'])
+E       assert []
+
+acceptance/test_abnahme_taskleiste.py:57: AssertionError
+___________________ test_menueintrag_name_symbol_und_aufruf ____________________
+
+    def test_menueintrag_name_symbol_und_aufruf():
+>       eintrag = _menueintrag()["Desktop Entry"]
+                  ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_taskleiste.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _menueintrag() -> configparser.ConfigParser:
+        docs = _heredocs(_text("install.sh"))
+        treffer = [z for z in docs if z.endswith(NEU)]
+>       assert treffer, (
+            f"install.sh schreibt keinen Menüeintrag ~/{NEU} "
+            f"(gefunden: {sorted(docs)})")
+E       AssertionError: install.sh schreibt keinen Menüeintrag ~/.local/share/applications/de.f43.Crosswalk.desktop (gefunden: ['$BIN_DIR/crosswalk', '$HOME/.config/autostart/crosswalk.desktop', '$HOME/.local/share/applications/org.crosswalk.Crosswalk.desktop'])
+E       assert []
+
+acceptance/test_abnahme_taskleiste.py:57: AssertionError
+________________ test_install_entfernt_die_alten_menueintraege _________________
+
+    def test_install_entfernt_die_alten_menueintraege():
+        """Sonst stehen nach dem Update zwei Einträge im Menü."""
+        text = _text("install.sh")
+        for alt in ALTE:
+>           assert re.search(r'rm\s+-f[^\n]*' + re.escape(alt), text), (
+                f"install.sh entfernt ~/{alt} nicht")
+E           AssertionError: install.sh entfernt ~/.local/share/applications/org.crosswalk.Crosswalk.desktop nicht
+E           assert None
+E            +  where None = <function search at 0x7f2db1f64f40>(('rm\\s+-f[^\\n]*' + '\\.local/share/applications/org\\.crosswalk\\.Crosswalk\\.desktop'), '#!/usr/bin/env bash\n# Crosswalk-Installation für ZorinOS (und andere Ubuntu-basierte Systeme).\n# Seit 2.0: native G...läuft nach der nächsten Anmeldung automatisch"\necho "    • Einrichten: Reiter „Ordner“ → Quelle und Ziel eintragen"\n')
+E            +    where <function search at 0x7f2db1f64f40> = re.search
+E            +    and   '\\.local/share/applications/org\\.crosswalk\\.Crosswalk\\.desktop' = <function escape at 0x7f2db1f654e0>('.local/share/applications/org.crosswalk.Crosswalk.desktop')
+E            +      where <function escape at 0x7f2db1f654e0> = re.escape
+
+acceptance/test_abnahme_taskleiste.py:92: AssertionError
+________________ test_uninstall_entfernt_alte_und_neuen_eintrag ________________
+
+    def test_uninstall_entfernt_alte_und_neuen_eintrag():
+        text = _text("uninstall.sh")
+>       assert NEU in text, f"uninstall.sh entfernt ~/{NEU} nicht"
+E       AssertionError: uninstall.sh entfernt ~/.local/share/applications/de.f43.Crosswalk.desktop nicht
+E       assert '.local/share/applications/de.f43.Crosswalk.desktop' in '#!/usr/bin/env bash\n# Crosswalk entfernen. Konfiguration und Logs bleiben erhalten,\n# damit bei einer Neuinstallati...local/share/crosswalk"\necho "    Deine Daten auf der Synology (inkl. Versionen & Papierkorb) bleiben unangetastet."\n'
+
+acceptance/test_abnahme_taskleiste.py:100: AssertionError
+_________ test_kennungen_im_code_stimmen_mit_dem_menueintrag_ueberein __________
+
+    def test_kennungen_im_code_stimmen_mit_dem_menueintrag_ueberein():
+        """Fenster (gui/app.py) und Leistensymbol (gui/tray.py) melden sich
+        mit derselben Kennung, nach der der Menüeintrag benannt ist."""
+>       assert _kennung_in("crosswalk/gui/app.py") == KENNUNG
+E       AssertionError: assert 'org.crosswalk.Crosswalk' == 'de.f43.Crosswalk'
+E         
+E         - de.f43.Crosswalk
+E         + org.crosswalk.Crosswalk
+
+acceptance/test_abnahme_taskleiste.py:108: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_basis.py::test_versionsnummer_ist_die_neue - A...
+FAILED acceptance/test_abnahme_basis.py::test_version_aus_der_kommandozeile
+FAILED acceptance/test_abnahme_basis.py::test_changelog_ist_fortlaufend - Ass...
+FAILED acceptance/test_abnahme_basis.py::test_abnahmeprotokoll_zur_version - ...
+FAILED acceptance/test_abnahme_basis.py::test_changelog_beginnt_mit_der_basisversion
+FAILED acceptance/test_abnahme_basis.py::test_anwender_dokumentation_ist_aktuell
+FAILED acceptance/test_abnahme_installation.py::test_installation_legt_keine_index_theme_an[xdg-icon-resource]
+FAILED acceptance/test_abnahme_installation.py::test_installation_legt_keine_index_theme_an[ohne-xdg-utils]
+FAILED acceptance/test_abnahme_installation.py::test_c9_installation_echter_lauf_menueintrag_umbenannt[xdg-icon-resource]
+FAILED acceptance/test_abnahme_installation.py::test_c9_installation_echter_lauf_menueintrag_umbenannt[ohne-xdg-utils]
+FAILED acceptance/test_abnahme_kennung.py::test_kennung_der_anwendung_und_der_leiste
+FAILED acceptance/test_abnahme_kennung.py::test_dbus_schnittstelle_und_objektpfad
+FAILED acceptance/test_abnahme_kennung.py::test_alte_kennung_kommt_im_programm_nicht_mehr_vor
+FAILED acceptance/test_abnahme_kennung.py::test_alte_kennung_in_den_skripten_nur_zum_aufraeumen
+FAILED acceptance/test_abnahme_kennung.py::test_symbolname_im_fenster - Asser...
+FAILED acceptance/test_abnahme_kennung.py::test_paket_liefert_symbole_unter_der_kennung
+FAILED acceptance/test_abnahme_kennung.py::test_autostart_einschalten_schreibt_neu_und_entfernt_alt
+FAILED acceptance/test_abnahme_kennung.py::test_umzug_hinterlaesst_nur_neue_eintraege[xdg-icon-resource]
+FAILED acceptance/test_abnahme_kennung.py::test_umzug_hinterlaesst_nur_neue_eintraege[ohne-xdg-utils]
+FAILED acceptance/test_abnahme_kennung.py::test_umzug_beendet_laufende_instanz_vor_dem_kopieren[xdg-icon-resource]
+FAILED acceptance/test_abnahme_kennung.py::test_umzug_beendet_laufende_instanz_vor_dem_kopieren[ohne-xdg-utils]
+FAILED acceptance/test_abnahme_taskleiste.py::test_menueintrag_heisst_wie_die_anwendungskennung
+FAILED acceptance/test_abnahme_taskleiste.py::test_menueintrag_ordnet_auch_unter_x11_zu
+FAILED acceptance/test_abnahme_taskleiste.py::test_menueintrag_name_symbol_und_aufruf
+FAILED acceptance/test_abnahme_taskleiste.py::test_install_entfernt_die_alten_menueintraege
+FAILED acceptance/test_abnahme_taskleiste.py::test_uninstall_entfernt_alte_und_neuen_eintrag
+FAILED acceptance/test_abnahme_taskleiste.py::test_kennungen_im_code_stimmen_mit_dem_menueintrag_ueberein
+27 failed, 286 passed in 443.44s (0:07:23)
+EXIT:1

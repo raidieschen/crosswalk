@@ -1,0 +1,16 @@
+# Crosswalk 2.0 – Laufzeit-Abhängigkeiten
+#
+# Die GUI kommt seit 2.0 aus Systempaketen (GTK4 + libadwaita), NICHT aus pip:
+#   sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 \
+#       gir1.2-ayatanaappindicator3-0.1 adwaita-icon-theme
+# Details stehen in README.md und install.sh erledigt das automatisch.
+#
+# Dateiüberwachung: Seit 2.1.3 nutzt Crosswalk unter Linux eine eigene
+# Schicht mit EINER inotify-Instanz für alle Ordner (crosswalk/
+# watch_linux.py, per ctypes – keine Paket-Abhängigkeit). watchdog
+# bleibt nur noch als Fallback für andere Betriebssysteme und für
+# die Testsuite installiert (Systempaket python3-watchdog):
+watchdog>=3.0
+
+# Nur für die Entwicklung / Tests:
+pytest>=8.0

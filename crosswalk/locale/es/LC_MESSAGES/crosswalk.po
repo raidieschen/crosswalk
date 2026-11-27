@@ -1,0 +1,1219 @@
+# Crosswalk – Katalog es (0.3.0, A4).
+# Quellsprache Deutsch; Begriffe nach dem verbindlichen Glossar
+# (Arbeitsauftrag 0.3.0, Abschnitt 3).
+msgid ""
+msgstr "Project-Id-Version: Crosswalk 0.3.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: es\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\nDer richtige Prüfpunkt wäre: {punkt}\nDiesen unter „Erweitert“ eintragen (oder Knopf „Automatisch“ nutzen)."
+msgstr "\nEl punto de comprobación correcto sería: {punkt}\nIntrodúcelo en «Avanzado» (o usa el botón «Automático»)."
+
+msgid "\nEntweder das Netzlaufwerk verbinden – oder den Prüfpunkt unter „Erweitert“ prüfen."
+msgstr "\nConecta la unidad de red – o comprueba el punto de comprobación en «Avanzado»."
+
+msgid " Die Arbeitsplatz-Einstellungen wurden eingespielt und werden nach der nächsten Anmeldung vollständig wirksam."
+msgstr " La configuración del escritorio se ha aplicado y tendrá pleno efecto tras tu próximo inicio de sesión."
+
+msgid " Es lag kein Abzug der Arbeitsplatz-Einstellungen in diesem Stand – Starter und Skripte sind wieder da."
+msgstr " Esta versión no contenía una copia de la configuración del escritorio – los lanzadores y los scripts están de vuelta."
+
+# Übersetzer: strftime-Format (Datum und Uhrzeit).
+msgid " · letzter Versuch %H:%M"
+msgstr " · último intento %H:%M"
+
+# Übersetzer: strftime-Format (Datum und Uhrzeit).
+msgid "%d.%m.%Y"
+msgstr "%d/%m/%Y"
+
+# Übersetzer: strftime-Format (Datum und Uhrzeit).
+msgid "%d.%m.%Y %H:%M"
+msgstr "%d/%m/%Y %H:%M"
+
+msgid "(leer)"
+msgstr "(vacío)"
+
+msgid "Abbrechen"
+msgstr "Cancelar"
+
+msgid "Abmelden, wiederherstellen, wieder anmelden."
+msgstr "Cierra sesión, restaura e inicia sesión de nuevo."
+
+msgid "Aktueller Stand auf dem NAS"
+msgstr "Versión actual en el NAS"
+
+msgid "Alle Dateien dieses Bausteins werden auf {zeitpunkt} zurückgesetzt. Der aktuelle Stand bleibt als ältere Version erhalten."
+msgstr "Todos los archivos de este bloque se restablecerán a {zeitpunkt}. La versión actual se conserva como versión anterior."
+
+msgid "Alle Dateien dieses Bausteins werden so wiederhergestellt, wie sie aktuell im Sicherungsordner liegen."
+msgstr "Todos los archivos de este bloque se restaurarán tal como se encuentran actualmente en la carpeta de la copia de seguridad."
+
+msgid "Alle Dateien sind auf dem neuesten Stand."
+msgstr "Todos los archivos están al día."
+
+msgid "Alle Stände der letzten 24 Stunden bleiben erhalten, von jedem älteren Tag innerhalb dieser Frist die jeweils letzte Fassung. Der letzte ältere Stand einer Datei bleibt immer erhalten – bei gelöschten Dateien bis zum Ende der Papierkorb-Frist (0 = ältere Stände nicht ausdünnen)."
+msgstr "Se conservan todas las versiones de las últimas 24 horas; de cada día anterior dentro de este plazo, la última versión del día. La última versión anterior de un archivo se conserva siempre – en el caso de archivos eliminados, hasta el final del plazo de la papelera (0 = no reducir las versiones anteriores)."
+
+msgid "Alle erneut versuchen"
+msgstr "Reintentar todo"
+
+msgid "Alle gemeldeten Dateien werden erneut versucht."
+msgstr "Se reintentarán todos los archivos notificados."
+
+msgid "Alles"
+msgstr "Todo"
+
+msgid "Alles aktuell"
+msgstr "Todo actualizado"
+
+msgid "Alles aktuell."
+msgstr "Todo actualizado."
+
+msgid "Alles aktuell. Zuletzt gesichert: {datei} um {zeit}"
+msgstr "Todo actualizado. Última copia: {datei} a las {zeit}"
+
+msgid "Alles andere ist gesichert."
+msgstr "Todo lo demás está guardado."
+
+msgid "Alles gesichert – Echtzeit-Überwachung ausgefallen"
+msgstr "Todo guardado – la supervisión en tiempo real ha fallado"
+
+msgid "Alles gesichert – Echtzeit-Überwachung eingeschränkt"
+msgstr "Todo guardado – la supervisión en tiempo real está limitada"
+
+msgid "Alles gesichert – Überwachung eingeschränkt."
+msgstr "Todo guardado – supervisión limitada."
+
+msgid "Alles klar – der Ordner bleibt dabei."
+msgstr "De acuerdo – la carpeta se mantiene incluida."
+
+msgid "Alles, was du im Dateimanager siehst, wird gesichert. Neue Ordner werden später automatisch mitgesichert. Schalte ab, was nicht dabei sein soll."
+msgstr "Todo lo que ves en el gestor de archivos se guarda. Las carpetas nuevas se incluirán automáticamente más adelante. Desactiva lo que no deba incluirse."
+
+msgid "Alles, was du im Dateimanager siehst, wird gesichert. Versteckte Arbeitsdaten der Programme bleiben außen vor – bis auf die Programmdaten, die du unten ankreuzt."
+msgstr "Todo lo que ves en el gestor de archivos se guarda. Los datos de trabajo ocultos de los programas quedan fuera – salvo los datos de programas que marques abajo."
+
+msgid "Anderen Ordner wählen"
+msgstr "Elegir otra carpeta"
+
+msgid "Ansicht leeren"
+msgstr "Vaciar la vista"
+
+msgid "Auf dem Netzlaufwerk behalten"
+msgstr "Conservar en la unidad de red"
+
+msgid "Aufbewahrte Daten"
+msgstr "Datos conservados"
+
+msgid "Aufbewahrte Daten gelöscht."
+msgstr "Datos conservados eliminados."
+
+msgid "Aufbewahrte Daten löschen …"
+msgstr "Eliminar los datos conservados …"
+
+msgid "Aufbewahrte Daten löschen?"
+msgstr "¿Eliminar los datos conservados?"
+
+msgid "Aufklappen"
+msgstr "Desplegar"
+
+msgid "Aufräumen …"
+msgstr "Limpiar …"
+
+msgid "Ausschlüsse gespeichert."
+msgstr "Exclusiones guardadas."
+
+msgid "Auswahl"
+msgstr "Selección"
+
+msgid "Automatisch"
+msgstr "Automático"
+
+msgid "Automatisch mit dem Notebook starten"
+msgstr "Iniciar automáticamente con el portátil"
+
+msgid "Autostart konnte nicht geändert werden – siehe Protokoll."
+msgstr "No se pudo cambiar el inicio automático – consulta el registro."
+
+msgid "Baustein-Stände behalten für (Tage)"
+msgstr "Conservar las versiones de los bloques durante (días)"
+
+msgid "Beenden"
+msgstr "Salir"
+
+msgid "Beim Wiederherstellen von Programmdaten bewahrt Crosswalk die bisherigen Daten dieses Rechners auf statt sie zu löschen. Wenn du sie nicht mehr brauchst, kannst du sie hier entfernen."
+msgstr "Al restaurar datos de programas, Crosswalk conserva los datos existentes de este ordenador en lugar de eliminarlos. Si ya no los necesitas, puedes eliminarlos aquí."
+
+msgid "Belegt im persönlichen Ordner"
+msgstr "Ocupado en la carpeta personal"
+
+msgid "Bisherige Daten wurden aufbewahrt"
+msgstr "Los datos anteriores se han conservado"
+
+msgid "Bitte abmelden, wiederherstellen und wieder anmelden. Die Desktop-Einstellungen werden erst beim Anmelden vollständig übernommen."
+msgstr "Cierra sesión, restaura e inicia sesión de nuevo. La configuración del escritorio solo se aplica por completo al iniciar sesión."
+
+msgid "Bitte das Programm zuerst vollständig beenden – sonst überschreibt es die wiederhergestellten Daten sofort wieder."
+msgstr "Cierra primero el programa por completo – de lo contrario sobrescribirá inmediatamente los datos restaurados."
+
+msgid "Bitte zuerst den Sicherungsordner eintragen und speichern."
+msgstr "Introduce y guarda primero la carpeta de la copia de seguridad."
+
+msgid "Bitte zuerst den Sicherungsordner eintragen."
+msgstr "Introduce primero la carpeta de la copia de seguridad."
+
+msgid "Bitte zuerst unter „Einstellungen“ den Sicherungsordner eintragen."
+msgstr "Introduce primero la carpeta de la copia de seguridad en «Configuración»."
+
+msgid "Brave schließen, wiederherstellen, Brave starten."
+msgstr "Cierra Brave, restaura e inicia Brave."
+
+msgid "Browser (Brave)"
+msgstr "Navegador (Brave)"
+
+msgid "Crosswalk einrichten"
+msgstr "Configurar Crosswalk"
+
+msgid "Crosswalk prüft gerade deine Dateien – neue Änderungen werden trotzdem sofort gesichert."
+msgstr "Crosswalk está comprobando tus archivos – los cambios nuevos se guardan de inmediato de todos modos."
+
+msgid "Crosswalk sichert deine Dateien automatisch auf dein Netzlaufwerk. Zuerst: Wohin soll gesichert werden?"
+msgstr "Crosswalk guarda tus archivos automáticamente en tu unidad de red. Primero: ¿dónde se debe guardar?"
+
+msgid "Crosswalk sollte gerade sehr viele Dateien auf einmal löschen. Das passiert auch, wenn das Netzlaufwerk nicht richtig verbunden ist oder ein Ordner versehentlich umbenannt wurde.\n\nZur Sicherheit wurden die Löschaufträge gestoppt.\n\n„Löschaufträge verwerfen“: Nichts wird gelöscht, Crosswalk sichert weiter.\n„Löschungen zulassen“: Die Dateien werden wirklich entfernt."
+msgstr "Crosswalk estaba a punto de eliminar una gran cantidad de archivos a la vez. Esto también ocurre cuando la unidad de red no está bien conectada o se ha renombrado una carpeta por error.\n\nPor seguridad, se han detenido las órdenes de eliminación.\n\n«Descartar las eliminaciones»: no se elimina nada, Crosswalk sigue guardando.\n«Permitir las eliminaciones»: los archivos se eliminan de verdad."
+
+msgid "Crosswalk sollte gerade sehr viele Dateien auf einmal löschen. Das passiert meist, wenn Crosswalk auf einem neuen Rechner eingerichtet wurde.\n\nIm Zweifel: verwerfen – es geht nichts verloren. Alle Dateien bleiben auf dem Netzlaufwerk erhalten.\n\n„Löschaufträge verwerfen“ (empfohlen): Nichts wird gelöscht, Crosswalk sichert weiter.\n„Löschungen zulassen“: Die Dateien werden wirklich entfernt."
+msgstr "Crosswalk estaba a punto de eliminar una gran cantidad de archivos a la vez. Esto suele ocurrir cuando Crosswalk se ha configurado en un ordenador nuevo.\n\nEn caso de duda: descartar – no se pierde nada. Todos los archivos permanecen en la unidad de red.\n\n«Descartar las eliminaciones» (recomendado): no se elimina nada, Crosswalk sigue guardando.\n«Permitir las eliminaciones»: los archivos se eliminan de verdad."
+
+msgid "Crosswalk startet im Hintergrund und meldet sich im Systembereich."
+msgstr "Crosswalk se inicia en segundo plano y se muestra en la bandeja del sistema."
+
+msgid "Crosswalk vergleicht deine Dateien mit der Sicherung. Neue Änderungen werden trotzdem sofort gesichert."
+msgstr "Crosswalk compara tus archivos con la copia de seguridad. Los cambios nuevos se guardan de inmediato de todos modos."
+
+msgid "Crosswalk öffnen"
+msgstr "Abrir Crosswalk"
+
+msgid "Danach: {hinweis}"
+msgstr "Después: {hinweis}"
+
+msgid "Das Netzlaufwerk ist am Prüfpunkt nicht verbunden: {punkt}"
+msgstr "La unidad de red no está conectada en el punto de comprobación: {punkt}"
+
+msgid "Das Netzlaufwerk ist nicht erreichbar. Änderungen werden gesammelt und automatisch nachgeholt, sobald es wieder da ist."
+msgstr "La unidad de red no está accesible. Los cambios se acumulan y se recuperan automáticamente en cuanto vuelva."
+
+msgid "Das betreffende Programm schließen, wiederherstellen, Programm starten."
+msgstr "Cierra el programa en cuestión, restaura e inicia el programa."
+
+msgid "Das kann beim ersten Mal oder nach vielen Änderungen einen Moment dauern – Crosswalk liest die Sicherung gerade vollständig ein."
+msgstr "Esto puede tardar un momento la primera vez o tras muchos cambios – Crosswalk está leyendo la copia de seguridad por completo."
+
+msgid "Datei suchen …"
+msgstr "Buscar archivo …"
+
+msgid "Dateien werden erfasst …"
+msgstr "Se están registrando los archivos …"
+
+msgid "Dateien werden gerade übertragen …"
+msgstr "Se están transfiriendo los archivos …"
+
+msgid "Daten auf diesen Rechner zurückholen"
+msgstr "Traer los datos de vuelta a este ordenador"
+
+msgid "Daten zurückholen"
+msgstr "Traer los datos de vuelta"
+
+msgid "Daten, die früher gesichert wurden, aber nicht mehr zur Auswahl gehören (z. B. Überreste älterer Versionen), bleiben liegen, bis du sie hier aufräumst. Sie wandern in den Papierkorb auf dem Netzlaufwerk – nichts wird endgültig gelöscht."
+msgstr "Los datos que se guardaron antes pero que ya no pertenecen a la selección (p. ej. restos de versiones anteriores) permanecen donde están hasta que los limpies aquí. Se mueven a la papelera de la unidad de red – nada se elimina definitivamente."
+
+msgid "Deine Ausschluss-Liste stammt noch aus einer früheren Version und schließt u. a. die Projekt-Historie (.git) und Ordner namens „Cache“ aus. Die verbesserte Liste nimmt beides wieder auf – eigene Muster gehen dabei verloren."
+msgstr "Tu lista de exclusiones todavía procede de una versión anterior y excluye, entre otros, el historial del proyecto (.git) y las carpetas llamadas «Cache». La lista mejorada vuelve a incluir ambos – tus propios patrones se perderán."
+
+msgid "Deine Konten, Einstellungen, Filter, Add-ons und Adressbücher. Die E-Mails selbst liegen auf dem Mailserver und werden nach einer Wiederherstellung neu geladen."
+msgstr "Tus cuentas, configuraciones, filtros, complementos y libretas de direcciones. Los correos mismos están en el servidor de correo y se descargan de nuevo tras una restauración."
+
+msgid "Deine Liste bleibt, wie sie ist."
+msgstr "Tu lista se queda como está."
+
+msgid "Deine Ordner"
+msgstr "Tus carpetas"
+
+msgid "Deine Sicherung"
+msgstr "Tu copia de seguridad"
+
+msgid "Deine bisherigen Daten auf diesem Rechner wurden nicht gelöscht, sondern aufbewahrt unter:\n{orte}\n\nWenn du sie nicht mehr brauchst, kannst du sie unter „Einstellungen → Erweitert: Aufbewahrte Daten“ entfernen."
+msgstr "Tus datos anteriores en este ordenador no se han eliminado, sino que se han conservado en:\n{orte}\n\nSi ya no los necesitas, puedes eliminarlos en «Configuración → Avanzado: Datos conservados»."
+
+msgid "Deine bisherigen Programmdaten auf diesem Rechner wurden nicht gelöscht, sondern aufbewahrt unter:\n{orte}"
+msgstr "Tus datos de programas anteriores en este ordenador no se han eliminado, sino que se han conservado en:\n{orte}"
+
+msgid "Der Aufbewahrungsordner ließ sich nicht öffnen."
+msgstr "No se pudo abrir la carpeta de los datos conservados."
+
+msgid "Der Ordner wurde gespeichert, aber der Neustart der Überwachung meldete ein Problem:\n{fehler}\n\nDetails stehen im Protokoll."
+msgstr "La carpeta se guardó, pero el reinicio de la supervisión notificó un problema:\n{fehler}\n\nLos detalles están en el registro."
+
+msgid "Der Ordner „{name}“ ist neu und {groesse} groß. Er wird ab jetzt automatisch mitgesichert."
+msgstr "La carpeta «{name}» es nueva y ocupa {groesse}. A partir de ahora se guardará automáticamente."
+
+msgid "Der Sicherungsordner darf nicht innerhalb des zu sichernden Ordners liegen."
+msgstr "La carpeta de la copia de seguridad no debe estar dentro de la carpeta que se guarda."
+
+msgid "Der Sicherungsordner ist nicht beschreibbar: {fehler}"
+msgstr "No se puede escribir en la carpeta de la copia de seguridad: {fehler}"
+
+msgid "Der Sicherungsordner ist nicht erreichbar – ist das Netzlaufwerk verbunden?"
+msgstr "La carpeta de la copia de seguridad no está accesible – ¿está conectada la unidad de red?"
+
+msgid "Der Sicherungsordner liegt auf einem eingehängten Laufwerk. Crosswalk prüft normalerweise, ob das Netzlaufwerk wirklich verbunden ist – dazu fehlt noch die Angabe unter „Erweitert“. Beim Speichern versucht Crosswalk, sie selbst zu ermitteln."
+msgstr "La carpeta de la copia de seguridad está en una unidad montada. Crosswalk comprueba normalmente que la unidad de red esté realmente conectada – para ello aún falta el dato en «Avanzado». Al guardar, Crosswalk intenta determinarlo por sí mismo."
+
+msgid "Der Sicherungsordner lässt sich nicht öffnen – ist das Netzlaufwerk verbunden?"
+msgstr "No se puede abrir la carpeta de la copia de seguridad – ¿está conectada la unidad de red?"
+
+msgid "Der eingetragene Prüfpunkt existiert nicht: {punkt}"
+msgstr "El punto de comprobación indicado no existe: {punkt}"
+
+msgid "Der zu sichernde Ordner ist nicht erreichbar."
+msgstr "La carpeta que se debe guardar no está accesible."
+
+msgid "Desktop-Einstellungen und eigene Starter"
+msgstr "Configuración del escritorio y lanzadores propios"
+
+msgid "Details: {fehler}"
+msgstr "Detalles: {fehler}"
+
+msgid "Die Datei wird an ihrem ursprünglichen Ort wiederhergestellt."
+msgstr "El archivo se restaura en su ubicación original."
+
+msgid "Die Datei wird durch {was} ersetzt. Der jetzige Stand bleibt als älterer Stand erhalten."
+msgstr "El archivo será reemplazado por {was}. La versión actual se conserva como versión anterior."
+
+msgid "Die Dateien werden aus dem Sicherungsordner kopiert. Das Fenster bitte offen lassen."
+msgstr "Los archivos se están copiando desde la carpeta de la copia de seguridad. Deja la ventana abierta, por favor."
+
+msgid "Die Sicherung ist pausiert."
+msgstr "La copia de seguridad está en pausa."
+
+msgid "Die Sicherung läuft nicht."
+msgstr "La copia de seguridad no está en marcha."
+
+msgid "Diese Ordner liegen in deiner Sicherung. Hake ab, was du auf diesen Rechner zurückholen möchtest. Dateien, die es hier schon gibt, bleiben liegen – die Sicherung wird danebengelegt, nichts wird überschrieben."
+msgstr "Estas carpetas están en tu copia de seguridad. Marca lo que quieras traer de vuelta a este ordenador. Los archivos que ya existen aquí se quedan donde están – la copia se coloca junto a ellos, nada se sobrescribe."
+
+msgid "Diese Programme haben Daten in deiner Sicherung. Wichtig: das Programm vorher installieren, aber nicht starten – sonst überschreibt es die zurückgeholten Daten wieder."
+msgstr "Estos programas tienen datos en tu copia de seguridad. Importante: instala el programa antes, pero no lo inicies – de lo contrario sobrescribirá de nuevo los datos recuperados."
+
+msgid "Diese Übersicht gilt für die Sicherung des persönlichen Ordners. Umstellen kannst du das unter „Einstellungen“ → „Erweitert“."
+msgstr "Este resumen se aplica a la copia de seguridad de la carpeta personal. Puedes cambiarlo en «Configuración» → «Avanzado»."
+
+msgid "Dokumentation nicht gefunden."
+msgstr "Documentación no encontrada."
+
+msgid "Dokumentation öffnen"
+msgstr "Abrir la documentación"
+
+msgid "Dorthin sichert Crosswalk deine Dateien – der Ordner auf deinem Netzlaufwerk."
+msgstr "Ahí es donde Crosswalk guarda tus archivos – la carpeta de tu unidad de red."
+
+msgid "Dunkel"
+msgstr "Oscuro"
+
+msgid "Durchsuchen …"
+msgstr "Examinar …"
+
+msgid "E-Mail-Programm (Thunderbird)"
+msgstr "Cliente de correo (Thunderbird)"
+
+msgid "Einige Ordner werden nur alle 5 Minuten geprüft."
+msgstr "Algunas carpetas solo se comprueban cada 5 minutos."
+
+msgid "Einrichtung abgeschlossen – der erste Abgleich läuft. Das kann bei vielen Dateien dauern."
+msgstr "Configuración terminada – la primera comprobación está en marcha. Con muchos archivos puede tardar."
+
+msgid "Einstellung erhöht – die Überwachung wird jetzt neu aufgebaut."
+msgstr "Ajuste aumentado – la supervisión se está reconstruyendo."
+
+msgid "Einstellungen"
+msgstr "Configuración"
+
+msgid "Einstellungen deiner Programme (Software-Store)"
+msgstr "Configuración de tus programas (tienda de software)"
+
+msgid "Einstellungen der Programme aus dem Software-Store, z. B. OnlyOffice. Ohne Zwischenspeicher."
+msgstr "Configuración de los programas de la tienda de software, p. ej. OnlyOffice. Sin cachés."
+
+msgid "Einstellungen gespeichert."
+msgstr "Configuración guardada."
+
+msgid "Einstellungen speichern"
+msgstr "Guardar la configuración"
+
+msgid "Einstellungen und Daten dieser Programme – zum Beispiel Adressbücher, Lesezeichen und gespeicherte Zugänge."
+msgstr "Configuración y datos de estos programas – por ejemplo libretas de direcciones, marcadores y cuentas guardadas."
+
+msgid "Empfohlen: Gelöschte Dateien bleiben noch eine Weile auf dem Netzlaufwerk erhalten und lassen sich wiederherstellen."
+msgstr "Recomendado: los archivos eliminados se conservan un tiempo en la unidad de red y se pueden restaurar."
+
+msgid "Endgültig löschen"
+msgstr "Eliminar definitivamente"
+
+msgid "Erkannte Programme"
+msgstr "Programas detectados"
+
+msgid "Erneut prüfen"
+msgstr "Comprobar de nuevo"
+
+msgid "Erneut versuchen"
+msgstr "Reintentar"
+
+msgid "Erscheinungsbild"
+msgstr "Apariencia"
+
+msgid "Erster Abgleich (Indizierung)"
+msgstr "Comprobación inicial (indexación)"
+
+msgid "Erster Abgleich läuft …"
+msgstr "Comprobación inicial en curso …"
+
+msgid "Erweitert: Aufbewahrte Daten"
+msgstr "Avanzado: Datos conservados"
+
+msgid "Erweitert: Aufräumen"
+msgstr "Avanzado: Limpieza"
+
+msgid "Erweitert: Ausgeschlossene Dateien"
+msgstr "Avanzado: Archivos excluidos"
+
+msgid "Erweitert: Baustein-Stände"
+msgstr "Avanzado: Versiones de los bloques"
+
+msgid "Erweitert: Netzlaufwerk-Prüfung"
+msgstr "Avanzado: Comprobación de la unidad de red"
+
+msgid "Erweitert: Was gesichert wird"
+msgstr "Avanzado: Qué se guarda"
+
+msgid "Es gab ein Problem – bitte Protokoll ansehen."
+msgstr "Ha habido un problema – consulta el registro, por favor."
+
+msgid "Es gibt eine verbesserte Standardliste"
+msgstr "Hay una lista estándar mejorada"
+
+msgid "Es ist noch kein Sicherungsordner eingetragen."
+msgstr "Aún no se ha indicado ninguna carpeta de la copia de seguridad."
+
+msgid "Es liegt bereits eine Sicherung vor"
+msgstr "Ya existe una copia de seguridad"
+
+msgid "Es wird ein selbst gewählter Ordner gesichert"
+msgstr "Se está guardando una carpeta elegida por ti"
+
+msgid "Fehler"
+msgstr "Error"
+
+msgid "Fertig"
+msgstr "Listo"
+
+msgid "Fortsetzen"
+msgstr "Reanudar"
+
+msgid "Für Anwender, die sich per SSH mit Servern verbinden oder E-Mails außerhalb von Thunderbird verschlüsseln. Wenn du nicht weißt, was das ist, brauchst du es nicht."
+msgstr "Para usuarios que se conectan a servidores por SSH o cifran correos fuera de Thunderbird. Si no sabes qué es, no lo necesitas."
+
+msgid "Gefundene Programmdaten"
+msgstr "Datos de programas encontrados"
+
+msgid "Gelöschte Dateien"
+msgstr "Archivos eliminados"
+
+msgid "Gelöschte Dateien bleiben dauerhaft auf dem Netzlaufwerk bestehen. Vorsicht: Das kann den Sicherungsordner auf Dauer aufblähen."
+msgstr "Los archivos eliminados permanecen en la unidad de red de forma permanente. Atención: con el tiempo esto puede hinchar la carpeta de la copia de seguridad."
+
+msgid "Gelöschte Dateien im Papierkorb werden nach so vielen Tagen endgültig entfernt."
+msgstr "Los archivos eliminados en la papelera se borran definitivamente después de esa cantidad de días."
+
+msgid "Gerade eben"
+msgstr "Ahora mismo"
+
+msgid "Gespeicherte Browser-Passwörter sind mit einem Schlüssel aus dem GNOME-Schlüsselbund verschlüsselt und lassen sich ohne diesen nicht wiederherstellen. Sie werden deshalb nicht gesichert – nutze für Passwörter einen Passwort-Manager oder Brave Sync."
+msgstr "Las contraseñas guardadas del navegador están cifradas con una clave del llavero de GNOME y no se pueden restaurar sin ella. Por eso no se guardan – usa un gestor de contraseñas o Brave Sync para las contraseñas."
+
+msgid "Gespeicherte Passwörter des Systems (Schlüsselbund)"
+msgstr "Contraseñas guardadas del sistema (llavero)"
+
+msgid "Gestoppt"
+msgstr "Detenido"
+
+msgid "Größe wird ermittelt …"
+msgstr "Calculando el tamaño …"
+
+msgid "Hell"
+msgstr "Claro"
+
+msgid "Hell, dunkel oder der Systemeinstellung folgen."
+msgstr "Claro, oscuro o seguir el ajuste del sistema."
+
+msgid "Hier holst du frühere Stände deiner Dateien zurück und findest gelöschte Dateien wieder. Links die Datei wählen, rechts den gewünschten Stand."
+msgstr "Aquí recuperas versiones anteriores de tus archivos y vuelves a encontrar archivos eliminados. Elige el archivo a la izquierda y la versión deseada a la derecha."
+
+msgid "Hilfe"
+msgstr "Ayuda"
+
+msgid "Hintergrundbild, Tastenkürzel, Erweiterungen der Oberfläche, Autostart-Einträge, selbst angelegte Programmstarter und eigene Skripte."
+msgstr "Fondo de pantalla, atajos de teclado, extensiones del escritorio, entradas de inicio automático, lanzadores de programas creados por ti y scripts propios."
+
+msgid "Hinzufügen"
+msgstr "Añadir"
+
+msgid "Im Ordner anzeigen"
+msgstr "Mostrar en la carpeta"
+
+msgid "Im Papierkorb"
+msgstr "En la papelera"
+
+msgid "In Ordnung"
+msgstr "De acuerdo"
+
+msgid "In den Papierkorb auf dem Netzlaufwerk verschieben"
+msgstr "Mover a la papelera de la unidad de red"
+
+msgid "In den Papierkorb verschieben"
+msgstr "Mover a la papelera"
+
+msgid "Jetzt erhöhen …"
+msgstr "Aumentar ahora …"
+
+msgid "Jetzt sichern"
+msgstr "Hacer copia ahora"
+
+msgid "Kein eingehängtes Laufwerk gefunden – ist das Netzlaufwerk verbunden?"
+msgstr "No se ha encontrado ninguna unidad montada – ¿está conectada la unidad de red?"
+
+msgid "Keine Leseberechtigung"
+msgstr "Sin permiso de lectura"
+
+msgid "Keine Ordner gefunden."
+msgstr "No se han encontrado carpetas."
+
+msgid "Keine Ordner in der Sicherung gefunden."
+msgstr "No se han encontrado carpetas en la copia de seguridad."
+
+msgid "Keine Programmdaten in der Sicherung gefunden."
+msgstr "No se han encontrado datos de programas en la copia de seguridad."
+
+msgid "Keine Stände vorhanden."
+msgstr "No hay versiones disponibles."
+
+msgid "Keine Treffer für „{text}“"
+msgstr "Sin resultados para «{text}»"
+
+msgid "Keine unterstützten Programme gefunden"
+msgstr "No se han encontrado programas compatibles"
+
+msgid "Keine vorhanden"
+msgstr "Ninguno"
+
+msgid "Lesefehler auf dem Datenträger"
+msgstr "Error de lectura en el disco"
+
+msgid "Lesezeichen, Einstellungen und Erweiterungen deines Browsers. Verlauf und Zwischenspeicher werden nicht gesichert."
+msgstr "Marcadores, configuración y extensiones de tu navegador. El historial y la caché no se guardan."
+
+msgid "Letzte Sicherung"
+msgstr "Última copia de seguridad"
+
+msgid "Letzter Stand vor dem Löschen"
+msgstr "Última versión antes de eliminar"
+
+msgid "Logdatei öffnen"
+msgstr "Abrir el archivo de registro"
+
+msgid "Löschaufträge verwerfen"
+msgstr "Descartar las eliminaciones"
+
+msgid "Löschaufträge verworfen – nichts wurde gelöscht."
+msgstr "Eliminaciones descartadas – no se ha eliminado nada."
+
+msgid "Löschungen freigegeben – die Sicherung läuft weiter."
+msgstr "Eliminaciones permitidas – la copia de seguridad continúa."
+
+msgid "Löschungen zulassen"
+msgstr "Permitir las eliminaciones"
+
+msgid "Markierungsdateien beachten (.nobackup)"
+msgstr "Respetar los archivos marcadores (.nobackup)"
+
+msgid "Mehr als {grenze} Treffer – bitte genauer suchen."
+msgstr "Más de {grenze} resultados – busca con más precisión, por favor."
+
+msgid "Mehr erfahren"
+msgstr "Saber más"
+
+msgid "Mehr erfahren …"
+msgstr "Saber más …"
+
+msgid "Meine Liste behalten"
+msgstr "Conservar mi lista"
+
+msgid "Menü"
+msgstr "Menú"
+
+msgid "Mindestens zwei Zeichen eingeben."
+msgstr "Introduce al menos dos caracteres."
+
+msgid "Entwickelt mit KI-Unterstützung"
+msgstr "Desarrollado con ayuda de IA"
+
+msgid "Muster entfernen"
+msgstr "Eliminar el patrón"
+
+msgid "Muster für Dateien, die nicht gesichert werden – z. B. „Downloads/tmp/*“ oder „*.part“. Normalerweise ist hier nichts zu tun: Versteckte Programmdaten bleiben automatisch außen vor."
+msgstr "Patrones de archivos que no se guardan – p. ej. «Downloads/tmp/*» o «*.part». Normalmente no hay nada que hacer aquí: los datos de programas ocultos quedan fuera automáticamente."
+
+msgid "Muster speichern"
+msgstr "Guardar los patrones"
+
+msgid "Nach dem Wiederherstellen die Rechte prüfen: Der Ordner .ssh darf nur für dich lesbar sein."
+msgstr "Tras la restauración, comprueba los permisos: la carpeta .ssh solo debe poder leerla tú."
+
+msgid "Nach dieser Ruhepause wird eine geänderte Datei übertragen. Verhindert halbe Dateien beim Speichern."
+msgstr "Un archivo modificado se transfiere tras este tiempo de espera. Evita archivos a medias al guardar."
+
+msgid "Nach so vielen Tagen werden ältere Stände von Programmdaten entfernt."
+msgstr "Las versiones anteriores de los datos de programas se eliminan después de esa cantidad de días."
+
+msgid "Name vom Netzlaufwerk abgelehnt"
+msgstr "Nombre rechazado por la unidad de red"
+
+msgid "Nein, später"
+msgstr "No, más tarde"
+
+msgid "Netzlaufwerk-Prüfung fehlt"
+msgstr "Falta la comprobación de la unidad de red"
+
+msgid "Neu einlesen"
+msgstr "Leer de nuevo"
+
+msgid "Neue Ordner werden automatisch mitgesichert."
+msgstr "Las carpetas nuevas se guardan automáticamente."
+
+msgid "Neue Änderungen werden nur alle 5 Minuten geprüft."
+msgstr "Los cambios nuevos solo se comprueban cada 5 minutos."
+
+msgid "Neuer Ordner wird mitgesichert"
+msgstr "Carpeta nueva incluida en la copia"
+
+msgid "Neues Muster (z. B. Downloads/tmp/*)"
+msgstr "Nuevo patrón (p. ej. Downloads/tmp/*)"
+
+msgid "Nicht eingerichtet"
+msgstr "No configurado"
+
+msgid "Nicht erhöht – Crosswalk prüft Änderungen alle 5 Minuten."
+msgstr "No aumentado – Crosswalk comprueba los cambios cada 5 minutos."
+
+msgid "Nicht erhöht: {meldung}. Crosswalk prüft betroffene Ordner weiterhin alle 5 Minuten."
+msgstr "No aumentado: {meldung}. Crosswalk sigue comprobando las carpetas afectadas cada 5 minutos."
+
+msgid "Nicht mehr ausgewählte Daten aufräumen?"
+msgstr "¿Limpiar los datos que ya no están seleccionados?"
+
+msgid "Nicht mehr ausgewählte Daten im Sicherungsordner aufräumen"
+msgstr "Limpiar los datos de la carpeta de la copia de seguridad que ya no están seleccionados"
+
+msgid "Nicht sichern"
+msgstr "No guardar"
+
+msgid "Nichts aufzuräumen – der Sicherungsordner enthält nur aktuell ausgewählte Daten."
+msgstr "Nada que limpiar – la carpeta de la copia de seguridad solo contiene datos actualmente seleccionados."
+
+msgid "Nichts ausgewählt – bitte Häkchen setzen."
+msgstr "Nada seleccionado – marca una casilla, por favor."
+
+msgid "Noch keine Logdatei vorhanden."
+msgstr "Aún no hay archivo de registro."
+
+msgid "Noch nichts gesichert"
+msgstr "Aún no se ha guardado nada"
+
+msgid "Normalerweise sichert Crosswalk deinen persönlichen Ordner. Der Sonderfall ist für besondere Situationen gedacht – z. B. genau ein Projektordner."
+msgstr "Normalmente Crosswalk guarda tu carpeta personal. El caso especial está pensado para situaciones especiales – p. ej. exactamente una carpeta de proyecto."
+
+msgid "Nur Fehler"
+msgstr "Solo errores"
+
+msgid "Nur Hinweise & Fehler"
+msgstr "Solo avisos y errores"
+
+msgid "Nur einen selbst gewählten Ordner sichern"
+msgstr "Guardar solo una carpeta elegida por ti"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Ordner in der Sicherung"
+msgstr "Carpetas en la copia de seguridad"
+
+msgid "Ordner mit einer Datei namens „.nobackup“ oder „CACHEDIR.TAG“ werden nicht gesichert."
+msgstr "Las carpetas que contienen un archivo llamado «.nobackup» o «CACHEDIR.TAG» no se guardan."
+
+msgid "Ordner öffnen"
+msgstr "Abrir la carpeta"
+
+msgid "Papierkorb leeren nach"
+msgstr "Vaciar la papelera después de"
+
+msgid "Passwörter, die Programme im System-Schlüsselbund ablegen, z. B. WLAN- oder Netzlaufwerk-Zugänge. Lässt sich nur mit demselben Anmeldepasswort wieder öffnen."
+msgstr "Contraseñas que los programas guardan en el llavero del sistema, p. ej. accesos Wi-Fi o de la unidad de red. Solo se puede volver a abrir con la misma contraseña de inicio de sesión."
+
+msgid "Pausieren"
+msgstr "Pausar"
+
+msgid "Pausiert"
+msgstr "En pausa"
+
+msgid "Private Schlüssel liegen danach auf dem Netzlaufwerk. Nur aktivieren, wenn das Netzlaufwerk entsprechend geschützt ist."
+msgstr "Las claves privadas quedarán entonces en la unidad de red. Actívalo solo si la unidad de red está protegida de forma adecuada."
+
+msgid "Programm noch geöffnet"
+msgstr "Programa aún abierto"
+
+msgid "Programmdaten"
+msgstr "Datos de programas"
+
+msgid "Programmdaten (Browser, E-Mail und Co.) ändern sich oft. Ihre älteren Stände werden zeitbasiert ausgedünnt: Die letzten 24 Stunden bleiben vollständig erhalten, danach ein Stand pro Tag. Gewöhnliche Dateien folgen der Tages-Regel aus „Ältere Stände und Papierkorb“ (oben)."
+msgstr "Los datos de programas (navegador, correo y demás) cambian a menudo. Sus versiones anteriores se reducen con el tiempo: las últimas 24 horas se conservan por completo, después una versión por día. Los archivos normales siguen la regla diaria de «Versiones anteriores y papelera» (arriba)."
+
+msgid "Programmdaten höchstens alle … Minuten sichern"
+msgstr "Guardar los datos de programas como mucho cada … minutos"
+
+msgid "Programmdaten ändern sich ständig. Damit nicht jede Kleinigkeit sofort gesichert wird, wartet Crosswalk diesen Abstand ab – der letzte Stand kommt immer an. 0 = sofort."
+msgstr "Los datos de programas cambian constantemente. Para que no se guarde cada pequeñez al instante, Crosswalk espera este intervalo – la última versión siempre llega. 0 = de inmediato."
+
+msgid "Programmdaten: nächste Sicherung um {zeit}"
+msgstr "Datos de programas: próxima copia a las {zeit}"
+
+msgid "Protokoll"
+msgstr "Registro"
+
+msgid "Protokoll anzeigen"
+msgstr "Mostrar el registro"
+
+msgid "Protokoll filtern"
+msgstr "Filtrar el registro"
+
+msgid "Prüfe Dateien"
+msgstr "Comprobando archivos"
+
+msgid "Prüfe Ordner: {name}"
+msgstr "Comprobando carpeta: {name}"
+
+msgid "Prüfe Systemeinstellung …"
+msgstr "Comprobando el ajuste del sistema …"
+
+msgid "Prüfe Verbindung …"
+msgstr "Comprobando la conexión …"
+
+msgid "Prüfe …"
+msgstr "Comprobando …"
+
+msgid "Prüfe, ob das Netzlaufwerk verbunden ist. Sobald es wieder da ist, liest Crosswalk die Sicherung von selbst neu ein."
+msgstr "Comprueba si la unidad de red está conectada. En cuanto vuelva, Crosswalk leerá la copia de seguridad de nuevo por sí solo."
+
+msgid "Prüfpunkt (Mountpunkt, z. B. /mnt/nas/home)"
+msgstr "Punto de comprobación (punto de montaje, p. ej. /mnt/nas/home)"
+
+msgid "Prüfpunkt erkannt: {mount}"
+msgstr "Punto de comprobación detectado: {mount}"
+
+msgid "Räume auf – die Dateien wandern in den Papierkorb auf dem Netzlaufwerk."
+msgstr "Limpiando – los archivos se mueven a la papelera de la unidad de red."
+
+msgid "Schaltet die Übersicht „Was wird gesichert“ aus. Stattdessen wird genau der unten eingetragene Ordner gesichert."
+msgstr "Desactiva el resumen «Qué se guarda». En su lugar se guarda exactamente la carpeta indicada abajo."
+
+msgid "Schlüssel für Server und Verschlüsselung (SSH, GPG)"
+msgstr "Claves para servidores y cifrado (SSH, GPG)"
+
+msgid "Schritt {schritt} von 3"
+msgstr "Paso {schritt} de 3"
+
+msgid "Sichert deine Dateien automatisch auf dem Netzlaufwerk – mit älteren Ständen, Papierkorb und Schutz vor Fehlgriffen."
+msgstr "Guarda tus archivos automáticamente en la unidad de red – con versiones anteriores, papelera y protección contra errores."
+
+msgid "Sicherung auf diesem Rechner fortführen"
+msgstr "Continuar la copia de seguridad en este ordenador"
+
+msgid "Sicherung wird eingelesen …"
+msgstr "Leyendo la copia de seguridad …"
+
+msgid "Sicherung wird fortgeführt – vorhandene Daten bleiben erhalten."
+msgstr "La copia de seguridad continúa – los datos existentes se conservan."
+
+msgid "Sicherung wird gelesen …"
+msgstr "Leyendo la copia de seguridad …"
+
+msgid "Sicherung wird vorbereitet …"
+msgstr "Preparando la copia de seguridad …"
+
+msgid "Sicherungsordner"
+msgstr "Carpeta de la copia de seguridad"
+
+msgid "Sicherungsordner gespeichert – der erste Abgleich läuft. Das kann bei vielen Dateien dauern."
+msgstr "Carpeta de la copia de seguridad guardada – la primera comprobación está en marcha. Con muchos archivos puede tardar."
+
+msgid "Sicherungsordner gespeichert."
+msgstr "Carpeta de la copia de seguridad guardada."
+
+msgid "Sicherungsordner nicht erreichbar"
+msgstr "Carpeta de la copia de seguridad inaccesible"
+
+msgid "Sicherungsordner prüfen"
+msgstr "Comprobar la carpeta de la copia de seguridad"
+
+msgid "Sicherungsordner wählen"
+msgstr "Elegir la carpeta de la copia de seguridad"
+
+msgid "Sicherungsordner öffnen"
+msgstr "Abrir la carpeta de la copia de seguridad"
+
+msgid "Sichtbare Ordner"
+msgstr "Carpetas visibles"
+
+msgid "Sobald Crosswalk Dateien gesichert hat, findest du hier jede Datei mit ihren älteren Ständen und dem Papierkorb."
+msgstr "En cuanto Crosswalk haya guardado archivos, encontrarás aquí cada archivo con sus versiones anteriores y la papelera."
+
+msgid "Sobald z. B. Thunderbird oder Brave eingerichtet ist, erscheinen ihre Bausteine hier."
+msgstr "En cuanto p. ej. Thunderbird o Brave esté configurado, sus bloques aparecerán aquí."
+
+msgid "Sobald z. B. Thunderbird oder Brave eingerichtet ist, erscheinen ihre Bausteine unter „Auswahl“."
+msgstr "En cuanto p. ej. Thunderbird o Brave esté configurado, sus bloques aparecerán en «Selección»."
+
+msgid "Sonderfall: eigener Ordner"
+msgstr "Caso especial: carpeta propia"
+
+msgid "Speichern"
+msgstr "Guardar"
+
+msgid "Sprache"
+msgstr "Idioma"
+
+msgid "Später"
+msgstr "Más tarde"
+
+msgid "Stand vom {zeitpunkt}"
+msgstr "Versión del {zeitpunkt}"
+
+msgid "Standard wiederherstellen"
+msgstr "Restaurar los valores estándar"
+
+msgid "Standardmuster geladen – bitte noch „Muster speichern“ drücken."
+msgstr "Patrones estándar cargados – pulsa aún «Guardar los patrones», por favor."
+
+msgid "Starte jetzt – ausstehende Übertragungen gehen sofort raus, danach folgt der Abgleich."
+msgstr "Comenzando ahora – las transferencias pendientes salen de inmediato, después sigue la comprobación."
+
+msgid "Starte …"
+msgstr "Iniciando …"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Stände"
+msgstr "Versiones"
+
+msgid "Stände werden geladen …"
+msgstr "Cargando las versiones …"
+
+msgid "Suche läuft …"
+msgstr "Búsqueda en curso …"
+
+msgid "Sicherung läuft"
+msgstr "Copia de seguridad en curso"
+
+msgid "Systemeinstellung"
+msgstr "Ajuste del sistema"
+
+msgid "Systemeinstellung erhöht – Crosswalk bemerkt jetzt jede Änderung sofort."
+msgstr "Ajuste del sistema aumentado – Crosswalk detecta ahora cada cambio al instante."
+
+msgid "Systemeinstellung für die Dateiüberwachung erhöhen?"
+msgstr "¿Aumentar el ajuste del sistema para la supervisión de archivos?"
+
+msgid "Systemeinstellung jetzt erhöhen …"
+msgstr "Aumentar el ajuste del sistema ahora …"
+
+msgid "Systemsprache"
+msgstr "Idioma del sistema"
+
+msgid "Thunderbird installieren, aber nicht starten. Ist es geöffnet, bitte schließen. Dann wiederherstellen und Thunderbird starten – die E-Mails werden vom Server neu geladen."
+msgstr "Instala Thunderbird, pero no lo inicies. Si está abierto, ciérralo, por favor. Después restaura e inicia Thunderbird – los correos se descargarán de nuevo del servidor."
+
+msgid "Ungewöhnlich viele Löschungen"
+msgstr "Un número inusual de eliminaciones"
+
+msgid "Verbesserte Standardliste übernommen."
+msgstr "Lista estándar mejorada aplicada."
+
+msgid "Verbindung testen"
+msgstr "Probar la conexión"
+
+msgid "Verhalten"
+msgstr "Comportamiento"
+
+msgid "Verschiebe in den Papierkorb: {name}"
+msgstr "Moviendo a la papelera: {name}"
+
+msgid "Versteckte Arbeitsdaten der Programme bleiben außen vor – bis auf diese Bausteine. Kreuze an, was gesichert werden soll."
+msgstr "Los datos de trabajo ocultos de los programas quedan fuera – salvo estos bloques. Marca lo que se debe guardar."
+
+msgid "Wartezeit nach Änderung (Sekunden)"
+msgstr "Tiempo de espera tras un cambio (segundos)"
+
+msgid "Warum ist die Überwachung eingeschränkt?"
+msgstr "¿Por qué está limitada la supervisión?"
+
+msgid "Was soll mit Dateien passieren, die du auf dem Notebook löschst?"
+msgstr "¿Qué debe pasar con los archivos que eliminas en el portátil?"
+
+msgid "Weiter"
+msgstr "Siguiente"
+
+msgid "Wie möchtest du weitermachen?"
+msgstr "¿Cómo quieres continuar?"
+
+msgid "Wiederhergestellt – die Datei wird gleich wieder gesichert."
+msgstr "Restaurado – el archivo se respaldará de nuevo enseguida."
+
+msgid "Wiederherstellen"
+msgstr "Restaurar"
+
+msgid "Wiederherstellen hat nicht geklappt – Details stehen im Protokoll."
+msgstr "La restauración no ha funcionado – los detalles están en el registro."
+
+msgid "Wiederherstellung"
+msgstr "Restauración"
+
+msgid "Wiederherstellung mit Hinweisen abgeschlossen"
+msgstr "Restauración terminada con avisos"
+
+msgid "Wiederherstellung öffnen"
+msgstr "Abrir la restauración"
+
+msgid "Willkommen bei Crosswalk"
+msgstr "Bienvenido a Crosswalk"
+
+msgid "Wird beim nächsten Start von Crosswalk wirksam."
+msgstr "Surte efecto en el próximo inicio de Crosswalk."
+
+msgid "Wird wiederhergestellt …"
+msgstr "Restaurando …"
+
+msgid "Wähle links eine Datei, um ihre Stände zu sehen."
+msgstr "Elige un archivo a la izquierda para ver sus versiones."
+
+msgid "Wählen"
+msgstr "Elegir"
+
+msgid "Zeitpunkt unbekannt"
+msgstr "Fecha desconocida"
+
+msgid "Ziel nicht erreichbar"
+msgstr "Destino inaccesible"
+
+msgid "Zu sichernden Ordner wählen"
+msgstr "Elegir la carpeta que se guardará"
+
+msgid "Zu sichernder Ordner (nur Sonderfall)"
+msgstr "Carpeta que se guardará (solo caso especial)"
+
+msgid "Zuklappen"
+msgstr "Plegar"
+
+msgid "Zurück"
+msgstr "Atrás"
+
+msgid "Zähle …"
+msgstr "Contando …"
+
+msgid "ausstehende Übertragungen"
+msgstr "transferencias pendientes"
+
+msgid "den Stand vom {zeitpunkt}"
+msgstr "la versión del {zeitpunkt}"
+
+msgid "den aktuellen Stand im Sicherungsordner"
+msgstr "la versión actual en la carpeta de la copia de seguridad"
+
+msgid "den aktuellen Stand vom {zeitpunkt}"
+msgstr "la versión actual del {zeitpunkt}"
+
+msgid "den gewählten Stand"
+msgstr "la versión seleccionada"
+
+msgid "die letzte Sicherung"
+msgstr "la última copia de seguridad"
+
+msgid "gesichert"
+msgstr "guardado"
+
+msgid "in den Papierkorb"
+msgstr "a la papelera"
+
+msgid "letzte Übertragung"
+msgstr "última transferencia"
+
+msgid "unbekannt"
+msgstr "desconocido"
+
+msgid "wiederhergestellt"
+msgstr "restaurado"
+
+msgid "wird ermittelt …"
+msgstr "calculando …"
+
+msgid "{dateien} Dateien/Minute · {rate} MB/s"
+msgstr "{dateien} archivos/minuto · {rate} MB/s"
+
+msgid "{fortschritt} · {erledigt} von {gesamt} Dateien · {tempo}"
+msgstr "{fortschritt} · {erledigt} de {gesamt} archivos · {tempo}"
+
+msgid "{name} ist noch geöffnet"
+msgstr "{name} aún está abierto"
+
+msgid "{name} wiederherstellen?"
+msgstr "¿Restaurar {name}?"
+
+msgid "{name} wurde wiederhergestellt"
+msgstr "{name} se ha restaurado"
+
+msgid "{name} {version} · läuft nativ auf diesem System"
+msgstr "{name} {version} · funcionando de forma nativa en este sistema"
+
+msgid "{name}: Starte …"
+msgstr "{name}: Iniciando …"
+
+msgid "Ältere Stände aufbewahren (Tage)"
+msgstr "Conservar versiones anteriores (días)"
+
+msgid "Ältere Stände und Papierkorb"
+msgstr "Versiones anteriores y papelera"
+
+msgid "Älterer Stand"
+msgstr "Versión anterior"
+
+msgid "Änderungsprotokoll"
+msgstr "Registro de cambios"
+
+msgid "Änderungsprotokoll nicht gefunden."
+msgstr "Registro de cambios no encontrado."
+
+msgid "Öffne im Dateimanager …"
+msgstr "Abrir en el gestor de archivos …"
+
+msgid "Über Crosswalk"
+msgstr "Acerca de Crosswalk"
+
+msgid "Übernehmen"
+msgstr "Aplicar"
+
+msgid "Übertrage: {name}"
+msgstr "Transfiriendo: {name}"
+
+msgid "Überwachung meldet ein Problem"
+msgstr "La supervisión notifica un problema"
+
+msgid "älterer Stand angelegt"
+msgstr "versión anterior creada"
+
+msgid "übersprungen (wird noch geschrieben)"
+msgstr "omitido (aún se está escribiendo)"
+
+msgid "übertragene Dateien gesamt"
+msgstr "archivos transferidos en total"
+
+msgid "„Zurückholen“ legt die gesicherten Dateien auf diesem Rechner ab. „Fortführen“ nutzt die Sicherung weiter – alles bleibt erhalten, nichts wird gelöscht."
+msgstr "«Traer de vuelta» coloca los archivos guardados en este ordenador. «Continuar» sigue usando la copia de seguridad – todo se conserva, nada se elimina."
+
+msgid "„{name}“ ist eine Programm-Datenbank. Beende das dazugehörige Programm vorher vollständig – sonst überschreibt es den wiederhergestellten Stand sofort wieder."
+msgstr "«{name}» es una base de datos de un programa. Cierra antes el programa correspondiente por completo – de lo contrario sobrescribirá inmediatamente la versión restaurada."
+
+msgid "„{name}“ ist eine Programm-Datenbank. Beende „{programm}“ vorher vollständig – sonst überschreibt das Programm den wiederhergestellten Stand sofort wieder."
+msgstr "«{name}» es una base de datos de un programa. Cierra antes «{programm}» por completo – de lo contrario el programa sobrescribirá inmediatamente la versión restaurada."
+
+msgid "„{name}“ wiederherstellen?"
+msgstr "¿Restaurar «{name}»?"
+
+msgid "„{name}“ wird ab jetzt mitgesichert."
+msgstr "«{name}» se guardará a partir de ahora."
+
+msgid "„{name}“ wird nicht gesichert. Was bisher gesichert wurde, bleibt auf dem Netzlaufwerk erhalten."
+msgstr "«{name}» no se guarda. Lo guardado hasta ahora se conserva en la unidad de red."
+
+msgid "„{name}“ wird nicht mehr gesichert. Bisherige Sicherungen bleiben erhalten."
+msgstr "«{name}» ya no se guarda. Las copias anteriores se conservan."
+
+msgid "„{name}“ wird nicht mehr gesichert. Was bisher gesichert wurde, bleibt auf dem Netzlaufwerk erhalten."
+msgstr "«{name}» ya no se guarda. Lo guardado hasta ahora se conserva en la unidad de red."
+
+msgid "„{name}“ wird wieder gesichert."
+msgstr "«{name}» se vuelve a guardar."
+
+msgid "„{rel}“ wird gleich erneut versucht."
+msgstr "«{rel}» se reintentará enseguida."
+
+msgid "… und {anzahl} weitere."
+msgstr "… y {anzahl} más."
+
+msgid "✔ Alles erreichbar und beschreibbar (geprüft um {zeit})."
+msgstr "✔ Todo accesible y con permiso de escritura (comprobado a las {zeit})."
+
+msgid "Am Sicherungsordner liegt {anzahl} Datei ({groesse}), die nicht mehr zur Auswahl gehört.\n\nSie wird in den Papierkorb auf dem Netzlaufwerk verschoben und nach Ablauf der Papierkorb-Frist endgültig entfernt. Aktuell ausgewählte Daten bleiben unangetastet."
+msgid_plural "Am Sicherungsordner liegen {anzahl} Dateien ({groesse}), die nicht mehr zur Auswahl gehören.\n\nSie werden in den Papierkorb auf dem Netzlaufwerk verschoben und nach Ablauf der Papierkorb-Frist endgültig entfernt. Aktuell ausgewählte Daten bleiben unangetastet."
+msgstr[0] "Hay {anzahl} archivo ({groesse}) en la carpeta de la copia de seguridad que ya no pertenece a la selección.\n\nSe moverá a la papelera de la unidad de red y se eliminará definitivamente al final del plazo de la papelera. Los datos actualmente seleccionados no se tocan."
+msgstr[1] "Hay {anzahl} archivos ({groesse}) en la carpeta de la copia de seguridad que ya no pertenecen a la selección.\n\nSe moverán a la papelera de la unidad de red y se eliminarán definitivamente al final del plazo de la papelera. Los datos actualmente seleccionados no se tocan."
+
+msgid "Es ist {anzahl} aufbewahrte Datei ({groesse}) vorhanden. Sie wird endgültig gelöscht – das betrifft nur die beim Wiederherstellen beiseitegelegten früheren Programmdaten, nicht deine Sicherung auf dem Netzlaufwerk."
+msgid_plural "Es sind {anzahl} aufbewahrte Dateien ({groesse}) vorhanden. Sie werden endgültig gelöscht – das betrifft nur die beim Wiederherstellen beiseitegelegten früheren Programmdaten, nicht deine Sicherung auf dem Netzlaufwerk."
+msgstr[0] "Hay {anzahl} archivo conservado ({groesse}). Se eliminará definitivamente – esto solo afecta a los datos de programas anteriores apartados durante una restauración, no a tu copia de seguridad en la unidad de red."
+msgstr[1] "Hay {anzahl} archivos conservados ({groesse}). Se eliminarán definitivamente – esto solo afecta a los datos de programas anteriores apartados durante una restauración, no a tu copia de seguridad en la unidad de red."
+
+msgid "In diesem Sicherungsordner liegt bereits eine Sicherung ({anzahl} Datei, {groesse}, zuletzt geändert am {zuletzt})."
+msgid_plural "In diesem Sicherungsordner liegt bereits eine Sicherung ({anzahl} Dateien, {groesse}, zuletzt geändert am {zuletzt})."
+msgstr[0] "En esta carpeta de la copia de seguridad ya hay una copia ({anzahl} archivo, {groesse}, última modificación el {zuletzt})."
+msgstr[1] "En esta carpeta de la copia de seguridad ya hay una copia ({anzahl} archivos, {groesse}, última modificación el {zuletzt})."
+
+msgid "{anzahl} Datei gezählt"
+msgid_plural "{anzahl} Dateien gezählt"
+msgstr[0] "{anzahl} archivo contado"
+msgstr[1] "{anzahl} archivos contados"
+
+msgid "{anzahl} Datei konnte nicht gesichert werden"
+msgid_plural "{anzahl} Dateien konnten nicht gesichert werden"
+msgstr[0] "{anzahl} archivo no se pudo guardar"
+msgstr[1] "{anzahl} archivos no se pudieron guardar"
+
+msgid "{anzahl} Datei wiederhergestellt."
+msgid_plural "{anzahl} Dateien wiederhergestellt."
+msgstr[0] "{anzahl} archivo restaurado."
+msgstr[1] "{anzahl} archivos restaurados."
+
+msgid "{anzahl} Datei · aktueller Stand im Sicherungsordner"
+msgid_plural "{anzahl} Dateien · aktueller Stand im Sicherungsordner"
+msgstr[0] "{anzahl} archivo · versión actual en la carpeta de la copia de seguridad"
+msgstr[1] "{anzahl} archivos · versión actual en la carpeta de la copia de seguridad"
+
+msgid "{anzahl} Datei · {groesse}"
+msgid_plural "{anzahl} Dateien · {groesse}"
+msgstr[0] "{anzahl} archivo · {groesse}"
+msgstr[1] "{anzahl} archivos · {groesse}"
+
+msgid "{anzahl} Datei · {name}"
+msgid_plural "{anzahl} Dateien · {name}"
+msgstr[0] "{anzahl} archivo · {name}"
+msgstr[1] "{anzahl} archivos · {name}"
+
+msgid "{name}: {anzahl} Datei auf {zeitpunkt} zurückgesetzt."
+msgid_plural "{name}: {anzahl} Dateien auf {zeitpunkt} zurückgesetzt."
+msgstr[0] "{name}: {anzahl} archivo restablecido a {zeitpunkt}."
+msgstr[1] "{name}: {anzahl} archivos restablecidos a {zeitpunkt}."
+
+msgid "Programmdaten (werden als Ganzes wiederhergestellt)"
+msgstr "Datos de programas (se restauran como un todo)"
+
+msgid "Versteckte Dateien und Programm-Bausteine"
+msgstr "Archivos ocultos y bloques de datos de programas"
+
+msgid "gesichert · {stand}"
+msgstr "guardado · {stand}"
+
+msgid "gelöscht – im Papierkorb"
+msgstr "eliminado – en la papelera"
+
+msgid "gelöscht"
+msgstr "eliminado"
+
+msgid "1 älterer Stand"
+msgid_plural "{anzahl} ältere Stände"
+msgstr[0] "1 versión anterior"
+msgstr[1] "{anzahl} versiones anteriores"
+
+msgid "Crosswalk: {text}"
+msgstr "Crosswalk: {text}"
+
+msgid "{anzahl} Datei ausstehend"
+msgid_plural "{anzahl} Dateien ausstehend"
+msgstr[0] "{anzahl} archivo pendiente"
+msgstr[1] "{anzahl} archivos pendientes"
+
+msgid "{erledigt} von {gesamt} {einheit}"
+msgstr "{erledigt} de {gesamt} {einheit}"
+
+msgid "Konnte den Ordner nicht öffnen – ist das Netzlaufwerk verbunden?"
+msgstr "No se pudo abrir la carpeta – ¿está conectada la unidad de red?"
+
+msgid "Das ist eine Programm-Datenbank von „{programm}“. Crosswalk holt alle dazugehörigen Dateien gemeinsam zurück – „{programm}“ muss dabei geschlossen sein, sonst überschreibt das Programm den wiederhergestellten Stand sofort wieder."
+msgstr "Esta es una base de datos del programa «{programm}». Crosswalk restaura todos los archivos asociados juntos – «{programm}» debe estar cerrado durante el proceso; de lo contrario, el programa sobrescribirá la versión restaurada de inmediato."
+
+msgid "Das ist eine Programm-Datenbank. Crosswalk holt alle dazugehörigen Dateien gemeinsam zurück – das Programm muss dabei geschlossen sein, sonst überschreibt es den wiederhergestellten Stand sofort wieder."
+msgstr "Esta es una base de datos de programa. Crosswalk restaura todos los archivos asociados juntos – el programa debe estar cerrado durante el proceso; de lo contrario, sobrescribirá la versión restaurada de inmediato."
+
+msgid "Linux begrenzt, wie viele Ordner ein Programm gleichzeitig beobachten darf. Diese Grenze ist auf deinem Rechner erreicht – mehrere Programme (z. B. Dateisuche oder andere Sicherungsprogramme) teilen sie sich.\n\nDie Sofort-Überwachung ist derzeit ganz aus. Crosswalk sichert weiterhin alles – neue Änderungen kommen spätestens nach 5 Minuten auf das Netzlaufwerk.\n\nDu kannst die Systemeinstellung einmalig anheben (Passwort nötig). Danach bemerkt Crosswalk jede Änderung wieder sofort."
+msgstr "Linux limita cuántas carpetas puede vigilar un programa al mismo tiempo. Este límite está alcanzado en tu ordenador – varios programas (p. ej. la búsqueda de archivos u otros programas de copias de seguridad) lo comparten.\n\nLa vigilancia instantánea está actualmente completamente desactivada. Crosswalk sigue guardándolo todo – los cambios nuevos llegan a la unidad de red a más tardar después de 5 minutos.\n\nPuedes aumentar el ajuste del sistema una vez (contraseña necesaria). Después, Crosswalk vuelve a notar cada cambio de inmediato."
+
+msgid "Linux begrenzt, wie viele Ordner ein Programm gleichzeitig beobachten darf. Diese Grenze ist auf deinem Rechner erreicht – mehrere Programme (z. B. Dateisuche oder andere Sicherungsprogramme) teilen sie sich.\n\nDie Sofort-Überwachung ist teilweise aus. Crosswalk sichert weiterhin alles – Ordner ohne Sofort-Überwachung werden alle 5 Minuten geprüft.\n\nDu kannst die Systemeinstellung einmalig anheben (Passwort nötig). Danach bemerkt Crosswalk jede Änderung wieder sofort."
+msgstr "Linux limita cuántas carpetas puede vigilar un programa al mismo tiempo. Este límite está alcanzado en tu ordenador – varios programas (p. ej. la búsqueda de archivos u otros programas de copias de seguridad) lo comparten.\n\nLa vigilancia instantánea está parcialmente desactivada. Crosswalk sigue guardándolo todo – las carpetas sin vigilancia instantánea se comprueban cada 5 minutos.\n\nPuedes aumentar el ajuste del sistema una vez (contraseña necesaria). Después, Crosswalk vuelve a notar cada cambio de inmediato."
+
+msgid "Damit Crosswalk alle Ordner sofort bemerkt, muss eine Systemeinstellung erhöht werden (einmalig, Passwort nötig).\n\nDeine Auswahl umfasst etwa {ordner} Ordner; die Systemgrenze deines Rechners ist dafür zu niedrig gesetzt. Lehnst du ab, sichert Crosswalk trotzdem alles – neue Änderungen werden dann bis zu 5 Minuten später übernommen und der Status zeigt das ehrlich an."
+msgstr "Para que Crosswalk note todas las carpetas de inmediato, hay que aumentar un ajuste del sistema (una vez, contraseña necesaria).\n\nTu selección comprende unas {ordner} carpetas; el límite del sistema de tu ordenador es demasiado bajo para ello. Si lo rechazas, Crosswalk sigue guardándolo todo – los cambios nuevos se recogen hasta 5 minutos más tarde y el estado lo muestra honestamente."
+
+msgid "{anzahl} danebengelegt als „(wiederhergestellt)“, weil es sie hier schon gab."
+msgid_plural "{anzahl} danebengelegt als „(wiederhergestellt)“, weil es sie hier schon gab."
+msgstr[0] "{anzahl} apartado como «(wiederhergestellt)» porque ya existía aquí."
+msgstr[1] "{anzahl} apartados como «(wiederhergestellt)» porque ya existían aquí."
+
+msgid "{anzahl} Hinweis – Details stehen im Protokoll."
+msgid_plural "{anzahl} Hinweise – Details stehen im Protokoll."
+msgstr[0] "{anzahl} aviso – los detalles están en el registro."
+msgstr[1] "{anzahl} avisos – los detalles están en el registro."
+
+msgid "{anzahl} Ordner"
+msgid_plural "{anzahl} Ordner"
+msgstr[0] "{anzahl} carpeta"
+msgstr[1] "{anzahl} carpetas"
+
+msgid "{anzahl} Programmdaten-Baustein"
+msgid_plural "{anzahl} Programmdaten-Bausteine"
+msgstr[0] "{anzahl} bloque de datos de programas"
+msgstr[1] "{anzahl} bloques de datos de programas"
+
+msgid "Gesichert werden: {ordner} und {bausteine}."
+msgstr "Se guardan: {ordner} y {bausteine}."
+
+msgid "{n} Byte"
+msgid_plural "{n} Bytes"
+msgstr[0] "{n} byte"
+msgstr[1] "{n} bytes"
+
+msgid "Crosswalk ist ein freies, quelloffenes Werkzeug zur Datensicherung."
+msgstr "Crosswalk es una herramienta libre y de código abierto para respaldar tus datos."
+
+msgid "Copyright © 2026 Stefan Fehr\nVeröffentlicht unter der {lizenz}."
+msgstr "Copyright © 2026 Stefan Fehr\nPublicado bajo la {lizenz}."
+
+msgid "[GNU General Public License v3.0 oder später](https://www.gnu.org/licenses/gpl-3.0.html)"
+msgstr "[GNU General Public License v3.0 o posterior](https://www.gnu.org/licenses/gpl-3.0.html)"
+
+msgid "Crosswalk baut auf diesen freien Projekten auf:\n– [Python](https://www.python.org/)\n– {gtk4} und {libadwaita} für das Fenster\n– {gtk3} und {ayatana} für das Leistensymbol\n– [PyGObject](https://pygobject.gnome.org/)\n– [SQLite](https://sqlite.org/)\n– [gettext](https://www.gnu.org/software/gettext/)\n– [watchdog](https://github.com/gorakhargosh/watchdog)"
+msgstr "Crosswalk se basa en estos proyectos libres:\n– [Python](https://www.python.org/)\n– {gtk4} y {libadwaita} para la ventana\n– {gtk3} y {ayatana} para el icono de la bandeja\n– [PyGObject](https://pygobject.gnome.org/)\n– [SQLite](https://sqlite.org/)\n– [gettext](https://www.gnu.org/software/gettext/)\n– [watchdog](https://github.com/gorakhargosh/watchdog)"
+
+msgid "Den Quelltext gibt es unter {adresse}."
+msgstr "El código fuente está disponible en {adresse}."
+
+msgid "Die Veröffentlichung dieses Programms erfolgt in der Hoffnung, dass es dir von Nutzen sein wird, aber OHNE IRGENDEINE GARANTIE, sogar ohne die implizite Garantie der MARKTREIFE oder der VERWENDBARKEIT FÜR EINEN BESTIMMTEN ZWECK."
+msgstr "Este programa se distribuye con la esperanza de que te sea útil, pero SIN NINGUNA GARANTÍA, incluso sin la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN FIN DETERMINADO."
+
+msgid "Entwickelt mit KI-Unterstützung, aus Dankbarkeit für {zorin} und als Beitrag zu seiner Verbreitung."
+msgstr "Desarrollado con ayuda de IA, por gratitud a {zorin} y como contribución a su difusión."
+

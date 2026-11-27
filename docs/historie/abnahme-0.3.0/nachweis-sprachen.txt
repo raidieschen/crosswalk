@@ -1,0 +1,6 @@
+[de] OK: 5 Reiter, Hauptknopf, Sprachzeile und beide Assistenten stimmen mit dem Glossar überein.
+[en] OK: 5 Reiter, Hauptknopf, Sprachzeile und beide Assistenten stimmen mit dem Glossar überein.
+[fr] OK: 5 Reiter, Hauptknopf, Sprachzeile und beide Assistenten stimmen mit dem Glossar überein.
+[es] OK: 5 Reiter, Hauptknopf, Sprachzeile und beide Assistenten stimmen mit dem Glossar überein.
+system (LANG=it_IT.UTF-8): aktiv → en
+[en] OK: 5 Reiter, Hauptknopf, Sprachzeile und beide Assistenten stimmen mit dem Glossar überein.

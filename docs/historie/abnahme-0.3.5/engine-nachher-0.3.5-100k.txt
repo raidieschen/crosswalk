@@ -1,0 +1,4 @@
+Version 0.3.5, 100000 Dateien (100000 Pfade, 5000 Stände):
+  erster Aufruf (Wurzel):           1.710 s
+  Aufklappen/Programmdaten, Median über 27 Aufrufe:      4.5 ms
+  Suche, Median über 5 Begriffe:     19.6 ms

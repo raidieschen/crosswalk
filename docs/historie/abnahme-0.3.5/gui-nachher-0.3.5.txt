@@ -1,0 +1,17 @@
+dbus-daemon[15147]: [session uid=999 pid=15147] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=999 pid=15148 comm="/usr/bin/python3 /tmp/gui_messung.py" label="kernel")
+dbus-daemon[15147]: [session uid=999 pid=15147] Successfully activated service 'org.a11y.Bus'
+AyatanaAppIndicator3 nicht verfügbar – kein Tray-Symbol. Das Fenster bleibt geöffnet.
+dbus-daemon[15165]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=999 pid=15148 comm="/usr/bin/python3 /tmp/gui_messung.py" label="kernel")
+dbus-daemon[15165]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Version unter Messung: 0.3.5
+Bestand: 9000 Dateien, 450 Stände, Bausteine: 6
+Erstes Einlesen der Wurzel: 121 ms
+Dokumente (~50 Einträge) Aufklappen Runde 1: 30 ms
+Dokumente (~50 Einträge) Aufklappen Runde 2: 24 ms
+Dokumente (~50 Einträge) Aufklappen Runde 3: 23 ms
+Viele (~2000 Einträge) Aufklappen Runde 1: 325 ms
+Viele (~2000 Einträge) Aufklappen Runde 2: 92 ms
+Viele (~2000 Einträge) Aufklappen Runde 3: 88 ms
+Liste == sichtbar(): 2058 Zeilen, keine doppelt.
+Keine Gtk-CRITICAL/WARNING im Lauf.

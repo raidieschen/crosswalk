@@ -1,0 +1,185 @@
+Nachweis Leistenmenü 0.3.1 – GTK3-Prozess (python -m crosswalk.gui.tray, echtes main() mit Sprachaktivierung)
+Umgebung: Xvfb + D-Bus-Sitzung, GTK 3.24. AyatanaAppIndicator3
+ist in der Prüfumgebung nicht installiert; der Anzeige-Host ist
+eine Attrappe, die Icon-Pfad und Tooltip mitschreibt. Menü,
+Beschriftungen, Statuszeile und Tooltip kommen aus dem echten
+Code. Abgleich der Menüeinträge gegen den Projektkatalog
+(Wörterbuch).
+
+########## Sprache: de ##########
+== MENUE ==
+Crosswalk: Starte …
+Crosswalk öffnen
+Wiederherstellung öffnen
+Protokoll anzeigen
+Jetzt synchronisieren
+Pausieren
+Hilfe
+    Dokumentation öffnen
+    Änderungsprotokoll
+    Über Crosswalk
+Beenden
+== STATUS zustand='Alles aktuell' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk: Alles aktuell
+tooltip: Alles aktuell
+pause:   Pausieren
+== STATUS zustand='Erster Abgleich (Indizierung)' ausstehend=7 pausiert=False ==
+zeile:   Crosswalk: Erster Abgleich läuft …
+tooltip: Erster Abgleich (Indizierung)
+pause:   Pausieren
+== STATUS zustand='Synchronisiere' ausstehend=3 pausiert=False ==
+zeile:   Crosswalk: 3 Dateien ausstehend
+tooltip: Synchronisiere
+pause:   Pausieren
+== STATUS zustand='Synchronisiere' ausstehend=1 pausiert=True ==
+zeile:   Crosswalk: 1 Datei ausstehend
+tooltip: Synchronisiere
+pause:   Fortsetzen
+-- Abgleich Menü gegen Katalog --
+  [OK] Crosswalk: Starte …
+  [OK] Crosswalk öffnen
+  [OK] Wiederherstellung öffnen
+  [OK] Protokoll anzeigen
+  [OK] Jetzt synchronisieren
+  [OK] Pausieren
+  [OK] Fortsetzen
+  [OK] Hilfe
+  [OK] Dokumentation öffnen
+  [OK] Änderungsprotokoll
+  [OK] Über Crosswalk
+  [OK] Beenden
+  [OK] Pause/Fortsetzen-Umschaltung sichtbar
+
+########## Sprache: en ##########
+== MENUE ==
+Crosswalk: Starting …
+Open Crosswalk
+Open restore
+Show log
+Sync now
+Pause
+Help
+    Open documentation
+    Changelog
+    About Crosswalk
+Quit
+== STATUS zustand='Alles aktuell' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk: All up to date
+tooltip: All up to date
+pause:   Pause
+== STATUS zustand='Erster Abgleich (Indizierung)' ausstehend=7 pausiert=False ==
+zeile:   Crosswalk: First sync in progress …
+tooltip: First sync (indexing)
+pause:   Pause
+== STATUS zustand='Synchronisiere' ausstehend=3 pausiert=False ==
+zeile:   Crosswalk: 3 files pending
+tooltip: Syncing
+pause:   Pause
+== STATUS zustand='Synchronisiere' ausstehend=1 pausiert=True ==
+zeile:   Crosswalk: 1 file pending
+tooltip: Syncing
+pause:   Resume
+-- Abgleich Menü gegen Katalog --
+  [OK] Crosswalk: Starting …
+  [OK] Open Crosswalk
+  [OK] Open restore
+  [OK] Show log
+  [OK] Sync now
+  [OK] Pause
+  [OK] Resume
+  [OK] Help
+  [OK] Open documentation
+  [OK] Changelog
+  [OK] About Crosswalk
+  [OK] Quit
+  [OK] Pause/Fortsetzen-Umschaltung sichtbar
+
+########## Sprache: fr ##########
+== MENUE ==
+Crosswalk : Démarrage …
+Ouvrir Crosswalk
+Ouvrir la restauration
+Afficher le journal
+Synchroniser maintenant
+Mettre en pause
+Aide
+    Ouvrir la documentation
+    Journal des modifications
+    À propos de Crosswalk
+Quitter
+== STATUS zustand='Alles aktuell' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk : Tout est à jour
+tooltip: Tout est à jour
+pause:   Mettre en pause
+== STATUS zustand='Erster Abgleich (Indizierung)' ausstehend=7 pausiert=False ==
+zeile:   Crosswalk : Première synchronisation en cours …
+tooltip: Première synchronisation (indexation)
+pause:   Mettre en pause
+== STATUS zustand='Synchronisiere' ausstehend=3 pausiert=False ==
+zeile:   Crosswalk : 3 fichiers en attente
+tooltip: Synchronisation
+pause:   Mettre en pause
+== STATUS zustand='Synchronisiere' ausstehend=1 pausiert=True ==
+zeile:   Crosswalk : 1 fichier en attente
+tooltip: Synchronisation
+pause:   Reprendre
+-- Abgleich Menü gegen Katalog --
+  [OK] Crosswalk : Démarrage …
+  [OK] Ouvrir Crosswalk
+  [OK] Ouvrir la restauration
+  [OK] Afficher le journal
+  [OK] Synchroniser maintenant
+  [OK] Mettre en pause
+  [OK] Reprendre
+  [OK] Aide
+  [OK] Ouvrir la documentation
+  [OK] Journal des modifications
+  [OK] À propos de Crosswalk
+  [OK] Quitter
+  [OK] Pause/Fortsetzen-Umschaltung sichtbar
+
+########## Sprache: es ##########
+== MENUE ==
+Crosswalk: Iniciando …
+Abrir Crosswalk
+Abrir la restauración
+Mostrar el registro
+Sincronizar ahora
+Pausar
+Ayuda
+    Abrir la documentación
+    Registro de cambios
+    Acerca de Crosswalk
+Salir
+== STATUS zustand='Alles aktuell' ausstehend=0 pausiert=False ==
+zeile:   Crosswalk: Todo actualizado
+tooltip: Todo actualizado
+pause:   Pausar
+== STATUS zustand='Erster Abgleich (Indizierung)' ausstehend=7 pausiert=False ==
+zeile:   Crosswalk: Primera sincronización en marcha …
+tooltip: Primera sincronización (indexación)
+pause:   Pausar
+== STATUS zustand='Synchronisiere' ausstehend=3 pausiert=False ==
+zeile:   Crosswalk: 3 archivos pendientes
+tooltip: Sincronizando
+pause:   Pausar
+== STATUS zustand='Synchronisiere' ausstehend=1 pausiert=True ==
+zeile:   Crosswalk: 1 archivo pendiente
+tooltip: Sincronizando
+pause:   Reanudar
+-- Abgleich Menü gegen Katalog --
+  [OK] Crosswalk: Iniciando …
+  [OK] Abrir Crosswalk
+  [OK] Abrir la restauración
+  [OK] Mostrar el registro
+  [OK] Sincronizar ahora
+  [OK] Pausar
+  [OK] Reanudar
+  [OK] Ayuda
+  [OK] Abrir la documentación
+  [OK] Registro de cambios
+  [OK] Acerca de Crosswalk
+  [OK] Salir
+  [OK] Pause/Fortsetzen-Umschaltung sichtbar
+
+ERGEBNIS: ALLE SPRACHEN OK

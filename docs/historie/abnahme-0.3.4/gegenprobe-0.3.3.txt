@@ -1,0 +1,36 @@
+.Fatal Python error: Segmentation fault
+
+Thread 0x00007fb0257fa6c0 (most recent call first):
+  File "/tmp/basis-033-zip/tests/test_baum_stress.py", line 75 in inhalt
+  File "/tmp/basis-033-zip/crosswalk/gui/pages.py", line 1676 in arbeit
+  File "/tmp/basis-033-zip/crosswalk/gui/pages.py", line 1699 in faden
+  File "/usr/lib/python3.11/threading.py", line 975 in run
+  File "/usr/lib/python3.11/threading.py", line 1038 in _bootstrap_inner
+  File "/usr/lib/python3.11/threading.py", line 995 in _bootstrap
+
+Current thread 0x00007fb04b4f0100 (most recent call first):
+  File "/tmp/basis-033-zip/crosswalk/gui/pages.py", line 1820 in _einfuegen_kinder
+  File "/tmp/basis-033-zip/crosswalk/gui/pages.py", line 1809 in _on_umschalten
+  File "/tmp/basis-033-zip/tests/test_baum_stress.py", line 248 in test_500_zufaellige_aktionen
+  File "/usr/lib/python3/dist-packages/_pytest/python.py", line 195 in pytest_pyfunc_call
+  File "/usr/lib/python3/dist-packages/pluggy/_callers.py", line 39 in _multicall
+  File "/usr/lib/python3/dist-packages/pluggy/_manager.py", line 80 in _hookexec
+  File "/usr/lib/python3/dist-packages/pluggy/_hooks.py", line 265 in __call__
+  File "/usr/lib/python3/dist-packages/_pytest/python.py", line 1789 in runtest
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 167 in pytest_runtest_call
+  File "/usr/lib/python3/dist-packages/pluggy/_callers.py", line 39 in _multicall
+  File "/usr/lib/python3/dist-packages/pluggy/_manager.py", line 80 in _hookexec
+  File "/usr/lib/python3/dist-packages/pluggy/_hooks.py", line 265 in __call__
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 260 in <lambda>
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 339 in from_call
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 259 in call_runtest_hook
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 220 in call_and_report
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 131 in runtestprotocol
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 112 in pytest_runtest_protocol
+  File "/usr/lib/python3/dist-packages/pluggy/_callers.py", line 39 in _multicall
+  File "/usr/lib/python3/dist-packages/pluggy/_manager.py", line 80 in _hookexec
+  File "/usr/lib/python3/dist-packages/pluggy/_hooks.py", line 265 in __call__
+  File "/usr/lib/python3/dist-packages/_pytest/main.py", line 349 in pytest_runtestloop
+  File "/usr/lib/python3/dist-packages/pluggy/_callers.py", line 39 in _multicall
+  File "/usr/lib/python3/dist-packages/pluggy/_manager.py", line 80 in _hookexec
+Exit-Code des Laufs: 139 (Prozess abgestürzt)

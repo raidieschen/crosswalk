@@ -1,0 +1,19 @@
+/tmp/f6_nachweis.py:147: PyGIWarning: Gdk was imported without specifying a version first. Use gi.require_version('Gdk', '4.0') before import to ensure that the right version gets loaded.
+  from gi.repository import Gdk, GLib, Gtk
+dbus-daemon[10579]: [session uid=999 pid=10579] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=999 pid=10580 comm="/usr/bin/python3 /tmp/f6_nachweis.py" label="kernel")
+dbus-daemon[10579]: [session uid=999 pid=10579] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[10596]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=999 pid=10580 comm="/usr/bin/python3 /tmp/f6_nachweis.py" label="kernel")
+dbus-daemon[10596]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Ordnerzeit hicolor vorher: 1700000000 (alt-Marke: 1700000000)
+1. Altbestand: has_icon(de.f43.Crosswalk) = False (erwartet False)
+    install.sh (0.3.7): Rückgabewert 0
+2. Nach install.sh 0.3.7: has_icon = False (Befund F6: weiterhin False); Ordnerzeit: 1700000000
+   Symboldatei liegt: True; frisch gelesen: True
+    install.sh (1.0.0): Rückgabewert 0
+3. Nach install.sh 1.0.0: has_icon = False; Ordnerzeit: 1795712975; frisch gelesen: True
+
+Zusammenfassung laufendes Thema: 1=False, 2=False, 3=False; frisch gelesen: 2=True, 3=True
+Ordnerzeit: 1700000000 → 1700000000 → 1795712975
+ERGEBNIS: F6 echt nachgestellt – install.sh aus 0.3.7 legt die Symbole ab, lässt die Ordnerzeit aber alt (1700000000): ein Konsument, der anhand dieser Zeit neu einliest (GNOME Shell), erfährt nichts von den neuen Dateien. install.sh aus 1.0.0 stößt den Ordner an (Zeit springt auf jetzt); wer danach neu einliest, findet das Symbol sofort.
+Einschränkung ehrlich berichtet: Das einmal geladene GtkIconTheme eines laufenden Prozesses liest seine Symbolliste nicht noch einmal ein – die Abfrage im selben Objekt bleibt in beiden Fällen False (GTK-Eigenschaft, kein Skriptverhalten). Der Unterschied zeigt sich an der Ordnerzeit und am frisch gelesenen Thema.

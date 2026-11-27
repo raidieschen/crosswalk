@@ -1,0 +1,3 @@
+../install.sh:288:#    org.crosswalk.Crosswalk.desktop 0.2.12–0.3.6) werden entfernt,
+../install.sh:292:rm -f "$HOME/.local/share/applications/org.crosswalk.Crosswalk.desktop"
+../uninstall.sh:17:rm -f "$HOME/.local/share/applications/org.crosswalk.Crosswalk.desktop"

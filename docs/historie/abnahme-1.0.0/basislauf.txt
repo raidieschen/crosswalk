@@ -1,0 +1,303 @@
+F.FFFF.................................................................. [ 22%]
+...................................FFFF.FFFFFF.......................... [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+_______________________ test_versionsnummer_ist_die_neue _______________________
+
+    def test_versionsnummer_ist_die_neue():
+>       assert crosswalk.__version__ == VERSION, (
+            f"__version__ ist {crosswalk.__version__}, erwartet {VERSION}")
+E       AssertionError: __version__ ist 0.3.7, erwartet 1.0.0
+E       assert '0.3.7' == '1.0.0'
+E         
+E         - 1.0.0
+E         + 0.3.7
+
+acceptance/test_abnahme_basis.py:40: AssertionError
+______________________ test_version_aus_der_kommandozeile ______________________
+
+    def test_version_aus_der_kommandozeile():
+        import subprocess
+        import sys
+        aus = subprocess.run(
+            [sys.executable, "-m", "crosswalk", "--version"],
+            cwd=WURZEL, capture_output=True, text=True, timeout=60,
+        )
+>       assert aus.stdout.strip() == f"Crosswalk {VERSION}", (
+            f"--version liefert „{aus.stdout.strip() or aus.stderr.strip()}“")
+E       AssertionError: --version liefert „Crosswalk 0.3.7“
+E       assert 'Crosswalk 0.3.7' == 'Crosswalk 1.0.0'
+E         
+E         - Crosswalk 1.0.0
+E         ?           --  ^
+E         + Crosswalk 0.3.7
+E         ?             ^^^
+
+acceptance/test_abnahme_basis.py:56: AssertionError
+________________________ test_changelog_ist_fortlaufend ________________________
+
+    def test_changelog_ist_fortlaufend():
+        """Jede Version genau einmal, neueste oben, streng absteigend –
+        und der Vorgänger steht direkt darunter (keine Lieferung ohne
+        eigenen Eintrag, keine Lücke, keine Nummer doppelt)."""
+        text = _text("CHANGELOG.md")
+        nummern = re.findall(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+        assert len(nummern) == len(set(nummern)), (
+            f"Versionsnummer mehrfach im CHANGELOG: {nummern}")
+        assert nummern == sorted(nummern, key=_v, reverse=True), (
+            f"CHANGELOG nicht absteigend sortiert: {nummern}")
+>       assert nummern[:2] == [VERSION, VORGAENGER], (
+            f"Erwartet {VERSION}, darunter {VORGAENGER} – vorhanden: {nummern[:2]}")
+E       AssertionError: Erwartet 1.0.0, darunter 0.3.7 – vorhanden: ['0.3.7', '0.3.6']
+E       assert ['0.3.7', '0.3.6'] == ['1.0.0', '0.3.7']
+E         
+E         At index 0 diff: '0.3.7' != '1.0.0'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:70: AssertionError
+______________________ test_abnahmeprotokoll_zur_version _______________________
+
+    def test_abnahmeprotokoll_zur_version():
+        docs = WURZEL / "docs"
+        aktuell = sorted(p.name for p in docs.glob("ABNAHMEPROTOKOLL-*.md"))
+>       assert aktuell == [f"ABNAHMEPROTOKOLL-{VERSION}.md"], (
+            f"In docs/ gehört genau das Protokoll zu {VERSION}, "
+            f"ältere nach docs/historie/ – vorhanden: {aktuell}")
+E       AssertionError: In docs/ gehört genau das Protokoll zu 1.0.0, ältere nach docs/historie/ – vorhanden: ['ABNAHMEPROTOKOLL-0.3.7.md']
+E       assert ['ABNAHMEPROTOKOLL-0.3.7.md'] == ['ABNAHMEPROTOKOLL-1.0.0.md']
+E         
+E         At index 0 diff: 'ABNAHMEPROTOKOLL-0.3.7.md' != 'ABNAHMEPROTOKOLL-1.0.0.md'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:77: AssertionError
+_________________ test_changelog_beginnt_mit_der_basisversion __________________
+
+    def test_changelog_beginnt_mit_der_basisversion():
+        text = _text("CHANGELOG.md")
+        erste = re.search(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+>       assert erste and erste.group(1) == VERSION, "Oberster CHANGELOG-Eintrag ist nicht " + VERSION
+E       AssertionError: Oberster CHANGELOG-Eintrag ist nicht 1.0.0
+E       assert (<re.Match object; span=(527, 535), match='## 0.3.7'> and '0.3.7' == '1.0.0'
+E         
+E         - 1.0.0
+E         + 0.3.7)
+
+acceptance/test_abnahme_basis.py:89: AssertionError
+____________ test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta _____________
+
+    def test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta():
+        text = _text("README.md")
+        m = re.search(r"Aktueller Stand:\s*\*\*([^*]+)\*\*", text)
+        assert m, "README: Zeile „Aktueller Stand: **…**“ fehlt"
+>       assert m.group(1).strip() == "1.0.0", (
+            f"README: aktueller Stand ist „{m.group(1)}“, erwartet „1.0.0“")
+E       AssertionError: README: aktueller Stand ist „0.3.7 (Beta)“, erwartet „1.0.0“
+E       assert '0.3.7 (Beta)' == '1.0.0'
+E         
+E         - 1.0.0
+E         + 0.3.7 (Beta)
+
+acceptance/test_abnahme_freigabe.py:56: AssertionError
+__________________ test_readme_hat_abschnitt_bekannte_grenzen __________________
+
+    def test_readme_hat_abschnitt_bekannte_grenzen():
+        text = _text("README.md")
+        m = re.search(r"^#{2,3}\s*Bekannte Grenzen\s*$", text, re.MULTILINE)
+>       assert m, "README: Abschnitt „## Bekannte Grenzen“ fehlt"
+E       AssertionError: README: Abschnitt „## Bekannte Grenzen“ fehlt
+E       assert None
+
+acceptance/test_abnahme_freigabe.py:65: AssertionError
+_________________ test_changelog_kopf_nennt_das_schema_ab_1_0 __________________
+
+    def test_changelog_kopf_nennt_das_schema_ab_1_0():
+        kopf = _changelog_kopf()
+        for alt in ("0.4.0", "0.4.1", "0.5.0"):
+>           assert alt not in kopf, f"CHANGELOG-Kopf nennt noch „{alt}“"
+E           AssertionError: CHANGELOG-Kopf nennt noch „0.4.0“
+E           assert '0.4.0' not in '# Änderungs...2.2.md`.\n\n'
+E             
+E             '0.4.0' is contained here:
+E               ufen sind
+E               0.4.0/0.4.1 (Komplettes Recovery: eigene Dateien, danach
+E             ? +++++
+E               Programmdaten) und 0.5.0 (Prüfbericht vor Neuinstallation); 1.0.0 wird
+E               die erste Produktivversion. Crosswalk ist ein **Backup-Werkzeug**: Es...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+acceptance/test_abnahme_freigabe.py:81: AssertionError
+____________ test_changelog_eintrag_1_0_0_als_erste_stabile_version ____________
+
+    def test_changelog_eintrag_1_0_0_als_erste_stabile_version():
+        text = _text("CHANGELOG.md")
+        m = re.search(r"^##\s*1\.0\.0\b(.*)$", text, re.MULTILINE)
+>       assert m, "CHANGELOG: Eintrag „## 1.0.0“ fehlt"
+E       AssertionError: CHANGELOG: Eintrag „## 1.0.0“ fehlt
+E       assert None
+
+acceptance/test_abnahme_freigabe.py:92: AssertionError
+________ test_f6_update_stoesst_den_symbolordner_an[xdg-icon-resource] _________
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_update_stoesst_den_sym0/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...m0/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_update_stoesst_den_sym0/aufrufe.log'))
+
+    def test_f6_update_stoesst_den_symbolordner_an(umgebung):
+        home, env, log = umgebung
+        h = _bestand_mit_fremden(home)
+        _lauf("install.sh", env)
+        assert list(h.rglob(f"{SYMBOL}.png")), "Symbole nicht abgelegt"
+        zeit = h.stat().st_mtime
+>       assert zeit > ALT, (
+            "install.sh hat ~/.local/share/icons/hicolor nicht angestoßen – "
+            "die laufende Shell zeigt das Ersatzsymbol (F6)")
+E       AssertionError: install.sh hat ~/.local/share/icons/hicolor nicht angestoßen – die laufende Shell zeigt das Ersatzsymbol (F6)
+E       assert 1700000000.0 > 1700000000
+
+acceptance/test_abnahme_freigabe.py:138: AssertionError
+__________ test_f6_update_stoesst_den_symbolordner_an[ohne-xdg-utils] __________
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_update_stoesst_den_sym1/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...m1/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_update_stoesst_den_sym1/aufrufe.log'))
+
+    def test_f6_update_stoesst_den_symbolordner_an(umgebung):
+        home, env, log = umgebung
+        h = _bestand_mit_fremden(home)
+        _lauf("install.sh", env)
+        assert list(h.rglob(f"{SYMBOL}.png")), "Symbole nicht abgelegt"
+        zeit = h.stat().st_mtime
+>       assert zeit > ALT, (
+            "install.sh hat ~/.local/share/icons/hicolor nicht angestoßen – "
+            "die laufende Shell zeigt das Ersatzsymbol (F6)")
+E       AssertionError: install.sh hat ~/.local/share/icons/hicolor nicht angestoßen – die laufende Shell zeigt das Ersatzsymbol (F6)
+E       assert 1700000000.0 > 1700000000
+
+acceptance/test_abnahme_freigabe.py:138: AssertionError
+__ test_f6_veralteter_zwischenspeicher_wird_nicht_benutzt[xdg-icon-resource] ___
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_veralteter_zwischenspe0/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...e0/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_veralteter_zwischenspe0/aufrufe.log'))
+
+    def test_f6_veralteter_zwischenspeicher_wird_nicht_benutzt(umgebung):
+        """Ein vorhandener icon-theme.cache (von einem anderen Programm, ohne
+        index.theme) kennt den neuen Namen nicht. Nach der Installation muss
+        er entweder älter sein als der Ordner (GTK verwirft ihn dann) oder
+        neu erzeugt worden sein – ein Aufruf von gtk-update-icon-cache ohne
+        index.theme bleibt dabei verboten (0.2.7)."""
+        home, env, log = umgebung
+        h = _bestand_mit_fremden(home)
+        cache = h / "icon-theme.cache"
+        cache.write_bytes(b"alter cache ohne de.f43.Crosswalk")
+        os.utime(cache, (ALT + 10, ALT + 10))
+        os.utime(h, (ALT, ALT))
+        _lauf("install.sh", env)
+        assert cache.read_bytes() == b"alter cache ohne de.f43.Crosswalk", (
+            "Fremder Zwischenspeicher verändert")
+>       assert cache.stat().st_mtime < h.stat().st_mtime, (
+            "Veralteter icon-theme.cache ist nicht älter als der Ordner – GTK "
+            "würde ihn weiter nutzen und das Symbol nicht finden (F6)")
+E       AssertionError: Veralteter icon-theme.cache ist nicht älter als der Ordner – GTK würde ihn weiter nutzen und das Symbol nicht finden (F6)
+E       assert 1700000010.0 < 1700000000.0
+E        +  where 1700000010.0 = os.stat_result(st_mode=33188, st_ino=1892661, st_dev=65040, st_nlink=1, st_uid=999, st_gid=995, st_size=33, st_atime=1795712019, st_mtime=1700000010, st_ctime=1795712019).st_mtime
+E        +    where os.stat_result(st_mode=33188, st_ino=1892661, st_dev=65040, st_nlink=1, st_uid=999, st_gid=995, st_size=33, st_atime=1795712019, st_mtime=1700000010, st_ctime=1795712019) = stat()
+E        +      where stat = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_veralteter_zwischenspe0/home/.local/share/icons/hicolor/icon-theme.cache').stat
+E        +  and   1700000000.0 = os.stat_result(st_mode=16877, st_ino=1892628, st_dev=65040, st_nlink=10, st_uid=999, st_gid=995, st_size=4096, st_atime=1700000000, st_mtime=1700000000, st_ctime=1795712019).st_mtime
+E        +    where os.stat_result(st_mode=16877, st_ino=1892628, st_dev=65040, st_nlink=10, st_uid=999, st_gid=995, st_size=4096, st_atime=1700000000, st_mtime=1700000000, st_ctime=1795712019) = stat()
+E        +      where stat = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_veralteter_zwischenspe0/home/.local/share/icons/hicolor').stat
+
+acceptance/test_abnahme_freigabe.py:161: AssertionError
+____ test_f6_veralteter_zwischenspeicher_wird_nicht_benutzt[ohne-xdg-utils] ____
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_veralteter_zwischenspe1/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...e1/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_veralteter_zwischenspe1/aufrufe.log'))
+
+    def test_f6_veralteter_zwischenspeicher_wird_nicht_benutzt(umgebung):
+        """Ein vorhandener icon-theme.cache (von einem anderen Programm, ohne
+        index.theme) kennt den neuen Namen nicht. Nach der Installation muss
+        er entweder älter sein als der Ordner (GTK verwirft ihn dann) oder
+        neu erzeugt worden sein – ein Aufruf von gtk-update-icon-cache ohne
+        index.theme bleibt dabei verboten (0.2.7)."""
+        home, env, log = umgebung
+        h = _bestand_mit_fremden(home)
+        cache = h / "icon-theme.cache"
+        cache.write_bytes(b"alter cache ohne de.f43.Crosswalk")
+        os.utime(cache, (ALT + 10, ALT + 10))
+        os.utime(h, (ALT, ALT))
+        _lauf("install.sh", env)
+        assert cache.read_bytes() == b"alter cache ohne de.f43.Crosswalk", (
+            "Fremder Zwischenspeicher verändert")
+>       assert cache.stat().st_mtime < h.stat().st_mtime, (
+            "Veralteter icon-theme.cache ist nicht älter als der Ordner – GTK "
+            "würde ihn weiter nutzen und das Symbol nicht finden (F6)")
+E       AssertionError: Veralteter icon-theme.cache ist nicht älter als der Ordner – GTK würde ihn weiter nutzen und das Symbol nicht finden (F6)
+E       assert 1700000010.0 < 1700000000.0
+E        +  where 1700000010.0 = os.stat_result(st_mode=33188, st_ino=1892800, st_dev=65040, st_nlink=1, st_uid=999, st_gid=995, st_size=33, st_atime=1795712019, st_mtime=1700000010, st_ctime=1795712019).st_mtime
+E        +    where os.stat_result(st_mode=33188, st_ino=1892800, st_dev=65040, st_nlink=1, st_uid=999, st_gid=995, st_size=33, st_atime=1795712019, st_mtime=1700000010, st_ctime=1795712019) = stat()
+E        +      where stat = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_veralteter_zwischenspe1/home/.local/share/icons/hicolor/icon-theme.cache').stat
+E        +  and   1700000000.0 = os.stat_result(st_mode=16877, st_ino=1892767, st_dev=65040, st_nlink=10, st_uid=999, st_gid=995, st_size=4096, st_atime=1700000000, st_mtime=1700000000, st_ctime=1795712019).st_mtime
+E        +    where os.stat_result(st_mode=16877, st_ino=1892767, st_dev=65040, st_nlink=10, st_uid=999, st_gid=995, st_size=4096, st_atime=1700000000, st_mtime=1700000000, st_ctime=1795712019) = stat()
+E        +      where stat = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_veralteter_zwischenspe1/home/.local/share/icons/hicolor').stat
+
+acceptance/test_abnahme_freigabe.py:161: AssertionError
+____ test_f6_deinstallation_stoesst_den_symbolordner_an[xdg-icon-resource] _____
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_deinstallation_stoesst0/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...t0/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_deinstallation_stoesst0/aufrufe.log'))
+
+    def test_f6_deinstallation_stoesst_den_symbolordner_an(umgebung):
+        """Fremde Symbole halten die Größenordner am Leben – der Basisordner
+        ändert sich nur durch das Anstoßen."""
+        home, env, log = umgebung
+        _lauf("install.sh", env)
+        h = _bestand_mit_fremden(home)
+        _lauf("uninstall.sh", env)
+        assert not list(h.rglob(f"{SYMBOL}.png")), "Eigene Symbole nicht entfernt"
+        assert all((h / f"{g}x{g}" / "apps" / "fremde-app.png").is_file()
+                   for g in GROESSEN), "Fremde Symbole entfernt"
+>       assert h.stat().st_mtime > ALT, (
+            "uninstall.sh hat ~/.local/share/icons/hicolor nicht angestoßen")
+E       AssertionError: uninstall.sh hat ~/.local/share/icons/hicolor nicht angestoßen
+E       assert 1700000000.0 > 1700000000
+E        +  where 1700000000.0 = os.stat_result(st_mode=16877, st_ino=1892986, st_dev=65040, st_nlink=10, st_uid=999, st_gid=995, st_size=4096, st_atime=1795712019, st_mtime=1700000000, st_ctime=1795712019).st_mtime
+E        +    where os.stat_result(st_mode=16877, st_ino=1892986, st_dev=65040, st_nlink=10, st_uid=999, st_gid=995, st_size=4096, st_atime=1795712019, st_mtime=1700000000, st_ctime=1795712019) = stat()
+E        +      where stat = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_deinstallation_stoesst0/home/.local/share/icons/hicolor').stat
+
+acceptance/test_abnahme_freigabe.py:177: AssertionError
+______ test_f6_deinstallation_stoesst_den_symbolordner_an[ohne-xdg-utils] ______
+
+umgebung = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_deinstallation_stoesst1/home'), {'HOME': '/tmp/pytest-of-kimi/pytest-...t1/stub-py', 'LANG': 'C.UTF-8'}, PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_deinstallation_stoesst1/aufrufe.log'))
+
+    def test_f6_deinstallation_stoesst_den_symbolordner_an(umgebung):
+        """Fremde Symbole halten die Größenordner am Leben – der Basisordner
+        ändert sich nur durch das Anstoßen."""
+        home, env, log = umgebung
+        _lauf("install.sh", env)
+        h = _bestand_mit_fremden(home)
+        _lauf("uninstall.sh", env)
+        assert not list(h.rglob(f"{SYMBOL}.png")), "Eigene Symbole nicht entfernt"
+        assert all((h / f"{g}x{g}" / "apps" / "fremde-app.png").is_file()
+                   for g in GROESSEN), "Fremde Symbole entfernt"
+>       assert h.stat().st_mtime > ALT, (
+            "uninstall.sh hat ~/.local/share/icons/hicolor nicht angestoßen")
+E       AssertionError: uninstall.sh hat ~/.local/share/icons/hicolor nicht angestoßen
+E       assert 1700000000.0 > 1700000000
+E        +  where 1700000000.0 = os.stat_result(st_mode=16877, st_ino=1893044, st_dev=65040, st_nlink=10, st_uid=999, st_gid=995, st_size=4096, st_atime=1795712019, st_mtime=1700000000, st_ctime=1795712019).st_mtime
+E        +    where os.stat_result(st_mode=16877, st_ino=1893044, st_dev=65040, st_nlink=10, st_uid=999, st_gid=995, st_size=4096, st_atime=1795712019, st_mtime=1700000000, st_ctime=1795712019) = stat()
+E        +      where stat = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_f6_deinstallation_stoesst1/home/.local/share/icons/hicolor').stat
+
+acceptance/test_abnahme_freigabe.py:177: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_basis.py::test_versionsnummer_ist_die_neue - A...
+FAILED acceptance/test_abnahme_basis.py::test_version_aus_der_kommandozeile
+FAILED acceptance/test_abnahme_basis.py::test_changelog_ist_fortlaufend - Ass...
+FAILED acceptance/test_abnahme_basis.py::test_abnahmeprotokoll_zur_version - ...
+FAILED acceptance/test_abnahme_basis.py::test_changelog_beginnt_mit_der_basisversion
+FAILED acceptance/test_abnahme_freigabe.py::test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta
+FAILED acceptance/test_abnahme_freigabe.py::test_readme_hat_abschnitt_bekannte_grenzen
+FAILED acceptance/test_abnahme_freigabe.py::test_changelog_kopf_nennt_das_schema_ab_1_0
+FAILED acceptance/test_abnahme_freigabe.py::test_changelog_eintrag_1_0_0_als_erste_stabile_version
+FAILED acceptance/test_abnahme_freigabe.py::test_f6_update_stoesst_den_symbolordner_an[xdg-icon-resource]
+FAILED acceptance/test_abnahme_freigabe.py::test_f6_update_stoesst_den_symbolordner_an[ohne-xdg-utils]
+FAILED acceptance/test_abnahme_freigabe.py::test_f6_veralteter_zwischenspeicher_wird_nicht_benutzt[xdg-icon-resource]
+FAILED acceptance/test_abnahme_freigabe.py::test_f6_veralteter_zwischenspeicher_wird_nicht_benutzt[ohne-xdg-utils]
+FAILED acceptance/test_abnahme_freigabe.py::test_f6_deinstallation_stoesst_den_symbolordner_an[xdg-icon-resource]
+FAILED acceptance/test_abnahme_freigabe.py::test_f6_deinstallation_stoesst_den_symbolordner_an[ohne-xdg-utils]
+15 failed, 311 passed in 443.48s (0:07:23)
+EXIT:1

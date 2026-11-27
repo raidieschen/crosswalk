@@ -1,0 +1,12 @@
+1. get_application_id(): de.f43.Crosswalk
+2. get_dbus_object_path(): /de/f43/Crosswalk
+3. Aktionen am Bus (de.f43.Crosswalk, /de/f43/Crosswalk): ['about', 'quit', 'show', 'show-changelog', 'show-docs', 'show-tab', 'sync-now', 'toggle-pause']
+dbus-daemon[9814]: [session uid=999 pid=9814] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=999 pid=9815 comm="/usr/bin/python3 /tmp/dbus_nachweis.py" label="kernel")
+dbus-daemon[9814]: [session uid=999 pid=9814] Successfully activated service 'org.a11y.Bus'
+AyatanaAppIndicator3 nicht verfügbar – kein Tray-Symbol. Das Fenster bleibt geöffnet.
+dbus-daemon[9835]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=999 pid=9815 comm="/usr/bin/python3 /tmp/dbus_nachweis.py" label="kernel")
+   Aktion „show“ ausgelöst – Fenster sichtbar: True
+dbus-daemon[9835]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+4. Statussignal auf de.f43.Crosswalk.Status empfangen: True – Nutzlast: [('Gestoppt', '#8a8f98', 0, False, '')]
+D-Bus-Nachweis 0.3.7: alle vier Punkte bestanden.

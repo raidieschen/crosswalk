@@ -1,0 +1,299 @@
+Baseline-Nachweise 2.1.3 (Arbeitsauftrag: „Gegen 2.1.2 schlagen alle 6 fehl").
+
+Wichtig zur Reproduktion des Praxisfehlers (Befund 0): In der
+Entwicklungs-Sandbox ist per pip watchdog 7.1.0 installiert – diese
+Version nutzt intern EINE geteilte inotify-Instanz je Observer, sodass
+der Instanz-Fehler dort NICHT auftritt (Test 6 bestand dort auch gegen
+den alten Stand zufällig). Das Zielsystem (ZorinOS 18 / Ubuntu 24.04)
+nutzt das Systempaket python3-watchdog 3.0.x, das pro schedule()-Aufruf
+eine eigene Instanz anlegt. Beide Baselines liefen daher gegen
+watchdog 3.0.0 (pip --target, PYTHONPATH), exakt die Zielsystem-Version.
+
+====================================================================
+TEIL 1 – Stand 2.1.2 (Auslieferungszip) + watchdog 3.0.0:
+alle 6 neuen Abnahmetests schlagen fehl (7 Tests aus 2.1.2 grün).
+====================================================================
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/alt212/Crosswalk
+plugins: anyio-4.9.0
+collecting ... collected 13 items
+
+acceptance/test_abnahme_2_1_2.py::test_assistent_stellt_thunderbird_her_obwohl_es_schon_einmal_lief PASSED [  7%]
+acceptance/test_abnahme_2_1_2.py::test_vorheriger_programmordner_wird_aufbewahrt_nicht_geloescht PASSED [ 15%]
+acceptance/test_abnahme_2_1_2.py::test_zeitleiste_und_assistent_verhalten_sich_gleich PASSED [ 23%]
+acceptance/test_abnahme_2_1_2.py::test_dokumente_behalten_die_konfliktregel PASSED [ 30%]
+acceptance/test_abnahme_2_1_2.py::test_jeder_angebotene_stand_ist_nach_dem_ausduennen_exakt PASSED [ 38%]
+acceptance/test_abnahme_2_1_2.py::test_geloeschte_wiederhergestellte_datei_wird_spaeter_mitgeloescht PASSED [ 46%]
+acceptance/test_abnahme_2_1_2.py::test_neuer_rechner_loescht_keine_vorhandene_sicherung PASSED [ 53%]
+acceptance/test_abnahme_2_1_3.py::test_neue_datei_kommt_auch_waehrend_des_abgleichs_schnell_an FAILED [ 61%]
+acceptance/test_abnahme_2_1_3.py::test_stuendlicher_abgleich_ist_auch_ueber_netzlaufwerk_schnell FAILED [ 69%]
+acceptance/test_abnahme_2_1_3.py::test_anzeige_zeigt_nie_gestoppt_solange_crosswalk_arbeitet FAILED [ 76%]
+acceptance/test_abnahme_2_1_3.py::test_letzte_uebertragung_bleibt_nach_neustart_sichtbar FAILED [ 84%]
+acceptance/test_abnahme_2_1_3.py::test_zeitleiste_daten_in_wenigen_sekunden FAILED [ 92%]
+acceptance/test_abnahme_2_1_3.py::test_echtzeit_ueberwachung_braucht_nur_wenige_inotify_instanzen FAILED [100%]
+
+=================================== FAILURES ===================================
+_________ test_neue_datei_kommt_auch_waehrend_des_abgleichs_schnell_an _________
+
+gesichertes_home = (PosixPath('/tmp/pytest-of-kimi/pytest-20/test_neue_datei_kommt_auch_wae0/home'), PosixPath('/tmp/pytest-of-kimi/pytes...chertes_home.<locals>.neustart at 0x7f21b5c80b80>, <test_abnahme_2_1_3.LangsamesNetzlaufwerk object at 0x7f21b56ba330>)
+
+    def test_neue_datei_kommt_auch_waehrend_des_abgleichs_schnell_an(gesichertes_home):
+        """Kernfunktion: Programm wird gestartet, der Abgleich nach dem Start
+        läuft über ein langsames Netzlaufwerk. Eine in dieser Zeit neu
+        angelegte Notiz muss trotzdem binnen 15 Sekunden gesichert sein."""
+        home, ziel, neustart, netz = gesichertes_home
+        netz.aktiv = True
+        e = neustart()
+        e.start()
+        time.sleep(3)  # Abgleich nach dem Start läuft jetzt
+        notiz = home / "Dokumente" / "notiz.txt"
+        notiz.write_text("Einkaufsliste")
+        t0 = time.time()
+        ziel_notiz = ziel / "Dokumente" / "notiz.txt"
+        while time.time() - t0 < 15:
+            netz.aktiv = False  # eigene Prüfung soll nicht gebremst sein
+            da = ziel_notiz.is_file()
+            netz.aktiv = True
+            if da:
+                break
+            time.sleep(0.5)
+        netz.aktiv = False
+>       assert ziel_notiz.is_file(), (
+            "Die neue Notiz ist nach 15 s nicht gesichert – Echtzeit-"
+            "Änderungen warten auf das Ende des Abgleichs.")
+E       AssertionError: Die neue Notiz ist nach 15 s nicht gesichert – Echtzeit-Änderungen warten auf das Ende des Abgleichs.
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-kimi/pytest-20/test_neue_datei_kommt_auch_wae0/ziel/Dokumente/notiz.txt').is_file
+
+acceptance/test_abnahme_2_1_3.py:154: AssertionError
+________ test_stuendlicher_abgleich_ist_auch_ueber_netzlaufwerk_schnell ________
+
+gesichertes_home = (PosixPath('/tmp/pytest-of-kimi/pytest-20/test_stuendlicher_abgleich_ist0/home'), PosixPath('/tmp/pytest-of-kimi/pytes...chertes_home.<locals>.neustart at 0x7f21b5706980>, <test_abnahme_2_1_3.LangsamesNetzlaufwerk object at 0x7f21b56cc710>)
+
+    def test_stuendlicher_abgleich_ist_auch_ueber_netzlaufwerk_schnell(gesichertes_home):
+        """Der regelmäßige Abgleich eines unveränderten Bestands darf nicht
+        jede Datei einzeln auf dem Netzlaufwerk anfragen: 6.000 unveränderte
+        Dateien bei 8 ms je Zugriff in höchstens 10 Sekunden."""
+        _home, _ziel, neustart, netz = gesichertes_home
+        e = neustart()
+        netz.aktiv = True
+        t0 = time.time()
+        assert e.run_full_scan() is True
+        dauer = time.time() - t0
+        netz.aktiv = False
+>       assert dauer <= 10, (
+            f"Abgleich dauerte {dauer:.0f} s bei {netz.zugriffe} Zugriffen "
+            "auf das Netzlaufwerk.")
+E       AssertionError: Abgleich dauerte 98 s bei 12029 Zugriffen auf das Netzlaufwerk.
+E       assert 98.0130660533905 <= 10
+
+acceptance/test_abnahme_2_1_3.py:171: AssertionError
+__________ test_anzeige_zeigt_nie_gestoppt_solange_crosswalk_arbeitet __________
+
+gesichertes_home = (PosixPath('/tmp/pytest-of-kimi/pytest-20/test_anzeige_zeigt_nie_gestopp0/home'), PosixPath('/tmp/pytest-of-kimi/pytes...chertes_home.<locals>.neustart at 0x7f21b5692700>, <test_abnahme_2_1_3.LangsamesNetzlaufwerk object at 0x7f21b56cfef0>)
+
+    def test_anzeige_zeigt_nie_gestoppt_solange_crosswalk_arbeitet(gesichertes_home):
+        """Nach einem Programmstart darf die Anzeige nicht „Gestoppt“
+        lauten, während Crosswalk den Abgleich ausführt."""
+        _home, _ziel, neustart, netz = gesichertes_home
+        netz.aktiv = True
+        e = neustart()
+        e.start()
+        gesehen = set()
+        ende = time.time() + 8
+        while time.time() < ende:
+            gesehen.add(e.snapshot()["state"])
+            time.sleep(0.1)
+        netz.aktiv = False
+>       assert EngineState.STOPPED not in gesehen, (
+            f"Während der Arbeit angezeigt: {[z.value for z in gesehen]}")
+E       AssertionError: Während der Arbeit angezeigt: ['Gestoppt']
+E       assert <EngineState.STOPPED: 'Gestoppt'> not in {<EngineState.STOPPED: 'Gestoppt'>}
+E        +  where <EngineState.STOPPED: 'Gestoppt'> = EngineState.STOPPED
+
+acceptance/test_abnahme_2_1_3.py:190: AssertionError
+____________ test_letzte_uebertragung_bleibt_nach_neustart_sichtbar ____________
+
+gesichertes_home = (PosixPath('/tmp/pytest-of-kimi/pytest-20/test_letzte_uebertragung_bleib0/home'), PosixPath('/tmp/pytest-of-kimi/pytes...chertes_home.<locals>.neustart at 0x7f21b5692840>, <test_abnahme_2_1_3.LangsamesNetzlaufwerk object at 0x7f21b5758b00>)
+
+    def test_letzte_uebertragung_bleibt_nach_neustart_sichtbar(gesichertes_home):
+        """„Letzte Übertragung“ springt nach einem Neustart nicht auf „–“."""
+        _home, _ziel, neustart, _netz = gesichertes_home
+        e = neustart()
+>       assert e.snapshot()["last_sync"], (
+            "Nach dem Neustart fehlt der Zeitpunkt der letzten Übertragung.")
+E       AssertionError: Nach dem Neustart fehlt der Zeitpunkt der letzten Übertragung.
+E       assert ''
+
+acceptance/test_abnahme_2_1_3.py:198: AssertionError
+__________________ test_zeitleiste_daten_in_wenigen_sekunden ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-20/test_zeitleiste_daten_in_wenig0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f21b56ca1b0>
+
+    def test_zeitleiste_daten_in_wenigen_sekunden(tmp_path, monkeypatch):
+        """Stände eines Bausteins bei 20.000 älteren Ständen normaler Dateien
+        im Versionsordner: in höchstens 3 Sekunden (gemessen in 2.1.2: 26,7 s
+        lokal, über das Netzlaufwerk ein Vielfaches)."""
+        monkeypatch.setenv("HOME", str(tmp_path / "fake-home"))
+        home, ziel = tmp_path / "home", tmp_path / "ziel"
+        p = ".thunderbird/abc.default-release"
+        (home / p).mkdir(parents=True)
+        (ziel / p).mkdir(parents=True)
+        (ziel / ".thunderbird" / "profiles.ini").write_text("[Profile0]\nPath=abc.default-release\n")
+        for name in ("prefs.js", "logins.json", "key4.db"):
+            (ziel / p / name).write_text("aktuell")
+        vd = ziel / ".crosswalk" / "versionen" / p
+        vd.mkdir(parents=True)
+        for tag in range(2, 14):
+            for stunde in (6, 12, 18):
+                s = _stempel(tag, stunde)
+                (vd / f"prefs.js.v{s}").write_text(s)
+        dd = ziel / ".crosswalk" / "versionen" / "Dokumente"
+        dd.mkdir(parents=True)
+        for i in range(20000):
+            (dd / f"brief{i}.odt.v20261110-120000").write_text("x")
+    
+        e = SyncEngine(_config(tmp_path, home, ziel,
+                               presets_enabled=["thunderbird"]),
+                       StateDB(tmp_path / "s.db"), LOG)
+        t0 = time.time()
+        staende = e.preset_versions("thunderbird")
+        dateien = e.preset_backup_files("thunderbird")
+        dauer = time.time() - t0
+        assert len(staende) == 12, f"erwartet 12 Stichtage, erhalten {len(staende)}"
+        assert dateien
+>       assert dauer <= 3, f"Zeitleisten-Daten brauchten {dauer:.1f} s"
+E       AssertionError: Zeitleisten-Daten brauchten 23.9 s
+E       assert 23.9054753780365 <= 3
+
+acceptance/test_abnahme_2_1_3.py:241: AssertionError
+_______ test_echtzeit_ueberwachung_braucht_nur_wenige_inotify_instanzen ________
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-20/test_echtzeit_ueberwachung_bra0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f21b5756480>
+
+    def test_echtzeit_ueberwachung_braucht_nur_wenige_inotify_instanzen(tmp_path, monkeypatch):
+        """Praxistest: 152 Beobachtungspunkte → „inotify instance
+        limit reached“ (Linux-Standard: 128 Instanzen je Benutzer, geteilt mit
+        allen anderen Programmen) → Echtzeit-Überwachung komplett aus.
+        Die Zahl der inotify-Instanzen darf NICHT mit der Zahl der
+        Beobachtungspunkte wachsen: höchstens 4, egal wie viele Ordner und
+        Programme. Und neue Dateien kommen in Echtzeit an."""
+        monkeypatch.setenv("HOME", str(tmp_path / "fake-home"))
+        home, ziel = tmp_path / "home", tmp_path / "ziel"
+        ziel.mkdir()
+        for ordner in ("Dokumente", "Bilder", "Downloads", "Musik", "Videos",
+                       "Schreibtisch", "Vorlagen", "Notizen", "Archiv", "Projekte"):
+            for u in range(15):
+                (home / ordner / f"unter{u}").mkdir(parents=True)
+        for app in range(60):  # viele Flatpak-Programme mit Einstellungen
+            cfgdir = home / ".var" / "app" / f"org.example.App{app}" / "config"
+            cfgdir.mkdir(parents=True)
+            (cfgdir / "settings.ini").write_text("x")
+        vorher = _inotify_instanzen()
+        e = SyncEngine(_config(tmp_path, home, ziel,
+                               presets_enabled=["flatpak_config", "desktop"]),
+                       StateDB(tmp_path / "s.db"), LOG)
+        e.start()
+        try:
+            _warte_bis_alles_aktuell(e, timeout=180)
+            time.sleep(3)  # Aufbau der Überwachung läuft asynchron
+            instanzen = _inotify_instanzen() - vorher
+>           assert instanzen <= 4, (
+                f"{instanzen} inotify-Instanzen für die Überwachung – wächst mit "
+                "der Zahl der Beobachtungspunkte und stößt an das Linux-Limit.")
+E               AssertionError: 126 inotify-Instanzen für die Überwachung – wächst mit der Zahl der Beobachtungspunkte und stößt an das Linux-Limit.
+E               assert 126 <= 4
+
+acceptance/test_abnahme_2_1_3.py:284: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  abnahme-2.1.3:engine.py:480 Echtzeit-Überwachung nicht möglich ([Errno 24] inotify instance limit reached). Änderungen werden über den regelmäßigen Abgleich übernommen.
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_2_1_3.py::test_neue_datei_kommt_auch_waehrend_des_abgleichs_schnell_an
+FAILED acceptance/test_abnahme_2_1_3.py::test_stuendlicher_abgleich_ist_auch_ueber_netzlaufwerk_schnell
+FAILED acceptance/test_abnahme_2_1_3.py::test_anzeige_zeigt_nie_gestoppt_solange_crosswalk_arbeitet
+FAILED acceptance/test_abnahme_2_1_3.py::test_letzte_uebertragung_bleibt_nach_neustart_sichtbar
+FAILED acceptance/test_abnahme_2_1_3.py::test_zeitleiste_daten_in_wenigen_sekunden
+FAILED acceptance/test_abnahme_2_1_3.py::test_echtzeit_ueberwachung_braucht_nur_wenige_inotify_instanzen
+=================== 6 failed, 7 passed in 182.98s (0:03:02) ====================
+
+
+====================================================================
+TEIL 2 – Stand 2.1.3 (Auslieferungszip mit Befunden 1-5, VOR Befund 0)
++ watchdog 3.0.0: Nur Test 6 schlägt fehl – mit exakt der
+Praxis-Warnung „[Errno 24] inotify instance limit reached" nach dem
+Aufbau der Beobachtungspunkte. Die übrigen 12 bleiben grün (Befunde
+1-5 waren dort bereits umgesetzt).
+====================================================================
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/alt213
+plugins: anyio-4.9.0
+collecting ... collected 13 items
+
+acceptance/test_abnahme_2_1_2.py::test_assistent_stellt_thunderbird_her_obwohl_es_schon_einmal_lief PASSED [  7%]
+acceptance/test_abnahme_2_1_2.py::test_vorheriger_programmordner_wird_aufbewahrt_nicht_geloescht PASSED [ 15%]
+acceptance/test_abnahme_2_1_2.py::test_zeitleiste_und_assistent_verhalten_sich_gleich PASSED [ 23%]
+acceptance/test_abnahme_2_1_2.py::test_dokumente_behalten_die_konfliktregel PASSED [ 30%]
+acceptance/test_abnahme_2_1_2.py::test_jeder_angebotene_stand_ist_nach_dem_ausduennen_exakt PASSED [ 38%]
+acceptance/test_abnahme_2_1_2.py::test_geloeschte_wiederhergestellte_datei_wird_spaeter_mitgeloescht PASSED [ 46%]
+acceptance/test_abnahme_2_1_2.py::test_neuer_rechner_loescht_keine_vorhandene_sicherung PASSED [ 53%]
+acceptance/test_abnahme_2_1_3.py::test_neue_datei_kommt_auch_waehrend_des_abgleichs_schnell_an PASSED [ 61%]
+acceptance/test_abnahme_2_1_3.py::test_stuendlicher_abgleich_ist_auch_ueber_netzlaufwerk_schnell PASSED [ 69%]
+acceptance/test_abnahme_2_1_3.py::test_anzeige_zeigt_nie_gestoppt_solange_crosswalk_arbeitet PASSED [ 76%]
+acceptance/test_abnahme_2_1_3.py::test_letzte_uebertragung_bleibt_nach_neustart_sichtbar PASSED [ 84%]
+acceptance/test_abnahme_2_1_3.py::test_zeitleiste_daten_in_wenigen_sekunden PASSED [ 92%]
+acceptance/test_abnahme_2_1_3.py::test_echtzeit_ueberwachung_braucht_nur_wenige_inotify_instanzen FAILED [100%]
+
+=================================== FAILURES ===================================
+_______ test_echtzeit_ueberwachung_braucht_nur_wenige_inotify_instanzen ________
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-21/test_echtzeit_ueberwachung_bra0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f109246acf0>
+
+    def test_echtzeit_ueberwachung_braucht_nur_wenige_inotify_instanzen(tmp_path, monkeypatch):
+        """Praxistest: 152 Beobachtungspunkte → „inotify instance
+        limit reached“ (Linux-Standard: 128 Instanzen je Benutzer, geteilt mit
+        allen anderen Programmen) → Echtzeit-Überwachung komplett aus.
+        Die Zahl der inotify-Instanzen darf NICHT mit der Zahl der
+        Beobachtungspunkte wachsen: höchstens 4, egal wie viele Ordner und
+        Programme. Und neue Dateien kommen in Echtzeit an."""
+        monkeypatch.setenv("HOME", str(tmp_path / "fake-home"))
+        home, ziel = tmp_path / "home", tmp_path / "ziel"
+        ziel.mkdir()
+        for ordner in ("Dokumente", "Bilder", "Downloads", "Musik", "Videos",
+                       "Schreibtisch", "Vorlagen", "Notizen", "Archiv", "Projekte"):
+            for u in range(15):
+                (home / ordner / f"unter{u}").mkdir(parents=True)
+        for app in range(60):  # viele Flatpak-Programme mit Einstellungen
+            cfgdir = home / ".var" / "app" / f"org.example.App{app}" / "config"
+            cfgdir.mkdir(parents=True)
+            (cfgdir / "settings.ini").write_text("x")
+        vorher = _inotify_instanzen()
+        e = SyncEngine(_config(tmp_path, home, ziel,
+                               presets_enabled=["flatpak_config", "desktop"]),
+                       StateDB(tmp_path / "s.db"), LOG)
+        e.start()
+        try:
+            _warte_bis_alles_aktuell(e, timeout=180)
+            time.sleep(3)  # Aufbau der Überwachung läuft asynchron
+            instanzen = _inotify_instanzen() - vorher
+>           assert instanzen <= 4, (
+                f"{instanzen} inotify-Instanzen für die Überwachung – wächst mit "
+                "der Zahl der Beobachtungspunkte und stößt an das Linux-Limit.")
+E               AssertionError: 126 inotify-Instanzen für die Überwachung – wächst mit der Zahl der Beobachtungspunkte und stößt an das Linux-Limit.
+E               assert 126 <= 4
+
+acceptance/test_abnahme_2_1_3.py:284: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  abnahme-2.1.3:engine.py:558 Echtzeit-Überwachung nicht möglich ([Errno 24] inotify instance limit reached). Änderungen werden über den regelmäßigen Abgleich übernommen.
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_2_1_3.py::test_echtzeit_ueberwachung_braucht_nur_wenige_inotify_instanzen
+======================== 1 failed, 12 passed in 53.62s =========================

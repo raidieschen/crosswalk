@@ -1,0 +1,66 @@
+===== VORHER =====
+--- applications/:
+crosswalk.desktop
+fremd.desktop
+org.crosswalk.Crosswalk.desktop
+--- autostart/:
+crosswalk.desktop
+fremd.desktop
+--- hicolor/*/apps/ + lose:
+/tmp/umzug-037/home/.local/share/icons/crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/16x16/apps/crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/256x256/apps/crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/48x48/apps/crosswalk.png
+install.sh Rückgabewert: 0
+===== NACHHER =====
+--- applications/:
+de.f43.Crosswalk.desktop
+fremd.desktop
+--- autostart/:
+de.f43.Crosswalk.desktop
+fremd.desktop
+--- hicolor/*/apps/ + lose:
+/tmp/umzug-037/home/.local/share/icons/hicolor/128x128/apps/de.f43.Crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/16x16/apps/de.f43.Crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/24x24/apps/de.f43.Crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/256x256/apps/de.f43.Crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/32x32/apps/de.f43.Crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/48x48/apps/de.f43.Crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/512x512/apps/de.f43.Crosswalk.png
+/tmp/umzug-037/home/.local/share/icons/hicolor/64x64/apps/de.f43.Crosswalk.png
+--- Menüeintrag neu:
+[Desktop Entry]
+Type=Application
+Name=Crosswalk
+Comment=Sichert deine Dateien auf dem Netzlaufwerk
+Comment[en]=Backs up your files on the network drive
+Comment[fr]=Sauvegarde vos fichiers sur le lecteur réseau
+Comment[es]=Guarda tus archivos en la unidad de red
+Exec=/tmp/umzug-037/home/.local/bin/crosswalk --show
+Icon=de.f43.Crosswalk
+Terminal=false
+Categories=Utility;FileTools;
+Keywords=synology;sync;backup;
+StartupNotify=true
+StartupWMClass=de.f43.Crosswalk
+--- Autostart neu:
+[Desktop Entry]
+Type=Application
+Name=Crosswalk
+Comment=Sichert deine Dateien auf dem Netzlaufwerk
+Comment[en]=Backs up your files on the network drive
+Comment[fr]=Sauvegarde vos fichiers sur le lecteur réseau
+Comment[es]=Guarda tus archivos en la unidad de red
+Exec=/tmp/umzug-037/home/.local/bin/crosswalk --hidden
+Icon=de.f43.Crosswalk
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3
+--- Einstellungen/Datenbank unangetastet?
+{"target": "/mnt/nas"}
+DATENBANK
+--- pkill-Aufrufe:
+pkill -f crosswalk.gui.tray
+pkill -f python3 -m crosswalk
+--- Verbotene Aufrufe:
+(keine)

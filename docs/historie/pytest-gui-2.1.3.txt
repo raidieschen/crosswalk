@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/agents/output/Crosswalk
+collecting ... collected 17 items
+
+tests/test_gui_smoke.py::test_window_builds_and_pages_exist dbus-daemon[22197]: [session uid=999 pid=22197] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=999 pid=22198 comm="/usr/bin/python3 -m pytest -v tests/test_gui_smoke" label="kernel")
+dbus-daemon[22197]: [session uid=999 pid=22197] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[22215]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=999 pid=22198 comm="/usr/bin/python3 -m pytest -v tests/test_gui_smoke" label="kernel")
+dbus-daemon[22215]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+PASSED       [  5%]
+tests/test_gui_smoke.py::test_status_updates_from_snapshot PASSED        [ 11%]
+tests/test_gui_smoke.py::test_status_gerade_eben_bereich PASSED          [ 17%]
+tests/test_gui_smoke.py::test_tab_switching PASSED                       [ 23%]
+tests/test_gui_smoke.py::test_theme_switching PASSED                     [ 29%]
+tests/test_gui_smoke.py::test_delete_guard_dialog_flow PASSED            [ 35%]
+tests/test_gui_smoke.py::test_selection_page_lists_home_folders PASSED   [ 41%]
+tests/test_gui_smoke.py::test_wizard_builds_three_steps PASSED           [ 47%]
+tests/test_gui_smoke.py::test_wizard_shows_existing_backup_options PASSED [ 52%]
+tests/test_gui_smoke.py::test_restore_wizard_flow PASSED                 [ 58%]
+tests/test_gui_smoke.py::test_excludes_hint_accept_flow PASSED           [ 64%]
+tests/test_gui_smoke.py::test_human_size_deutsch_dezimal PASSED          [ 70%]
+tests/test_gui_smoke.py::test_einstellungen_refresh_laedt_neues_ziel PASSED [ 76%]
+tests/test_gui_smoke.py::test_einstellungen_zeigt_aufbewahrte_daten PASSED [ 82%]
+tests/test_gui_smoke.py::test_kein_sichtbarer_synology_hinweis_mehr PASSED [ 88%]
+tests/test_gui_smoke.py::test_no_qt_anywhere PASSED                      [ 94%]
+tests/test_gui_smoke.py::test_status_eingeschraenkte_ueberwachung_ehrlich PASSED [100%]
+
+============================== 17 passed in 7.27s ==============================

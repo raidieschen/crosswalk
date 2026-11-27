@@ -1,0 +1,1219 @@
+# Crosswalk – Katalog en (0.3.0, A4).
+# Quellsprache Deutsch; Begriffe nach dem verbindlichen Glossar
+# (Arbeitsauftrag 0.3.0, Abschnitt 3).
+msgid ""
+msgstr "Project-Id-Version: Crosswalk 0.3.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\nDer richtige Prüfpunkt wäre: {punkt}\nDiesen unter „Erweitert“ eintragen (oder Knopf „Automatisch“ nutzen)."
+msgstr "\nThe correct checkpoint would be: {punkt}\nEnter it under “Advanced” (or use the “Automatic” button)."
+
+msgid "\nEntweder das Netzlaufwerk verbinden – oder den Prüfpunkt unter „Erweitert“ prüfen."
+msgstr "\nEither connect the network drive – or check the checkpoint under “Advanced”."
+
+msgid " Die Arbeitsplatz-Einstellungen wurden eingespielt und werden nach der nächsten Anmeldung vollständig wirksam."
+msgstr " The desktop settings were applied and will take full effect after your next login."
+
+msgid " Es lag kein Abzug der Arbeitsplatz-Einstellungen in diesem Stand – Starter und Skripte sind wieder da."
+msgstr " This version did not contain a snapshot of the desktop settings – launchers and scripts are back."
+
+# Übersetzer: strftime-Format (Datum und Uhrzeit).
+msgid " · letzter Versuch %H:%M"
+msgstr " · last attempt %H:%M"
+
+# Übersetzer: strftime-Format (Datum und Uhrzeit).
+msgid "%d.%m.%Y"
+msgstr "%Y-%m-%d"
+
+# Übersetzer: strftime-Format (Datum und Uhrzeit).
+msgid "%d.%m.%Y %H:%M"
+msgstr "%Y-%m-%d %H:%M"
+
+msgid "(leer)"
+msgstr "(empty)"
+
+msgid "Abbrechen"
+msgstr "Cancel"
+
+msgid "Abmelden, wiederherstellen, wieder anmelden."
+msgstr "Log out, restore, log back in."
+
+msgid "Aktueller Stand auf dem NAS"
+msgstr "Current version on the NAS"
+
+msgid "Alle Dateien dieses Bausteins werden auf {zeitpunkt} zurückgesetzt. Der aktuelle Stand bleibt als ältere Version erhalten."
+msgstr "All files of this building block will be reset to {zeitpunkt}. The current version is kept as an older version."
+
+msgid "Alle Dateien dieses Bausteins werden so wiederhergestellt, wie sie aktuell im Sicherungsordner liegen."
+msgstr "All files of this building block will be restored as they currently are in the backup folder."
+
+msgid "Alle Dateien sind auf dem neuesten Stand."
+msgstr "All files are up to date."
+
+msgid "Alle Stände der letzten 24 Stunden bleiben erhalten, von jedem älteren Tag innerhalb dieser Frist die jeweils letzte Fassung. Der letzte ältere Stand einer Datei bleibt immer erhalten – bei gelöschten Dateien bis zum Ende der Papierkorb-Frist (0 = ältere Stände nicht ausdünnen)."
+msgstr "All versions from the last 24 hours are kept; for each older day within this period, the last version of that day. The last older version of a file is always kept – for deleted files until the end of the trash period (0 = do not thin out older versions)."
+
+msgid "Alle erneut versuchen"
+msgstr "Retry all"
+
+msgid "Alle gemeldeten Dateien werden erneut versucht."
+msgstr "All reported files will be tried again."
+
+msgid "Alles"
+msgstr "All"
+
+msgid "Alles aktuell"
+msgstr "All up to date"
+
+msgid "Alles aktuell."
+msgstr "All up to date."
+
+msgid "Alles aktuell. Zuletzt gesichert: {datei} um {zeit}"
+msgstr "All up to date. Last backed up: {datei} at {zeit}"
+
+msgid "Alles andere ist gesichert."
+msgstr "Everything else is backed up."
+
+msgid "Alles gesichert – Echtzeit-Überwachung ausgefallen"
+msgstr "All backed up – real-time monitoring has failed"
+
+msgid "Alles gesichert – Echtzeit-Überwachung eingeschränkt"
+msgstr "All backed up – real-time monitoring is limited"
+
+msgid "Alles gesichert – Überwachung eingeschränkt."
+msgstr "All backed up – monitoring limited."
+
+msgid "Alles klar – der Ordner bleibt dabei."
+msgstr "All right – the folder stays included."
+
+msgid "Alles, was du im Dateimanager siehst, wird gesichert. Neue Ordner werden später automatisch mitgesichert. Schalte ab, was nicht dabei sein soll."
+msgstr "Everything you see in the file manager is backed up. New folders are included automatically later on. Switch off what should not be included."
+
+msgid "Alles, was du im Dateimanager siehst, wird gesichert. Versteckte Arbeitsdaten der Programme bleiben außen vor – bis auf die Programmdaten, die du unten ankreuzt."
+msgstr "Everything you see in the file manager is backed up. Hidden working data of programs stays out – except for the program data you tick below."
+
+msgid "Anderen Ordner wählen"
+msgstr "Choose a different folder"
+
+msgid "Ansicht leeren"
+msgstr "Clear view"
+
+msgid "Auf dem Netzlaufwerk behalten"
+msgstr "Keep on the network drive"
+
+msgid "Aufbewahrte Daten"
+msgstr "Kept data"
+
+msgid "Aufbewahrte Daten gelöscht."
+msgstr "Kept data deleted."
+
+msgid "Aufbewahrte Daten löschen …"
+msgstr "Delete kept data …"
+
+msgid "Aufbewahrte Daten löschen?"
+msgstr "Delete kept data?"
+
+msgid "Aufklappen"
+msgstr "Expand"
+
+msgid "Aufräumen …"
+msgstr "Clean up …"
+
+msgid "Ausschlüsse gespeichert."
+msgstr "Exclusions saved."
+
+msgid "Auswahl"
+msgstr "Selection"
+
+msgid "Automatisch"
+msgstr "Automatic"
+
+msgid "Automatisch mit dem Notebook starten"
+msgstr "Start automatically with the notebook"
+
+msgid "Autostart konnte nicht geändert werden – siehe Protokoll."
+msgstr "Autostart could not be changed – see the log."
+
+msgid "Baustein-Stände behalten für (Tage)"
+msgstr "Keep building block versions for (days)"
+
+msgid "Beenden"
+msgstr "Quit"
+
+msgid "Beim Wiederherstellen von Programmdaten bewahrt Crosswalk die bisherigen Daten dieses Rechners auf statt sie zu löschen. Wenn du sie nicht mehr brauchst, kannst du sie hier entfernen."
+msgstr "When restoring program data, Crosswalk keeps this computer’s existing data instead of deleting it. If you no longer need it, you can remove it here."
+
+msgid "Belegt im persönlichen Ordner"
+msgstr "Used in the personal folder"
+
+msgid "Bisherige Daten wurden aufbewahrt"
+msgstr "Previous data was kept"
+
+msgid "Bitte abmelden, wiederherstellen und wieder anmelden. Die Desktop-Einstellungen werden erst beim Anmelden vollständig übernommen."
+msgstr "Please log out, restore and log back in. The desktop settings only take full effect when you log in."
+
+msgid "Bitte das Programm zuerst vollständig beenden – sonst überschreibt es die wiederhergestellten Daten sofort wieder."
+msgstr "Please quit the program completely first – otherwise it will immediately overwrite the restored data again."
+
+msgid "Bitte zuerst den Sicherungsordner eintragen und speichern."
+msgstr "Please enter and save the backup folder first."
+
+msgid "Bitte zuerst den Sicherungsordner eintragen."
+msgstr "Please enter the backup folder first."
+
+msgid "Bitte zuerst unter „Einstellungen“ den Sicherungsordner eintragen."
+msgstr "Please enter the backup folder under “Settings” first."
+
+msgid "Brave schließen, wiederherstellen, Brave starten."
+msgstr "Close Brave, restore, start Brave."
+
+msgid "Browser (Brave)"
+msgstr "Browser (Brave)"
+
+msgid "Crosswalk einrichten"
+msgstr "Set up Crosswalk"
+
+msgid "Crosswalk prüft gerade deine Dateien – neue Änderungen werden trotzdem sofort gesichert."
+msgstr "Crosswalk is checking your files – new changes are still backed up right away."
+
+msgid "Crosswalk sichert deine Dateien automatisch auf dein Netzlaufwerk. Zuerst: Wohin soll gesichert werden?"
+msgstr "Crosswalk backs up your files to your network drive automatically. First: where should the backup go?"
+
+msgid "Crosswalk sollte gerade sehr viele Dateien auf einmal löschen. Das passiert auch, wenn das Netzlaufwerk nicht richtig verbunden ist oder ein Ordner versehentlich umbenannt wurde.\n\nZur Sicherheit wurden die Löschaufträge gestoppt.\n\n„Löschaufträge verwerfen“: Nichts wird gelöscht, Crosswalk sichert weiter.\n„Löschungen zulassen“: Die Dateien werden wirklich entfernt."
+msgstr "Crosswalk was about to delete a very large number of files at once. This can also happen when the network drive is not connected properly or a folder was renamed by accident.\n\nFor safety, the deletion jobs were stopped.\n\n“Discard deletion jobs”: nothing is deleted, Crosswalk keeps backing up.\n“Allow deletions”: the files really are removed."
+
+msgid "Crosswalk sollte gerade sehr viele Dateien auf einmal löschen. Das passiert meist, wenn Crosswalk auf einem neuen Rechner eingerichtet wurde.\n\nIm Zweifel: verwerfen – es geht nichts verloren. Alle Dateien bleiben auf dem Netzlaufwerk erhalten.\n\n„Löschaufträge verwerfen“ (empfohlen): Nichts wird gelöscht, Crosswalk sichert weiter.\n„Löschungen zulassen“: Die Dateien werden wirklich entfernt."
+msgstr "Crosswalk was about to delete a very large number of files at once. This usually happens when Crosswalk was set up on a new computer.\n\nWhen in doubt: discard – nothing is lost. All files remain on the network drive.\n\n“Discard deletion jobs” (recommended): nothing is deleted, Crosswalk keeps backing up.\n“Allow deletions”: the files really are removed."
+
+msgid "Crosswalk startet im Hintergrund und meldet sich im Systembereich."
+msgstr "Crosswalk starts in the background and shows up in the system tray."
+
+msgid "Crosswalk vergleicht deine Dateien mit der Sicherung. Neue Änderungen werden trotzdem sofort gesichert."
+msgstr "Crosswalk is comparing your files with the backup. New changes are still backed up right away."
+
+msgid "Crosswalk öffnen"
+msgstr "Open Crosswalk"
+
+msgid "Danach: {hinweis}"
+msgstr "Afterwards: {hinweis}"
+
+msgid "Das Netzlaufwerk ist am Prüfpunkt nicht verbunden: {punkt}"
+msgstr "The network drive is not connected at the checkpoint: {punkt}"
+
+msgid "Das Netzlaufwerk ist nicht erreichbar. Änderungen werden gesammelt und automatisch nachgeholt, sobald es wieder da ist."
+msgstr "The network drive is not reachable. Changes are collected and automatically caught up on as soon as it is back."
+
+msgid "Das betreffende Programm schließen, wiederherstellen, Programm starten."
+msgstr "Close the program in question, restore, start the program."
+
+msgid "Das kann beim ersten Mal oder nach vielen Änderungen einen Moment dauern – Crosswalk liest die Sicherung gerade vollständig ein."
+msgstr "This can take a moment the first time or after many changes – Crosswalk is reading in the backup completely."
+
+msgid "Datei suchen …"
+msgstr "Search for a file …"
+
+msgid "Dateien werden erfasst …"
+msgstr "Files are being registered …"
+
+msgid "Dateien werden gerade übertragen …"
+msgstr "Files are being transferred …"
+
+msgid "Daten auf diesen Rechner zurückholen"
+msgstr "Bring data back to this computer"
+
+msgid "Daten zurückholen"
+msgstr "Bring data back"
+
+msgid "Daten, die früher gesichert wurden, aber nicht mehr zur Auswahl gehören (z. B. Überreste älterer Versionen), bleiben liegen, bis du sie hier aufräumst. Sie wandern in den Papierkorb auf dem Netzlaufwerk – nichts wird endgültig gelöscht."
+msgstr "Data that was backed up in the past but no longer belongs to the selection (e.g. remains of older versions) stays put until you clean it up here. It is moved to the trash on the network drive – nothing is deleted permanently."
+
+msgid "Deine Ausschluss-Liste stammt noch aus einer früheren Version und schließt u. a. die Projekt-Historie (.git) und Ordner namens „Cache“ aus. Die verbesserte Liste nimmt beides wieder auf – eigene Muster gehen dabei verloren."
+msgstr "Your exclusion list still comes from an earlier version and excludes, among others, the project history (.git) and folders named “Cache”. The improved list includes both again – your own patterns are lost in the process."
+
+msgid "Deine Konten, Einstellungen, Filter, Add-ons und Adressbücher. Die E-Mails selbst liegen auf dem Mailserver und werden nach einer Wiederherstellung neu geladen."
+msgstr "Your accounts, settings, filters, add-ons and address books. The e-mails themselves live on the mail server and are downloaded again after a restore."
+
+msgid "Deine Liste bleibt, wie sie ist."
+msgstr "Your list stays as it is."
+
+msgid "Deine Ordner"
+msgstr "Your folders"
+
+msgid "Deine Sicherung"
+msgstr "Your backup"
+
+msgid "Deine bisherigen Daten auf diesem Rechner wurden nicht gelöscht, sondern aufbewahrt unter:\n{orte}\n\nWenn du sie nicht mehr brauchst, kannst du sie unter „Einstellungen → Erweitert: Aufbewahrte Daten“ entfernen."
+msgstr "Your previous data on this computer was not deleted but kept at:\n{orte}\n\nIf you no longer need it, you can remove it under “Settings → Advanced: Kept data”."
+
+msgid "Deine bisherigen Programmdaten auf diesem Rechner wurden nicht gelöscht, sondern aufbewahrt unter:\n{orte}"
+msgstr "Your previous program data on this computer was not deleted but kept at:\n{orte}"
+
+msgid "Der Aufbewahrungsordner ließ sich nicht öffnen."
+msgstr "The folder with the kept data could not be opened."
+
+msgid "Der Ordner wurde gespeichert, aber der Neustart der Überwachung meldete ein Problem:\n{fehler}\n\nDetails stehen im Protokoll."
+msgstr "The folder was saved, but restarting the monitoring reported a problem:\n{fehler}\n\nDetails are in the log."
+
+msgid "Der Ordner „{name}“ ist neu und {groesse} groß. Er wird ab jetzt automatisch mitgesichert."
+msgstr "The folder “{name}” is new and {groesse} in size. It is now backed up automatically."
+
+msgid "Der Sicherungsordner darf nicht innerhalb des zu sichernden Ordners liegen."
+msgstr "The backup folder must not be inside the folder being backed up."
+
+msgid "Der Sicherungsordner ist nicht beschreibbar: {fehler}"
+msgstr "The backup folder is not writable: {fehler}"
+
+msgid "Der Sicherungsordner ist nicht erreichbar – ist das Netzlaufwerk verbunden?"
+msgstr "The backup folder is not reachable – is the network drive connected?"
+
+msgid "Der Sicherungsordner liegt auf einem eingehängten Laufwerk. Crosswalk prüft normalerweise, ob das Netzlaufwerk wirklich verbunden ist – dazu fehlt noch die Angabe unter „Erweitert“. Beim Speichern versucht Crosswalk, sie selbst zu ermitteln."
+msgstr "The backup folder is on a mounted drive. Crosswalk normally checks that the network drive is really connected – the entry under “Advanced” is still missing for that. When saving, Crosswalk tries to determine it itself."
+
+msgid "Der Sicherungsordner lässt sich nicht öffnen – ist das Netzlaufwerk verbunden?"
+msgstr "The backup folder cannot be opened – is the network drive connected?"
+
+msgid "Der eingetragene Prüfpunkt existiert nicht: {punkt}"
+msgstr "The entered checkpoint does not exist: {punkt}"
+
+msgid "Der zu sichernde Ordner ist nicht erreichbar."
+msgstr "The folder to back up is not reachable."
+
+msgid "Desktop-Einstellungen und eigene Starter"
+msgstr "Desktop settings and custom launchers"
+
+msgid "Details: {fehler}"
+msgstr "Details: {fehler}"
+
+msgid "Die Datei wird an ihrem ursprünglichen Ort wiederhergestellt."
+msgstr "The file is restored to its original location."
+
+msgid "Die Datei wird durch {was} ersetzt. Der jetzige Stand bleibt als älterer Stand erhalten."
+msgstr "The file will be replaced by {was}. The current version is kept as an older version."
+
+msgid "Die Dateien werden aus dem Sicherungsordner kopiert. Das Fenster bitte offen lassen."
+msgstr "The files are being copied from the backup folder. Please keep the window open."
+
+msgid "Die Sicherung ist pausiert."
+msgstr "The backup is paused."
+
+msgid "Die Sicherung läuft nicht."
+msgstr "The backup is not running."
+
+msgid "Diese Ordner liegen in deiner Sicherung. Hake ab, was du auf diesen Rechner zurückholen möchtest. Dateien, die es hier schon gibt, bleiben liegen – die Sicherung wird danebengelegt, nichts wird überschrieben."
+msgstr "These folders are in your backup. Tick what you want to bring back to this computer. Files that already exist here stay put – the backup is placed next to them, nothing is overwritten."
+
+msgid "Diese Programme haben Daten in deiner Sicherung. Wichtig: das Programm vorher installieren, aber nicht starten – sonst überschreibt es die zurückgeholten Daten wieder."
+msgstr "These programs have data in your backup. Important: install the program first but do not start it – otherwise it overwrites the restored data again."
+
+msgid "Diese Übersicht gilt für die Sicherung des persönlichen Ordners. Umstellen kannst du das unter „Einstellungen“ → „Erweitert“."
+msgstr "This overview applies to the backup of the personal folder. You can change that under “Settings” → “Advanced”."
+
+msgid "Dokumentation nicht gefunden."
+msgstr "Documentation not found."
+
+msgid "Dokumentation öffnen"
+msgstr "Open documentation"
+
+msgid "Dorthin sichert Crosswalk deine Dateien – der Ordner auf deinem Netzlaufwerk."
+msgstr "This is where Crosswalk backs up your files – the folder on your network drive."
+
+msgid "Dunkel"
+msgstr "Dark"
+
+msgid "Durchsuchen …"
+msgstr "Browse …"
+
+msgid "E-Mail-Programm (Thunderbird)"
+msgstr "E-mail program (Thunderbird)"
+
+msgid "Einige Ordner werden nur alle 5 Minuten geprüft."
+msgstr "Some folders are only checked every 5 minutes."
+
+msgid "Einrichtung abgeschlossen – der erste Abgleich läuft. Das kann bei vielen Dateien dauern."
+msgstr "Setup complete – the first check is running. With many files this can take a while."
+
+msgid "Einstellung erhöht – die Überwachung wird jetzt neu aufgebaut."
+msgstr "Setting raised – monitoring is now being rebuilt."
+
+msgid "Einstellungen"
+msgstr "Settings"
+
+msgid "Einstellungen deiner Programme (Software-Store)"
+msgstr "Settings of your programs (Software Store)"
+
+msgid "Einstellungen der Programme aus dem Software-Store, z. B. OnlyOffice. Ohne Zwischenspeicher."
+msgstr "Settings of the programs from the Software Store, e.g. OnlyOffice. Without caches."
+
+msgid "Einstellungen gespeichert."
+msgstr "Settings saved."
+
+msgid "Einstellungen speichern"
+msgstr "Save settings"
+
+msgid "Einstellungen und Daten dieser Programme – zum Beispiel Adressbücher, Lesezeichen und gespeicherte Zugänge."
+msgstr "Settings and data of these programs – for example address books, bookmarks and saved accounts."
+
+msgid "Empfohlen: Gelöschte Dateien bleiben noch eine Weile auf dem Netzlaufwerk erhalten und lassen sich wiederherstellen."
+msgstr "Recommended: deleted files remain on the network drive for a while and can be restored."
+
+msgid "Endgültig löschen"
+msgstr "Delete permanently"
+
+msgid "Erkannte Programme"
+msgstr "Detected programs"
+
+msgid "Erneut prüfen"
+msgstr "Check again"
+
+msgid "Erneut versuchen"
+msgstr "Try again"
+
+msgid "Erscheinungsbild"
+msgstr "Appearance"
+
+msgid "Erster Abgleich (Indizierung)"
+msgstr "Initial check (indexing)"
+
+msgid "Erster Abgleich läuft …"
+msgstr "Initial check in progress …"
+
+msgid "Erweitert: Aufbewahrte Daten"
+msgstr "Advanced: Kept data"
+
+msgid "Erweitert: Aufräumen"
+msgstr "Advanced: Clean up"
+
+msgid "Erweitert: Ausgeschlossene Dateien"
+msgstr "Advanced: Excluded files"
+
+msgid "Erweitert: Baustein-Stände"
+msgstr "Advanced: Building block versions"
+
+msgid "Erweitert: Netzlaufwerk-Prüfung"
+msgstr "Advanced: Network drive check"
+
+msgid "Erweitert: Was gesichert wird"
+msgstr "Advanced: What is backed up"
+
+msgid "Es gab ein Problem – bitte Protokoll ansehen."
+msgstr "There was a problem – please check the log."
+
+msgid "Es gibt eine verbesserte Standardliste"
+msgstr "There is an improved default list"
+
+msgid "Es ist noch kein Sicherungsordner eingetragen."
+msgstr "No backup folder has been entered yet."
+
+msgid "Es liegt bereits eine Sicherung vor"
+msgstr "A backup already exists"
+
+msgid "Es wird ein selbst gewählter Ordner gesichert"
+msgstr "A folder of your choice is being backed up"
+
+msgid "Fehler"
+msgstr "Error"
+
+msgid "Fertig"
+msgstr "Done"
+
+msgid "Fortsetzen"
+msgstr "Resume"
+
+msgid "Für Anwender, die sich per SSH mit Servern verbinden oder E-Mails außerhalb von Thunderbird verschlüsseln. Wenn du nicht weißt, was das ist, brauchst du es nicht."
+msgstr "For users who connect to servers via SSH or encrypt e-mails outside Thunderbird. If you do not know what that is, you do not need it."
+
+msgid "Gefundene Programmdaten"
+msgstr "Program data found"
+
+msgid "Gelöschte Dateien"
+msgstr "Deleted files"
+
+msgid "Gelöschte Dateien bleiben dauerhaft auf dem Netzlaufwerk bestehen. Vorsicht: Das kann den Sicherungsordner auf Dauer aufblähen."
+msgstr "Deleted files stay on the network drive permanently. Caution: this can bloat the backup folder over time."
+
+msgid "Gelöschte Dateien im Papierkorb werden nach so vielen Tagen endgültig entfernt."
+msgstr "Deleted files in the trash are removed permanently after this many days."
+
+msgid "Gerade eben"
+msgstr "Just now"
+
+msgid "Gespeicherte Browser-Passwörter sind mit einem Schlüssel aus dem GNOME-Schlüsselbund verschlüsselt und lassen sich ohne diesen nicht wiederherstellen. Sie werden deshalb nicht gesichert – nutze für Passwörter einen Passwort-Manager oder Brave Sync."
+msgstr "Saved browser passwords are encrypted with a key from the GNOME keyring and cannot be restored without it. They are therefore not backed up – use a password manager or Brave Sync for passwords."
+
+msgid "Gespeicherte Passwörter des Systems (Schlüsselbund)"
+msgstr "Saved system passwords (keyring)"
+
+msgid "Gestoppt"
+msgstr "Stopped"
+
+msgid "Größe wird ermittelt …"
+msgstr "Size is being determined …"
+
+msgid "Hell"
+msgstr "Light"
+
+msgid "Hell, dunkel oder der Systemeinstellung folgen."
+msgstr "Light, dark or follow the system setting."
+
+msgid "Hier holst du frühere Stände deiner Dateien zurück und findest gelöschte Dateien wieder. Links die Datei wählen, rechts den gewünschten Stand."
+msgstr "Here you bring back earlier versions of your files and find deleted files again. Choose the file on the left, the desired version on the right."
+
+msgid "Hilfe"
+msgstr "Help"
+
+msgid "Hintergrundbild, Tastenkürzel, Erweiterungen der Oberfläche, Autostart-Einträge, selbst angelegte Programmstarter und eigene Skripte."
+msgstr "Wallpaper, keyboard shortcuts, desktop extensions, autostart entries, self-created program launchers and your own scripts."
+
+msgid "Hinzufügen"
+msgstr "Add"
+
+msgid "Im Ordner anzeigen"
+msgstr "Show in folder"
+
+msgid "Im Papierkorb"
+msgstr "In the trash"
+
+msgid "In Ordnung"
+msgstr "OK"
+
+msgid "In den Papierkorb auf dem Netzlaufwerk verschieben"
+msgstr "Move to the trash on the network drive"
+
+msgid "In den Papierkorb verschieben"
+msgstr "Move to trash"
+
+msgid "Jetzt erhöhen …"
+msgstr "Raise now …"
+
+msgid "Jetzt sichern"
+msgstr "Back up now"
+
+msgid "Kein eingehängtes Laufwerk gefunden – ist das Netzlaufwerk verbunden?"
+msgstr "No mounted drive found – is the network drive connected?"
+
+msgid "Keine Leseberechtigung"
+msgstr "No read permission"
+
+msgid "Keine Ordner gefunden."
+msgstr "No folders found."
+
+msgid "Keine Ordner in der Sicherung gefunden."
+msgstr "No folders found in the backup."
+
+msgid "Keine Programmdaten in der Sicherung gefunden."
+msgstr "No program data found in the backup."
+
+msgid "Keine Stände vorhanden."
+msgstr "No versions available."
+
+msgid "Keine Treffer für „{text}“"
+msgstr "No results for “{text}”"
+
+msgid "Keine unterstützten Programme gefunden"
+msgstr "No supported programs found"
+
+msgid "Keine vorhanden"
+msgstr "None"
+
+msgid "Lesefehler auf dem Datenträger"
+msgstr "Read error on the disk"
+
+msgid "Lesezeichen, Einstellungen und Erweiterungen deines Browsers. Verlauf und Zwischenspeicher werden nicht gesichert."
+msgstr "Bookmarks, settings and extensions of your browser. History and cache are not backed up."
+
+msgid "Letzte Sicherung"
+msgstr "Last backup"
+
+msgid "Letzter Stand vor dem Löschen"
+msgstr "Last version before deletion"
+
+msgid "Logdatei öffnen"
+msgstr "Open log file"
+
+msgid "Löschaufträge verwerfen"
+msgstr "Discard deletion jobs"
+
+msgid "Löschaufträge verworfen – nichts wurde gelöscht."
+msgstr "Deletion jobs discarded – nothing was deleted."
+
+msgid "Löschungen freigegeben – die Sicherung läuft weiter."
+msgstr "Deletions allowed – the backup continues."
+
+msgid "Löschungen zulassen"
+msgstr "Allow deletions"
+
+msgid "Markierungsdateien beachten (.nobackup)"
+msgstr "Respect marker files (.nobackup)"
+
+msgid "Mehr als {grenze} Treffer – bitte genauer suchen."
+msgstr "More than {grenze} results – please search more precisely."
+
+msgid "Mehr erfahren"
+msgstr "Learn more"
+
+msgid "Mehr erfahren …"
+msgstr "Learn more …"
+
+msgid "Meine Liste behalten"
+msgstr "Keep my list"
+
+msgid "Menü"
+msgstr "Menu"
+
+msgid "Mindestens zwei Zeichen eingeben."
+msgstr "Enter at least two characters."
+
+msgid "Entwickelt mit KI-Unterstützung"
+msgstr "Developed with AI assistance"
+
+msgid "Muster entfernen"
+msgstr "Remove pattern"
+
+msgid "Muster für Dateien, die nicht gesichert werden – z. B. „Downloads/tmp/*“ oder „*.part“. Normalerweise ist hier nichts zu tun: Versteckte Programmdaten bleiben automatisch außen vor."
+msgstr "Patterns for files that are not backed up – e.g. “Downloads/tmp/*” or “*.part”. Normally there is nothing to do here: hidden program data stays out automatically."
+
+msgid "Muster speichern"
+msgstr "Save patterns"
+
+msgid "Nach dem Wiederherstellen die Rechte prüfen: Der Ordner .ssh darf nur für dich lesbar sein."
+msgstr "After restoring, check the permissions: the .ssh folder must be readable by you only."
+
+msgid "Nach dieser Ruhepause wird eine geänderte Datei übertragen. Verhindert halbe Dateien beim Speichern."
+msgstr "A changed file is transferred after this quiet period. Prevents half-written files when saving."
+
+msgid "Nach so vielen Tagen werden ältere Stände von Programmdaten entfernt."
+msgstr "Older versions of program data are removed after this many days."
+
+msgid "Name vom Netzlaufwerk abgelehnt"
+msgstr "Name rejected by the network drive"
+
+msgid "Nein, später"
+msgstr "No, later"
+
+msgid "Netzlaufwerk-Prüfung fehlt"
+msgstr "Network drive check missing"
+
+msgid "Neu einlesen"
+msgstr "Read again"
+
+msgid "Neue Ordner werden automatisch mitgesichert."
+msgstr "New folders are backed up automatically."
+
+msgid "Neue Änderungen werden nur alle 5 Minuten geprüft."
+msgstr "New changes are only checked every 5 minutes."
+
+msgid "Neuer Ordner wird mitgesichert"
+msgstr "New folder is being backed up"
+
+msgid "Neues Muster (z. B. Downloads/tmp/*)"
+msgstr "New pattern (e.g. Downloads/tmp/*)"
+
+msgid "Nicht eingerichtet"
+msgstr "Not set up"
+
+msgid "Nicht erhöht – Crosswalk prüft Änderungen alle 5 Minuten."
+msgstr "Not raised – Crosswalk checks for changes every 5 minutes."
+
+msgid "Nicht erhöht: {meldung}. Crosswalk prüft betroffene Ordner weiterhin alle 5 Minuten."
+msgstr "Not raised: {meldung}. Crosswalk keeps checking the affected folders every 5 minutes."
+
+msgid "Nicht mehr ausgewählte Daten aufräumen?"
+msgstr "Clean up data that is no longer selected?"
+
+msgid "Nicht mehr ausgewählte Daten im Sicherungsordner aufräumen"
+msgstr "Clean up data in the backup folder that is no longer selected"
+
+msgid "Nicht sichern"
+msgstr "Do not back up"
+
+msgid "Nichts aufzuräumen – der Sicherungsordner enthält nur aktuell ausgewählte Daten."
+msgstr "Nothing to clean up – the backup folder only contains currently selected data."
+
+msgid "Nichts ausgewählt – bitte Häkchen setzen."
+msgstr "Nothing selected – please tick a box."
+
+msgid "Noch keine Logdatei vorhanden."
+msgstr "No log file yet."
+
+msgid "Noch nichts gesichert"
+msgstr "Nothing backed up yet"
+
+msgid "Normalerweise sichert Crosswalk deinen persönlichen Ordner. Der Sonderfall ist für besondere Situationen gedacht – z. B. genau ein Projektordner."
+msgstr "Crosswalk normally backs up your personal folder. The special case is meant for special situations – e.g. exactly one project folder."
+
+msgid "Nur Fehler"
+msgstr "Errors only"
+
+msgid "Nur Hinweise & Fehler"
+msgstr "Notices & errors only"
+
+msgid "Nur einen selbst gewählten Ordner sichern"
+msgstr "Back up only one folder of your choice"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Ordner in der Sicherung"
+msgstr "Folders in the backup"
+
+msgid "Ordner mit einer Datei namens „.nobackup“ oder „CACHEDIR.TAG“ werden nicht gesichert."
+msgstr "Folders containing a file named “.nobackup” or “CACHEDIR.TAG” are not backed up."
+
+msgid "Ordner öffnen"
+msgstr "Open folder"
+
+msgid "Papierkorb leeren nach"
+msgstr "Empty trash after"
+
+msgid "Passwörter, die Programme im System-Schlüsselbund ablegen, z. B. WLAN- oder Netzlaufwerk-Zugänge. Lässt sich nur mit demselben Anmeldepasswort wieder öffnen."
+msgstr "Passwords that programs store in the system keyring, e.g. Wi-Fi or network drive credentials. Can only be unlocked again with the same login password."
+
+msgid "Pausieren"
+msgstr "Pause"
+
+msgid "Pausiert"
+msgstr "Paused"
+
+msgid "Private Schlüssel liegen danach auf dem Netzlaufwerk. Nur aktivieren, wenn das Netzlaufwerk entsprechend geschützt ist."
+msgstr "Private keys will then be stored on the network drive. Only enable if the network drive is protected accordingly."
+
+msgid "Programm noch geöffnet"
+msgstr "Program still open"
+
+msgid "Programmdaten"
+msgstr "Program data"
+
+msgid "Programmdaten (Browser, E-Mail und Co.) ändern sich oft. Ihre älteren Stände werden zeitbasiert ausgedünnt: Die letzten 24 Stunden bleiben vollständig erhalten, danach ein Stand pro Tag. Gewöhnliche Dateien folgen der Tages-Regel aus „Ältere Stände und Papierkorb“ (oben)."
+msgstr "Program data (browser, e-mail and co.) changes often. Its older versions are thinned out by time: the last 24 hours are kept completely, then one version per day. Ordinary files follow the day rule from “Older versions and trash” (above)."
+
+msgid "Programmdaten höchstens alle … Minuten sichern"
+msgstr "Back up program data at most every … minutes"
+
+msgid "Programmdaten ändern sich ständig. Damit nicht jede Kleinigkeit sofort gesichert wird, wartet Crosswalk diesen Abstand ab – der letzte Stand kommt immer an. 0 = sofort."
+msgstr "Program data changes constantly. So that not every little thing is backed up immediately, Crosswalk waits for this interval – the latest version always arrives. 0 = immediately."
+
+msgid "Programmdaten: nächste Sicherung um {zeit}"
+msgstr "Program data: next backup at {zeit}"
+
+msgid "Protokoll"
+msgstr "Log"
+
+msgid "Protokoll anzeigen"
+msgstr "Show log"
+
+msgid "Protokoll filtern"
+msgstr "Filter log"
+
+msgid "Prüfe Dateien"
+msgstr "Checking files"
+
+msgid "Prüfe Ordner: {name}"
+msgstr "Checking folder: {name}"
+
+msgid "Prüfe Systemeinstellung …"
+msgstr "Checking system setting …"
+
+msgid "Prüfe Verbindung …"
+msgstr "Checking connection …"
+
+msgid "Prüfe …"
+msgstr "Checking …"
+
+msgid "Prüfe, ob das Netzlaufwerk verbunden ist. Sobald es wieder da ist, liest Crosswalk die Sicherung von selbst neu ein."
+msgstr "Check whether the network drive is connected. As soon as it is back, Crosswalk reads the backup in again by itself."
+
+msgid "Prüfpunkt (Mountpunkt, z. B. /mnt/nas/home)"
+msgstr "Checkpoint (mount point, e.g. /mnt/nas/home)"
+
+msgid "Prüfpunkt erkannt: {mount}"
+msgstr "Checkpoint detected: {mount}"
+
+msgid "Räume auf – die Dateien wandern in den Papierkorb auf dem Netzlaufwerk."
+msgstr "Cleaning up – the files are moved to the trash on the network drive."
+
+msgid "Schaltet die Übersicht „Was wird gesichert“ aus. Stattdessen wird genau der unten eingetragene Ordner gesichert."
+msgstr "Switches off the “What is backed up” overview. Instead, exactly the folder entered below is backed up."
+
+msgid "Schlüssel für Server und Verschlüsselung (SSH, GPG)"
+msgstr "Keys for servers and encryption (SSH, GPG)"
+
+msgid "Schritt {schritt} von 3"
+msgstr "Step {schritt} of 3"
+
+msgid "Sichert deine Dateien automatisch auf dem Netzlaufwerk – mit älteren Ständen, Papierkorb und Schutz vor Fehlgriffen."
+msgstr "Backs up your files to the network drive automatically – with older versions, a trash and protection against mishaps."
+
+msgid "Sicherung auf diesem Rechner fortführen"
+msgstr "Continue the backup on this computer"
+
+msgid "Sicherung wird eingelesen …"
+msgstr "Backup is being read in …"
+
+msgid "Sicherung wird fortgeführt – vorhandene Daten bleiben erhalten."
+msgstr "Backup is being continued – existing data is kept."
+
+msgid "Sicherung wird gelesen …"
+msgstr "Backup is being read …"
+
+msgid "Sicherung wird vorbereitet …"
+msgstr "Backup is being prepared …"
+
+msgid "Sicherungsordner"
+msgstr "Backup folder"
+
+msgid "Sicherungsordner gespeichert – der erste Abgleich läuft. Das kann bei vielen Dateien dauern."
+msgstr "Backup folder saved – the first check is running. With many files this can take a while."
+
+msgid "Sicherungsordner gespeichert."
+msgstr "Backup folder saved."
+
+msgid "Sicherungsordner nicht erreichbar"
+msgstr "Backup folder not reachable"
+
+msgid "Sicherungsordner prüfen"
+msgstr "Check backup folder"
+
+msgid "Sicherungsordner wählen"
+msgstr "Choose backup folder"
+
+msgid "Sicherungsordner öffnen"
+msgstr "Open backup folder"
+
+msgid "Sichtbare Ordner"
+msgstr "Visible folders"
+
+msgid "Sobald Crosswalk Dateien gesichert hat, findest du hier jede Datei mit ihren älteren Ständen und dem Papierkorb."
+msgstr "Once Crosswalk has backed up files, you will find every file here with its older versions and the trash."
+
+msgid "Sobald z. B. Thunderbird oder Brave eingerichtet ist, erscheinen ihre Bausteine hier."
+msgstr "Once e.g. Thunderbird or Brave is set up, their building blocks appear here."
+
+msgid "Sobald z. B. Thunderbird oder Brave eingerichtet ist, erscheinen ihre Bausteine unter „Auswahl“."
+msgstr "Once e.g. Thunderbird or Brave is set up, their building blocks appear under “Selection”."
+
+msgid "Sonderfall: eigener Ordner"
+msgstr "Special case: custom folder"
+
+msgid "Speichern"
+msgstr "Save"
+
+msgid "Sprache"
+msgstr "Language"
+
+msgid "Später"
+msgstr "Later"
+
+msgid "Stand vom {zeitpunkt}"
+msgstr "Version from {zeitpunkt}"
+
+msgid "Standard wiederherstellen"
+msgstr "Restore defaults"
+
+msgid "Standardmuster geladen – bitte noch „Muster speichern“ drücken."
+msgstr "Default patterns loaded – please still press “Save patterns”."
+
+msgid "Starte jetzt – ausstehende Übertragungen gehen sofort raus, danach folgt der Abgleich."
+msgstr "Starting now – pending transfers go out right away, then the check follows."
+
+msgid "Starte …"
+msgstr "Starting …"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stände"
+msgstr "Versions"
+
+msgid "Stände werden geladen …"
+msgstr "Versions are loading …"
+
+msgid "Suche läuft …"
+msgstr "Search in progress …"
+
+msgid "Sicherung läuft"
+msgstr "Backup in progress"
+
+msgid "Systemeinstellung"
+msgstr "System setting"
+
+msgid "Systemeinstellung erhöht – Crosswalk bemerkt jetzt jede Änderung sofort."
+msgstr "System setting raised – Crosswalk now notices every change right away."
+
+msgid "Systemeinstellung für die Dateiüberwachung erhöhen?"
+msgstr "Raise the system setting for file monitoring?"
+
+msgid "Systemeinstellung jetzt erhöhen …"
+msgstr "Raise system setting now …"
+
+msgid "Systemsprache"
+msgstr "System language"
+
+msgid "Thunderbird installieren, aber nicht starten. Ist es geöffnet, bitte schließen. Dann wiederherstellen und Thunderbird starten – die E-Mails werden vom Server neu geladen."
+msgstr "Install Thunderbird but do not start it. If it is open, please close it. Then restore and start Thunderbird – the e-mails are downloaded again from the server."
+
+msgid "Ungewöhnlich viele Löschungen"
+msgstr "Unusually many deletions"
+
+msgid "Verbesserte Standardliste übernommen."
+msgstr "Improved default list applied."
+
+msgid "Verbindung testen"
+msgstr "Test connection"
+
+msgid "Verhalten"
+msgstr "Behavior"
+
+msgid "Verschiebe in den Papierkorb: {name}"
+msgstr "Moving to trash: {name}"
+
+msgid "Versteckte Arbeitsdaten der Programme bleiben außen vor – bis auf diese Bausteine. Kreuze an, was gesichert werden soll."
+msgstr "Hidden working data of programs stays out – except for these building blocks. Tick what should be backed up."
+
+msgid "Wartezeit nach Änderung (Sekunden)"
+msgstr "Waiting time after change (seconds)"
+
+msgid "Warum ist die Überwachung eingeschränkt?"
+msgstr "Why is monitoring limited?"
+
+msgid "Was soll mit Dateien passieren, die du auf dem Notebook löschst?"
+msgstr "What should happen to files you delete on the notebook?"
+
+msgid "Weiter"
+msgstr "Next"
+
+msgid "Wie möchtest du weitermachen?"
+msgstr "How would you like to continue?"
+
+msgid "Wiederhergestellt – die Datei wird gleich wieder gesichert."
+msgstr "Restored – the file will be backed up again in a moment."
+
+msgid "Wiederherstellen"
+msgstr "Restore"
+
+msgid "Wiederherstellen hat nicht geklappt – Details stehen im Protokoll."
+msgstr "Restore failed – details are in the log."
+
+msgid "Wiederherstellung"
+msgstr "Restore"
+
+msgid "Wiederherstellung mit Hinweisen abgeschlossen"
+msgstr "Restore completed with notices"
+
+msgid "Wiederherstellung öffnen"
+msgstr "Open restore"
+
+msgid "Willkommen bei Crosswalk"
+msgstr "Welcome to Crosswalk"
+
+msgid "Wird beim nächsten Start von Crosswalk wirksam."
+msgstr "Takes effect the next time Crosswalk starts."
+
+msgid "Wird wiederhergestellt …"
+msgstr "Restoring …"
+
+msgid "Wähle links eine Datei, um ihre Stände zu sehen."
+msgstr "Choose a file on the left to see its versions."
+
+msgid "Wählen"
+msgstr "Choose"
+
+msgid "Zeitpunkt unbekannt"
+msgstr "Time unknown"
+
+msgid "Ziel nicht erreichbar"
+msgstr "Destination not reachable"
+
+msgid "Zu sichernden Ordner wählen"
+msgstr "Choose folder to back up"
+
+msgid "Zu sichernder Ordner (nur Sonderfall)"
+msgstr "Folder to back up (special case only)"
+
+msgid "Zuklappen"
+msgstr "Collapse"
+
+msgid "Zurück"
+msgstr "Back"
+
+msgid "Zähle …"
+msgstr "Counting …"
+
+msgid "ausstehende Übertragungen"
+msgstr "pending transfers"
+
+msgid "den Stand vom {zeitpunkt}"
+msgstr "the version from {zeitpunkt}"
+
+msgid "den aktuellen Stand im Sicherungsordner"
+msgstr "the current version in the backup folder"
+
+msgid "den aktuellen Stand vom {zeitpunkt}"
+msgstr "the current version from {zeitpunkt}"
+
+msgid "den gewählten Stand"
+msgstr "the selected version"
+
+msgid "die letzte Sicherung"
+msgstr "the last backup"
+
+msgid "gesichert"
+msgstr "backed up"
+
+msgid "in den Papierkorb"
+msgstr "to the trash"
+
+msgid "letzte Übertragung"
+msgstr "last transfer"
+
+msgid "unbekannt"
+msgstr "unknown"
+
+msgid "wiederhergestellt"
+msgstr "restored"
+
+msgid "wird ermittelt …"
+msgstr "being determined …"
+
+msgid "{dateien} Dateien/Minute · {rate} MB/s"
+msgstr "{dateien} files/minute · {rate} MB/s"
+
+msgid "{fortschritt} · {erledigt} von {gesamt} Dateien · {tempo}"
+msgstr "{fortschritt} · {erledigt} of {gesamt} files · {tempo}"
+
+msgid "{name} ist noch geöffnet"
+msgstr "{name} is still open"
+
+msgid "{name} wiederherstellen?"
+msgstr "Restore {name}?"
+
+msgid "{name} wurde wiederhergestellt"
+msgstr "{name} was restored"
+
+msgid "{name} {version} · läuft nativ auf diesem System"
+msgstr "{name} {version} · running natively on this system"
+
+msgid "{name}: Starte …"
+msgstr "{name}: Starting …"
+
+msgid "Ältere Stände aufbewahren (Tage)"
+msgstr "Keep older versions (days)"
+
+msgid "Ältere Stände und Papierkorb"
+msgstr "Older versions and trash"
+
+msgid "Älterer Stand"
+msgstr "Older version"
+
+msgid "Änderungsprotokoll"
+msgstr "Changelog"
+
+msgid "Änderungsprotokoll nicht gefunden."
+msgstr "Changelog not found."
+
+msgid "Öffne im Dateimanager …"
+msgstr "Open in file manager …"
+
+msgid "Über Crosswalk"
+msgstr "About Crosswalk"
+
+msgid "Übernehmen"
+msgstr "Apply"
+
+msgid "Übertrage: {name}"
+msgstr "Transferring: {name}"
+
+msgid "Überwachung meldet ein Problem"
+msgstr "Monitoring reports a problem"
+
+msgid "älterer Stand angelegt"
+msgstr "older version created"
+
+msgid "übersprungen (wird noch geschrieben)"
+msgstr "skipped (still being written)"
+
+msgid "übertragene Dateien gesamt"
+msgstr "total files transferred"
+
+msgid "„Zurückholen“ legt die gesicherten Dateien auf diesem Rechner ab. „Fortführen“ nutzt die Sicherung weiter – alles bleibt erhalten, nichts wird gelöscht."
+msgstr "“Bring back” places the backed-up files on this computer. “Continue” keeps using the backup – everything is kept, nothing is deleted."
+
+msgid "„{name}“ ist eine Programm-Datenbank. Beende das dazugehörige Programm vorher vollständig – sonst überschreibt es den wiederhergestellten Stand sofort wieder."
+msgstr "“{name}” is a program database. Quit the associated program completely first – otherwise it will immediately overwrite the restored version again."
+
+msgid "„{name}“ ist eine Programm-Datenbank. Beende „{programm}“ vorher vollständig – sonst überschreibt das Programm den wiederhergestellten Stand sofort wieder."
+msgstr "“{name}” is a program database. Quit “{programm}” completely first – otherwise the program will immediately overwrite the restored version again."
+
+msgid "„{name}“ wiederherstellen?"
+msgstr "Restore “{name}”?"
+
+msgid "„{name}“ wird ab jetzt mitgesichert."
+msgstr "“{name}” is now backed up."
+
+msgid "„{name}“ wird nicht gesichert. Was bisher gesichert wurde, bleibt auf dem Netzlaufwerk erhalten."
+msgstr "“{name}” is not backed up. What has been backed up so far remains on the network drive."
+
+msgid "„{name}“ wird nicht mehr gesichert. Bisherige Sicherungen bleiben erhalten."
+msgstr "“{name}” is no longer backed up. Previous backups are kept."
+
+msgid "„{name}“ wird nicht mehr gesichert. Was bisher gesichert wurde, bleibt auf dem Netzlaufwerk erhalten."
+msgstr "“{name}” is no longer backed up. What has been backed up so far remains on the network drive."
+
+msgid "„{name}“ wird wieder gesichert."
+msgstr "“{name}” is backed up again."
+
+msgid "„{rel}“ wird gleich erneut versucht."
+msgstr "“{rel}” will be tried again in a moment."
+
+msgid "… und {anzahl} weitere."
+msgstr "… and {anzahl} more."
+
+msgid "✔ Alles erreichbar und beschreibbar (geprüft um {zeit})."
+msgstr "✔ Everything reachable and writable (checked at {zeit})."
+
+msgid "Am Sicherungsordner liegt {anzahl} Datei ({groesse}), die nicht mehr zur Auswahl gehört.\n\nSie wird in den Papierkorb auf dem Netzlaufwerk verschoben und nach Ablauf der Papierkorb-Frist endgültig entfernt. Aktuell ausgewählte Daten bleiben unangetastet."
+msgid_plural "Am Sicherungsordner liegen {anzahl} Dateien ({groesse}), die nicht mehr zur Auswahl gehören.\n\nSie werden in den Papierkorb auf dem Netzlaufwerk verschoben und nach Ablauf der Papierkorb-Frist endgültig entfernt. Aktuell ausgewählte Daten bleiben unangetastet."
+msgstr[0] "{anzahl} file ({groesse}) that no longer belongs to the selection is stored at the backup folder.\n\nIt is moved to the trash on the network drive and removed permanently after the trash period. Currently selected data remains untouched."
+msgstr[1] "{anzahl} files ({groesse}) that no longer belong to the selection are stored at the backup folder.\n\nThey are moved to the trash on the network drive and removed permanently after the trash period. Currently selected data remains untouched."
+
+msgid "Es ist {anzahl} aufbewahrte Datei ({groesse}) vorhanden. Sie wird endgültig gelöscht – das betrifft nur die beim Wiederherstellen beiseitegelegten früheren Programmdaten, nicht deine Sicherung auf dem Netzlaufwerk."
+msgid_plural "Es sind {anzahl} aufbewahrte Dateien ({groesse}) vorhanden. Sie werden endgültig gelöscht – das betrifft nur die beim Wiederherstellen beiseitegelegten früheren Programmdaten, nicht deine Sicherung auf dem Netzlaufwerk."
+msgstr[0] "There is {anzahl} kept file ({groesse}). It will be deleted permanently – this only affects earlier program data set aside during a restore, not your backup on the network drive."
+msgstr[1] "There are {anzahl} kept files ({groesse}). They will be deleted permanently – this only affects earlier program data set aside during a restore, not your backup on the network drive."
+
+msgid "In diesem Sicherungsordner liegt bereits eine Sicherung ({anzahl} Datei, {groesse}, zuletzt geändert am {zuletzt})."
+msgid_plural "In diesem Sicherungsordner liegt bereits eine Sicherung ({anzahl} Dateien, {groesse}, zuletzt geändert am {zuletzt})."
+msgstr[0] "This backup folder already contains a backup ({anzahl} file, {groesse}, last modified on {zuletzt})."
+msgstr[1] "This backup folder already contains a backup ({anzahl} files, {groesse}, last modified on {zuletzt})."
+
+msgid "{anzahl} Datei gezählt"
+msgid_plural "{anzahl} Dateien gezählt"
+msgstr[0] "{anzahl} file counted"
+msgstr[1] "{anzahl} files counted"
+
+msgid "{anzahl} Datei konnte nicht gesichert werden"
+msgid_plural "{anzahl} Dateien konnten nicht gesichert werden"
+msgstr[0] "{anzahl} file could not be backed up"
+msgstr[1] "{anzahl} files could not be backed up"
+
+msgid "{anzahl} Datei wiederhergestellt."
+msgid_plural "{anzahl} Dateien wiederhergestellt."
+msgstr[0] "{anzahl} file restored."
+msgstr[1] "{anzahl} files restored."
+
+msgid "{anzahl} Datei · aktueller Stand im Sicherungsordner"
+msgid_plural "{anzahl} Dateien · aktueller Stand im Sicherungsordner"
+msgstr[0] "{anzahl} file · current version in the backup folder"
+msgstr[1] "{anzahl} files · current version in the backup folder"
+
+msgid "{anzahl} Datei · {groesse}"
+msgid_plural "{anzahl} Dateien · {groesse}"
+msgstr[0] "{anzahl} file · {groesse}"
+msgstr[1] "{anzahl} files · {groesse}"
+
+msgid "{anzahl} Datei · {name}"
+msgid_plural "{anzahl} Dateien · {name}"
+msgstr[0] "{anzahl} file · {name}"
+msgstr[1] "{anzahl} files · {name}"
+
+msgid "{name}: {anzahl} Datei auf {zeitpunkt} zurückgesetzt."
+msgid_plural "{name}: {anzahl} Dateien auf {zeitpunkt} zurückgesetzt."
+msgstr[0] "{name}: {anzahl} file reset to {zeitpunkt}."
+msgstr[1] "{name}: {anzahl} files reset to {zeitpunkt}."
+
+msgid "Programmdaten (werden als Ganzes wiederhergestellt)"
+msgstr "Program data (restored as a whole)"
+
+msgid "Versteckte Dateien und Programm-Bausteine"
+msgstr "Hidden files and program data building blocks"
+
+msgid "gesichert · {stand}"
+msgstr "backed up · {stand}"
+
+msgid "gelöscht – im Papierkorb"
+msgstr "deleted – in the trash"
+
+msgid "gelöscht"
+msgstr "deleted"
+
+msgid "1 älterer Stand"
+msgid_plural "{anzahl} ältere Stände"
+msgstr[0] "1 older version"
+msgstr[1] "{anzahl} older versions"
+
+msgid "Crosswalk: {text}"
+msgstr "Crosswalk: {text}"
+
+msgid "{anzahl} Datei ausstehend"
+msgid_plural "{anzahl} Dateien ausstehend"
+msgstr[0] "{anzahl} file pending"
+msgstr[1] "{anzahl} files pending"
+
+msgid "{erledigt} von {gesamt} {einheit}"
+msgstr "{erledigt} of {gesamt} {einheit}"
+
+msgid "Konnte den Ordner nicht öffnen – ist das Netzlaufwerk verbunden?"
+msgstr "Could not open the folder – is the network drive connected?"
+
+msgid "Das ist eine Programm-Datenbank von „{programm}“. Crosswalk holt alle dazugehörigen Dateien gemeinsam zurück – „{programm}“ muss dabei geschlossen sein, sonst überschreibt das Programm den wiederhergestellten Stand sofort wieder."
+msgstr "This is a program database belonging to “{programm}”. Crosswalk restores all associated files together – “{programm}” must be closed during this, otherwise the program will immediately overwrite the restored version."
+
+msgid "Das ist eine Programm-Datenbank. Crosswalk holt alle dazugehörigen Dateien gemeinsam zurück – das Programm muss dabei geschlossen sein, sonst überschreibt es den wiederhergestellten Stand sofort wieder."
+msgstr "This is a program database. Crosswalk restores all associated files together – the program must be closed during this, otherwise it will immediately overwrite the restored version."
+
+msgid "Linux begrenzt, wie viele Ordner ein Programm gleichzeitig beobachten darf. Diese Grenze ist auf deinem Rechner erreicht – mehrere Programme (z. B. Dateisuche oder andere Sicherungsprogramme) teilen sie sich.\n\nDie Sofort-Überwachung ist derzeit ganz aus. Crosswalk sichert weiterhin alles – neue Änderungen kommen spätestens nach 5 Minuten auf das Netzlaufwerk.\n\nDu kannst die Systemeinstellung einmalig anheben (Passwort nötig). Danach bemerkt Crosswalk jede Änderung wieder sofort."
+msgstr "Linux limits how many folders a program may watch at the same time. This limit is reached on your computer – several programs (e.g. file search or other backup programs) share it.\n\nInstant watching is currently completely off. Crosswalk still backs up everything – new changes reach the network drive after 5 minutes at the latest.\n\nYou can raise the system setting once (password required). Afterwards Crosswalk notices every change right away again."
+
+msgid "Linux begrenzt, wie viele Ordner ein Programm gleichzeitig beobachten darf. Diese Grenze ist auf deinem Rechner erreicht – mehrere Programme (z. B. Dateisuche oder andere Sicherungsprogramme) teilen sie sich.\n\nDie Sofort-Überwachung ist teilweise aus. Crosswalk sichert weiterhin alles – Ordner ohne Sofort-Überwachung werden alle 5 Minuten geprüft.\n\nDu kannst die Systemeinstellung einmalig anheben (Passwort nötig). Danach bemerkt Crosswalk jede Änderung wieder sofort."
+msgstr "Linux limits how many folders a program may watch at the same time. This limit is reached on your computer – several programs (e.g. file search or other backup programs) share it.\n\nInstant watching is partially off. Crosswalk still backs up everything – folders without instant watching are checked every 5 minutes.\n\nYou can raise the system setting once (password required). Afterwards Crosswalk notices every change right away again."
+
+msgid "Damit Crosswalk alle Ordner sofort bemerkt, muss eine Systemeinstellung erhöht werden (einmalig, Passwort nötig).\n\nDeine Auswahl umfasst etwa {ordner} Ordner; die Systemgrenze deines Rechners ist dafür zu niedrig gesetzt. Lehnst du ab, sichert Crosswalk trotzdem alles – neue Änderungen werden dann bis zu 5 Minuten später übernommen und der Status zeigt das ehrlich an."
+msgstr "So that Crosswalk notices all folders right away, a system setting must be raised (once, password required).\n\nYour selection comprises about {ordner} folders; your computer's system limit is set too low for that. If you decline, Crosswalk still backs up everything – new changes are then picked up up to 5 minutes later and the status shows this honestly."
+
+msgid "{anzahl} danebengelegt als „(wiederhergestellt)“, weil es sie hier schon gab."
+msgid_plural "{anzahl} danebengelegt als „(wiederhergestellt)“, weil es sie hier schon gab."
+msgstr[0] "{anzahl} set aside as “(wiederhergestellt)” because it already existed here."
+msgstr[1] "{anzahl} set aside as “(wiederhergestellt)” because they already existed here."
+
+msgid "{anzahl} Hinweis – Details stehen im Protokoll."
+msgid_plural "{anzahl} Hinweise – Details stehen im Protokoll."
+msgstr[0] "{anzahl} note – details are in the log."
+msgstr[1] "{anzahl} notes – details are in the log."
+
+msgid "{anzahl} Ordner"
+msgid_plural "{anzahl} Ordner"
+msgstr[0] "{anzahl} folder"
+msgstr[1] "{anzahl} folders"
+
+msgid "{anzahl} Programmdaten-Baustein"
+msgid_plural "{anzahl} Programmdaten-Bausteine"
+msgstr[0] "{anzahl} program data building block"
+msgstr[1] "{anzahl} program data building blocks"
+
+msgid "Gesichert werden: {ordner} und {bausteine}."
+msgstr "Backed up: {ordner} and {bausteine}."
+
+msgid "{n} Byte"
+msgid_plural "{n} Bytes"
+msgstr[0] "{n} Byte"
+msgstr[1] "{n} Bytes"
+
+msgid "Crosswalk ist ein freies, quelloffenes Werkzeug zur Datensicherung."
+msgstr "Crosswalk is a free, open-source tool for backing up your data."
+
+msgid "Copyright © 2026 Stefan Fehr\nVeröffentlicht unter der {lizenz}."
+msgstr "Copyright © 2026 Stefan Fehr\nPublished under the {lizenz}."
+
+msgid "[GNU General Public License v3.0 oder später](https://www.gnu.org/licenses/gpl-3.0.html)"
+msgstr "[GNU General Public License v3.0 or later](https://www.gnu.org/licenses/gpl-3.0.html)"
+
+msgid "Crosswalk baut auf diesen freien Projekten auf:\n– [Python](https://www.python.org/)\n– {gtk4} und {libadwaita} für das Fenster\n– {gtk3} und {ayatana} für das Leistensymbol\n– [PyGObject](https://pygobject.gnome.org/)\n– [SQLite](https://sqlite.org/)\n– [gettext](https://www.gnu.org/software/gettext/)\n– [watchdog](https://github.com/gorakhargosh/watchdog)"
+msgstr "Crosswalk builds on these free projects:\n– [Python](https://www.python.org/)\n– {gtk4} and {libadwaita} for the window\n– {gtk3} and {ayatana} for the tray icon\n– [PyGObject](https://pygobject.gnome.org/)\n– [SQLite](https://sqlite.org/)\n– [gettext](https://www.gnu.org/software/gettext/)\n– [watchdog](https://github.com/gorakhargosh/watchdog)"
+
+msgid "Den Quelltext gibt es unter {adresse}."
+msgstr "The source code is available at {adresse}."
+
+msgid "Die Veröffentlichung dieses Programms erfolgt in der Hoffnung, dass es dir von Nutzen sein wird, aber OHNE IRGENDEINE GARANTIE, sogar ohne die implizite Garantie der MARKTREIFE oder der VERWENDBARKEIT FÜR EINEN BESTIMMTEN ZWECK."
+msgstr "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+
+msgid "Entwickelt mit KI-Unterstützung, aus Dankbarkeit für {zorin} und als Beitrag zu seiner Verbreitung."
+msgstr "Developed with AI assistance, out of gratitude for {zorin} and as a contribution to its adoption."
+

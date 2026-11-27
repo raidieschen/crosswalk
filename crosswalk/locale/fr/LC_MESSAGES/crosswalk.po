@@ -1,0 +1,1219 @@
+# Crosswalk – Katalog fr (0.3.0, A4).
+# Quellsprache Deutsch; Begriffe nach dem verbindlichen Glossar
+# (Arbeitsauftrag 0.3.0, Abschnitt 3).
+msgid ""
+msgstr "Project-Id-Version: Crosswalk 0.3.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fr\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "\nDer richtige Prüfpunkt wäre: {punkt}\nDiesen unter „Erweitert“ eintragen (oder Knopf „Automatisch“ nutzen)."
+msgstr "\nLe bon point de contrôle serait : {punkt}\nSaisissez-le sous « Avancé » (ou utilisez le bouton « Automatique »)."
+
+msgid "\nEntweder das Netzlaufwerk verbinden – oder den Prüfpunkt unter „Erweitert“ prüfen."
+msgstr "\nConnectez le lecteur réseau – ou vérifiez le point de contrôle sous « Avancé »."
+
+msgid " Die Arbeitsplatz-Einstellungen wurden eingespielt und werden nach der nächsten Anmeldung vollständig wirksam."
+msgstr " Les paramètres du bureau ont été appliqués et prendront pleinement effet à votre prochaine connexion."
+
+msgid " Es lag kein Abzug der Arbeitsplatz-Einstellungen in diesem Stand – Starter und Skripte sind wieder da."
+msgstr " Cette version ne contenait pas de capture des paramètres du bureau – les lanceurs et les scripts sont de retour."
+
+# Übersetzer: strftime-Format (Datum und Uhrzeit).
+msgid " · letzter Versuch %H:%M"
+msgstr " · dernière tentative %H:%M"
+
+# Übersetzer: strftime-Format (Datum und Uhrzeit).
+msgid "%d.%m.%Y"
+msgstr "%d/%m/%Y"
+
+# Übersetzer: strftime-Format (Datum und Uhrzeit).
+msgid "%d.%m.%Y %H:%M"
+msgstr "%d/%m/%Y %H:%M"
+
+msgid "(leer)"
+msgstr "(vide)"
+
+msgid "Abbrechen"
+msgstr "Annuler"
+
+msgid "Abmelden, wiederherstellen, wieder anmelden."
+msgstr "Déconnectez-vous, restaurez, reconnectez-vous."
+
+msgid "Aktueller Stand auf dem NAS"
+msgstr "Version actuelle sur le NAS"
+
+msgid "Alle Dateien dieses Bausteins werden auf {zeitpunkt} zurückgesetzt. Der aktuelle Stand bleibt als ältere Version erhalten."
+msgstr "Tous les fichiers de ce bloc seront remis à l’état du {zeitpunkt}. La version actuelle est conservée comme version antérieure."
+
+msgid "Alle Dateien dieses Bausteins werden so wiederhergestellt, wie sie aktuell im Sicherungsordner liegen."
+msgstr "Tous les fichiers de ce bloc seront restaurés tels qu’ils se trouvent actuellement dans le dossier de sauvegarde."
+
+msgid "Alle Dateien sind auf dem neuesten Stand."
+msgstr "Tous les fichiers sont à jour."
+
+msgid "Alle Stände der letzten 24 Stunden bleiben erhalten, von jedem älteren Tag innerhalb dieser Frist die jeweils letzte Fassung. Der letzte ältere Stand einer Datei bleibt immer erhalten – bei gelöschten Dateien bis zum Ende der Papierkorb-Frist (0 = ältere Stände nicht ausdünnen)."
+msgstr "Toutes les versions des dernières 24 heures sont conservées ; pour chaque jour plus ancien dans ce délai, la dernière version du jour. La dernière version antérieure d’un fichier est toujours conservée – pour les fichiers supprimés jusqu’à la fin du délai de la corbeille (0 = ne pas éclaircir les versions antérieures)."
+
+msgid "Alle erneut versuchen"
+msgstr "Tout réessayer"
+
+msgid "Alle gemeldeten Dateien werden erneut versucht."
+msgstr "Un nouvel essai aura lieu pour tous les fichiers signalés."
+
+msgid "Alles"
+msgstr "Tout"
+
+msgid "Alles aktuell"
+msgstr "Tout est à jour"
+
+msgid "Alles aktuell."
+msgstr "Tout est à jour."
+
+msgid "Alles aktuell. Zuletzt gesichert: {datei} um {zeit}"
+msgstr "Tout est à jour. Dernière sauvegarde : {datei} à {zeit}"
+
+msgid "Alles andere ist gesichert."
+msgstr "Tout le reste est sauvegardé."
+
+msgid "Alles gesichert – Echtzeit-Überwachung ausgefallen"
+msgstr "Tout est sauvegardé – la surveillance en temps réel est en panne"
+
+msgid "Alles gesichert – Echtzeit-Überwachung eingeschränkt"
+msgstr "Tout est sauvegardé – la surveillance en temps réel est limitée"
+
+msgid "Alles gesichert – Überwachung eingeschränkt."
+msgstr "Tout est sauvegardé – surveillance limitée."
+
+msgid "Alles klar – der Ordner bleibt dabei."
+msgstr "Très bien – le dossier reste inclus."
+
+msgid "Alles, was du im Dateimanager siehst, wird gesichert. Neue Ordner werden später automatisch mitgesichert. Schalte ab, was nicht dabei sein soll."
+msgstr "Tout ce que vous voyez dans le gestionnaire de fichiers est sauvegardé. Les nouveaux dossiers sont inclus automatiquement par la suite. Désactivez ce qui ne doit pas en faire partie."
+
+msgid "Alles, was du im Dateimanager siehst, wird gesichert. Versteckte Arbeitsdaten der Programme bleiben außen vor – bis auf die Programmdaten, die du unten ankreuzt."
+msgstr "Tout ce que vous voyez dans le gestionnaire de fichiers est sauvegardé. Les données de travail cachées des programmes restent exclues – sauf les données de programmes que vous cochez ci-dessous."
+
+msgid "Anderen Ordner wählen"
+msgstr "Choisir un autre dossier"
+
+msgid "Ansicht leeren"
+msgstr "Vider l’affichage"
+
+msgid "Auf dem Netzlaufwerk behalten"
+msgstr "Conserver sur le lecteur réseau"
+
+msgid "Aufbewahrte Daten"
+msgstr "Données conservées"
+
+msgid "Aufbewahrte Daten gelöscht."
+msgstr "Données conservées supprimées."
+
+msgid "Aufbewahrte Daten löschen …"
+msgstr "Supprimer les données conservées …"
+
+msgid "Aufbewahrte Daten löschen?"
+msgstr "Supprimer les données conservées ?"
+
+msgid "Aufklappen"
+msgstr "Déplier"
+
+msgid "Aufräumen …"
+msgstr "Nettoyer …"
+
+msgid "Ausschlüsse gespeichert."
+msgstr "Exclusions enregistrées."
+
+msgid "Auswahl"
+msgstr "Sélection"
+
+msgid "Automatisch"
+msgstr "Automatique"
+
+msgid "Automatisch mit dem Notebook starten"
+msgstr "Démarrer automatiquement avec le portable"
+
+msgid "Autostart konnte nicht geändert werden – siehe Protokoll."
+msgstr "Le démarrage automatique n’a pas pu être modifié – voir le journal."
+
+msgid "Baustein-Stände behalten für (Tage)"
+msgstr "Conserver les versions des blocs pendant (jours)"
+
+msgid "Beenden"
+msgstr "Quitter"
+
+msgid "Beim Wiederherstellen von Programmdaten bewahrt Crosswalk die bisherigen Daten dieses Rechners auf statt sie zu löschen. Wenn du sie nicht mehr brauchst, kannst du sie hier entfernen."
+msgstr "Lors de la restauration de données de programmes, Crosswalk conserve les données existantes de cet ordinateur au lieu de les supprimer. Si vous n’en avez plus besoin, vous pouvez les supprimer ici."
+
+msgid "Belegt im persönlichen Ordner"
+msgstr "Occupé dans le dossier personnel"
+
+msgid "Bisherige Daten wurden aufbewahrt"
+msgstr "Les données précédentes ont été conservées"
+
+msgid "Bitte abmelden, wiederherstellen und wieder anmelden. Die Desktop-Einstellungen werden erst beim Anmelden vollständig übernommen."
+msgstr "Veuillez vous déconnecter, restaurer puis vous reconnecter. Les paramètres du bureau ne sont pleinement pris en compte qu’à la connexion."
+
+msgid "Bitte das Programm zuerst vollständig beenden – sonst überschreibt es die wiederhergestellten Daten sofort wieder."
+msgstr "Veuillez d’abord quitter complètement le programme – sinon il écrasera immédiatement les données restaurées."
+
+msgid "Bitte zuerst den Sicherungsordner eintragen und speichern."
+msgstr "Veuillez d’abord saisir et enregistrer le dossier de sauvegarde."
+
+msgid "Bitte zuerst den Sicherungsordner eintragen."
+msgstr "Veuillez d’abord saisir le dossier de sauvegarde."
+
+msgid "Bitte zuerst unter „Einstellungen“ den Sicherungsordner eintragen."
+msgstr "Veuillez d’abord saisir le dossier de sauvegarde sous « Paramètres »."
+
+msgid "Brave schließen, wiederherstellen, Brave starten."
+msgstr "Fermez Brave, restaurez, démarrez Brave."
+
+msgid "Browser (Brave)"
+msgstr "Navigateur (Brave)"
+
+msgid "Crosswalk einrichten"
+msgstr "Configurer Crosswalk"
+
+msgid "Crosswalk prüft gerade deine Dateien – neue Änderungen werden trotzdem sofort gesichert."
+msgstr "Crosswalk vérifie vos fichiers en ce moment – les nouvelles modifications sont tout de même sauvegardées aussitôt."
+
+msgid "Crosswalk sichert deine Dateien automatisch auf dein Netzlaufwerk. Zuerst: Wohin soll gesichert werden?"
+msgstr "Crosswalk sauvegarde vos fichiers automatiquement sur votre lecteur réseau. D’abord : où faut-il sauvegarder ?"
+
+msgid "Crosswalk sollte gerade sehr viele Dateien auf einmal löschen. Das passiert auch, wenn das Netzlaufwerk nicht richtig verbunden ist oder ein Ordner versehentlich umbenannt wurde.\n\nZur Sicherheit wurden die Löschaufträge gestoppt.\n\n„Löschaufträge verwerfen“: Nichts wird gelöscht, Crosswalk sichert weiter.\n„Löschungen zulassen“: Die Dateien werden wirklich entfernt."
+msgstr "Crosswalk allait supprimer un très grand nombre de fichiers d’un coup. Cela arrive aussi quand le lecteur réseau n’est pas correctement connecté ou qu’un dossier a été renommé par erreur.\n\nPar sécurité, les ordres de suppression ont été arrêtés.\n\n« Ignorer les suppressions » : rien n’est supprimé, Crosswalk continue de sauvegarder.\n« Autoriser les suppressions » : les fichiers sont réellement supprimés."
+
+msgid "Crosswalk sollte gerade sehr viele Dateien auf einmal löschen. Das passiert meist, wenn Crosswalk auf einem neuen Rechner eingerichtet wurde.\n\nIm Zweifel: verwerfen – es geht nichts verloren. Alle Dateien bleiben auf dem Netzlaufwerk erhalten.\n\n„Löschaufträge verwerfen“ (empfohlen): Nichts wird gelöscht, Crosswalk sichert weiter.\n„Löschungen zulassen“: Die Dateien werden wirklich entfernt."
+msgstr "Crosswalk allait supprimer un très grand nombre de fichiers d’un coup. Cela arrive surtout quand Crosswalk vient d’être configuré sur un nouvel ordinateur.\n\nDans le doute : ignorer – rien n’est perdu. Tous les fichiers restent sur le lecteur réseau.\n\n« Ignorer les suppressions » (recommandé) : rien n’est supprimé, Crosswalk continue de sauvegarder.\n« Autoriser les suppressions » : les fichiers sont réellement supprimés."
+
+msgid "Crosswalk startet im Hintergrund und meldet sich im Systembereich."
+msgstr "Crosswalk démarre en arrière-plan et s’affiche dans la zone de notification."
+
+msgid "Crosswalk vergleicht deine Dateien mit der Sicherung. Neue Änderungen werden trotzdem sofort gesichert."
+msgstr "Crosswalk compare vos fichiers avec la sauvegarde. Les nouvelles modifications sont tout de même sauvegardées aussitôt."
+
+msgid "Crosswalk öffnen"
+msgstr "Ouvrir Crosswalk"
+
+msgid "Danach: {hinweis}"
+msgstr "Ensuite : {hinweis}"
+
+msgid "Das Netzlaufwerk ist am Prüfpunkt nicht verbunden: {punkt}"
+msgstr "Le lecteur réseau n’est pas connecté au point de contrôle : {punkt}"
+
+msgid "Das Netzlaufwerk ist nicht erreichbar. Änderungen werden gesammelt und automatisch nachgeholt, sobald es wieder da ist."
+msgstr "Le lecteur réseau n’est pas accessible. Les modifications sont collectées et rattrapées automatiquement dès qu’il est de retour."
+
+msgid "Das betreffende Programm schließen, wiederherstellen, Programm starten."
+msgstr "Fermez le programme concerné, restaurez, démarrez le programme."
+
+msgid "Das kann beim ersten Mal oder nach vielen Änderungen einen Moment dauern – Crosswalk liest die Sicherung gerade vollständig ein."
+msgstr "Cela peut prendre un moment la première fois ou après de nombreuses modifications – Crosswalk est en train de lire entièrement la sauvegarde."
+
+msgid "Datei suchen …"
+msgstr "Rechercher un fichier …"
+
+msgid "Dateien werden erfasst …"
+msgstr "Les fichiers sont recensés …"
+
+msgid "Dateien werden gerade übertragen …"
+msgstr "Les fichiers sont en cours de transfert …"
+
+msgid "Daten auf diesen Rechner zurückholen"
+msgstr "Rapatrier les données sur cet ordinateur"
+
+msgid "Daten zurückholen"
+msgstr "Rapatrier les données"
+
+msgid "Daten, die früher gesichert wurden, aber nicht mehr zur Auswahl gehören (z. B. Überreste älterer Versionen), bleiben liegen, bis du sie hier aufräumst. Sie wandern in den Papierkorb auf dem Netzlaufwerk – nichts wird endgültig gelöscht."
+msgstr "Les données sauvegardées auparavant mais ne faisant plus partie de la sélection (p. ex. restes d’anciennes versions) restent en place jusqu’à ce que vous les nettoyiez ici. Elles sont déplacées vers la corbeille du lecteur réseau – rien n’est supprimé définitivement."
+
+msgid "Deine Ausschluss-Liste stammt noch aus einer früheren Version und schließt u. a. die Projekt-Historie (.git) und Ordner namens „Cache“ aus. Die verbesserte Liste nimmt beides wieder auf – eigene Muster gehen dabei verloren."
+msgstr "Votre liste d’exclusions provient encore d’une version antérieure et exclut notamment l’historique du projet (.git) et les dossiers nommés « Cache ». La liste améliorée les réintègre tous les deux – vos propres modèles seront perdus."
+
+msgid "Deine Konten, Einstellungen, Filter, Add-ons und Adressbücher. Die E-Mails selbst liegen auf dem Mailserver und werden nach einer Wiederherstellung neu geladen."
+msgstr "Vos comptes, paramètres, filtres, modules complémentaires et carnets d’adresses. Les e-mails eux-mêmes se trouvent sur le serveur de messagerie et sont téléchargés à nouveau après une restauration."
+
+msgid "Deine Liste bleibt, wie sie ist."
+msgstr "Votre liste reste telle quelle."
+
+msgid "Deine Ordner"
+msgstr "Vos dossiers"
+
+msgid "Deine Sicherung"
+msgstr "Votre sauvegarde"
+
+msgid "Deine bisherigen Daten auf diesem Rechner wurden nicht gelöscht, sondern aufbewahrt unter:\n{orte}\n\nWenn du sie nicht mehr brauchst, kannst du sie unter „Einstellungen → Erweitert: Aufbewahrte Daten“ entfernen."
+msgstr "Vos données précédentes sur cet ordinateur n’ont pas été supprimées, mais conservées sous :\n{orte}\n\nSi vous n’en avez plus besoin, vous pouvez les supprimer sous « Paramètres → Avancé : Données conservées »."
+
+msgid "Deine bisherigen Programmdaten auf diesem Rechner wurden nicht gelöscht, sondern aufbewahrt unter:\n{orte}"
+msgstr "Vos données de programmes précédentes sur cet ordinateur n’ont pas été supprimées, mais conservées sous :\n{orte}"
+
+msgid "Der Aufbewahrungsordner ließ sich nicht öffnen."
+msgstr "Le dossier des données conservées n’a pas pu être ouvert."
+
+msgid "Der Ordner wurde gespeichert, aber der Neustart der Überwachung meldete ein Problem:\n{fehler}\n\nDetails stehen im Protokoll."
+msgstr "Le dossier a été enregistré, mais le redémarrage de la surveillance a signalé un problème :\n{fehler}\n\nLes détails sont dans le journal."
+
+msgid "Der Ordner „{name}“ ist neu und {groesse} groß. Er wird ab jetzt automatisch mitgesichert."
+msgstr "Le dossier « {name} » est nouveau et fait {groesse}. Il est désormais sauvegardé automatiquement."
+
+msgid "Der Sicherungsordner darf nicht innerhalb des zu sichernden Ordners liegen."
+msgstr "Le dossier de sauvegarde ne doit pas se trouver à l’intérieur du dossier à sauvegarder."
+
+msgid "Der Sicherungsordner ist nicht beschreibbar: {fehler}"
+msgstr "Le dossier de sauvegarde n’est pas accessible en écriture : {fehler}"
+
+msgid "Der Sicherungsordner ist nicht erreichbar – ist das Netzlaufwerk verbunden?"
+msgstr "Le dossier de sauvegarde n’est pas accessible – le lecteur réseau est-il connecté ?"
+
+msgid "Der Sicherungsordner liegt auf einem eingehängten Laufwerk. Crosswalk prüft normalerweise, ob das Netzlaufwerk wirklich verbunden ist – dazu fehlt noch die Angabe unter „Erweitert“. Beim Speichern versucht Crosswalk, sie selbst zu ermitteln."
+msgstr "Le dossier de sauvegarde se trouve sur un lecteur monté. Crosswalk vérifie normalement que le lecteur réseau est vraiment connecté – l’indication sous « Avancé » manque encore pour cela. Lors de l’enregistrement, Crosswalk essaie de la déterminer lui-même."
+
+msgid "Der Sicherungsordner lässt sich nicht öffnen – ist das Netzlaufwerk verbunden?"
+msgstr "Le dossier de sauvegarde ne peut pas être ouvert – le lecteur réseau est-il connecté ?"
+
+msgid "Der eingetragene Prüfpunkt existiert nicht: {punkt}"
+msgstr "Le point de contrôle saisi n’existe pas : {punkt}"
+
+msgid "Der zu sichernde Ordner ist nicht erreichbar."
+msgstr "Le dossier à sauvegarder n’est pas accessible."
+
+msgid "Desktop-Einstellungen und eigene Starter"
+msgstr "Paramètres du bureau et lanceurs personnalisés"
+
+msgid "Details: {fehler}"
+msgstr "Détails : {fehler}"
+
+msgid "Die Datei wird an ihrem ursprünglichen Ort wiederhergestellt."
+msgstr "Le fichier est restauré à son emplacement d’origine."
+
+msgid "Die Datei wird durch {was} ersetzt. Der jetzige Stand bleibt als älterer Stand erhalten."
+msgstr "Le fichier sera remplacé par {was}. La version actuelle est conservée comme version antérieure."
+
+msgid "Die Dateien werden aus dem Sicherungsordner kopiert. Das Fenster bitte offen lassen."
+msgstr "Les fichiers sont copiés depuis le dossier de sauvegarde. Veuillez laisser la fenêtre ouverte."
+
+msgid "Die Sicherung ist pausiert."
+msgstr "La sauvegarde est en pause."
+
+msgid "Die Sicherung läuft nicht."
+msgstr "La sauvegarde ne fonctionne pas."
+
+msgid "Diese Ordner liegen in deiner Sicherung. Hake ab, was du auf diesen Rechner zurückholen möchtest. Dateien, die es hier schon gibt, bleiben liegen – die Sicherung wird danebengelegt, nichts wird überschrieben."
+msgstr "Ces dossiers se trouvent dans votre sauvegarde. Cochez ce que vous voulez rapatrier sur cet ordinateur. Les fichiers qui existent déjà ici restent en place – la sauvegarde est placée à côté, rien n’est écrasé."
+
+msgid "Diese Programme haben Daten in deiner Sicherung. Wichtig: das Programm vorher installieren, aber nicht starten – sonst überschreibt es die zurückgeholten Daten wieder."
+msgstr "Ces programmes ont des données dans votre sauvegarde. Important : installez le programme au préalable, mais ne le démarrez pas – sinon il écrasera à nouveau les données rapatriées."
+
+msgid "Diese Übersicht gilt für die Sicherung des persönlichen Ordners. Umstellen kannst du das unter „Einstellungen“ → „Erweitert“."
+msgstr "Cet aperçu vaut pour la sauvegarde du dossier personnel. Vous pouvez changer cela sous « Paramètres » → « Avancé »."
+
+msgid "Dokumentation nicht gefunden."
+msgstr "Documentation introuvable."
+
+msgid "Dokumentation öffnen"
+msgstr "Ouvrir la documentation"
+
+msgid "Dorthin sichert Crosswalk deine Dateien – der Ordner auf deinem Netzlaufwerk."
+msgstr "C’est là que Crosswalk sauvegarde vos fichiers – le dossier sur votre lecteur réseau."
+
+msgid "Dunkel"
+msgstr "Sombre"
+
+msgid "Durchsuchen …"
+msgstr "Parcourir …"
+
+msgid "E-Mail-Programm (Thunderbird)"
+msgstr "Client e-mail (Thunderbird)"
+
+msgid "Einige Ordner werden nur alle 5 Minuten geprüft."
+msgstr "Certains dossiers ne sont vérifiés que toutes les 5 minutes."
+
+msgid "Einrichtung abgeschlossen – der erste Abgleich läuft. Das kann bei vielen Dateien dauern."
+msgstr "Configuration terminée – la première vérification est en cours. Avec beaucoup de fichiers, cela peut durer."
+
+msgid "Einstellung erhöht – die Überwachung wird jetzt neu aufgebaut."
+msgstr "Réglage augmenté – la surveillance est en cours de reconstruction."
+
+msgid "Einstellungen"
+msgstr "Paramètres"
+
+msgid "Einstellungen deiner Programme (Software-Store)"
+msgstr "Paramètres de vos programmes (logithèque)"
+
+msgid "Einstellungen der Programme aus dem Software-Store, z. B. OnlyOffice. Ohne Zwischenspeicher."
+msgstr "Paramètres des programmes de la logithèque, p. ex. OnlyOffice. Sans les caches."
+
+msgid "Einstellungen gespeichert."
+msgstr "Paramètres enregistrés."
+
+msgid "Einstellungen speichern"
+msgstr "Enregistrer les paramètres"
+
+msgid "Einstellungen und Daten dieser Programme – zum Beispiel Adressbücher, Lesezeichen und gespeicherte Zugänge."
+msgstr "Paramètres et données de ces programmes – par exemple carnets d’adresses, marque-pages et identifiants enregistrés."
+
+msgid "Empfohlen: Gelöschte Dateien bleiben noch eine Weile auf dem Netzlaufwerk erhalten und lassen sich wiederherstellen."
+msgstr "Recommandé : les fichiers supprimés restent encore un moment sur le lecteur réseau et peuvent être restaurés."
+
+msgid "Endgültig löschen"
+msgstr "Supprimer définitivement"
+
+msgid "Erkannte Programme"
+msgstr "Programmes détectés"
+
+msgid "Erneut prüfen"
+msgstr "Revérifier"
+
+msgid "Erneut versuchen"
+msgstr "Réessayer"
+
+msgid "Erscheinungsbild"
+msgstr "Apparence"
+
+msgid "Erster Abgleich (Indizierung)"
+msgstr "Vérification initiale (indexation)"
+
+msgid "Erster Abgleich läuft …"
+msgstr "Vérification initiale en cours …"
+
+msgid "Erweitert: Aufbewahrte Daten"
+msgstr "Avancé : Données conservées"
+
+msgid "Erweitert: Aufräumen"
+msgstr "Avancé : Nettoyage"
+
+msgid "Erweitert: Ausgeschlossene Dateien"
+msgstr "Avancé : Fichiers exclus"
+
+msgid "Erweitert: Baustein-Stände"
+msgstr "Avancé : Versions des blocs"
+
+msgid "Erweitert: Netzlaufwerk-Prüfung"
+msgstr "Avancé : Vérification du lecteur réseau"
+
+msgid "Erweitert: Was gesichert wird"
+msgstr "Avancé : Ce qui est sauvegardé"
+
+msgid "Es gab ein Problem – bitte Protokoll ansehen."
+msgstr "Un problème est survenu – veuillez consulter le journal."
+
+msgid "Es gibt eine verbesserte Standardliste"
+msgstr "Une liste par défaut améliorée existe"
+
+msgid "Es ist noch kein Sicherungsordner eingetragen."
+msgstr "Aucun dossier de sauvegarde n’est encore saisi."
+
+msgid "Es liegt bereits eine Sicherung vor"
+msgstr "Une sauvegarde existe déjà"
+
+msgid "Es wird ein selbst gewählter Ordner gesichert"
+msgstr "Un dossier choisi par vous est sauvegardé"
+
+msgid "Fehler"
+msgstr "Erreur"
+
+msgid "Fertig"
+msgstr "Terminé"
+
+msgid "Fortsetzen"
+msgstr "Reprendre"
+
+msgid "Für Anwender, die sich per SSH mit Servern verbinden oder E-Mails außerhalb von Thunderbird verschlüsseln. Wenn du nicht weißt, was das ist, brauchst du es nicht."
+msgstr "Pour les utilisateurs qui se connectent à des serveurs via SSH ou chiffrent des e-mails en dehors de Thunderbird. Si vous ne savez pas de quoi il s’agit, vous n’en avez pas besoin."
+
+msgid "Gefundene Programmdaten"
+msgstr "Données de programmes trouvées"
+
+msgid "Gelöschte Dateien"
+msgstr "Fichiers supprimés"
+
+msgid "Gelöschte Dateien bleiben dauerhaft auf dem Netzlaufwerk bestehen. Vorsicht: Das kann den Sicherungsordner auf Dauer aufblähen."
+msgstr "Les fichiers supprimés restent durablement sur le lecteur réseau. Attention : cela peut faire enfler le dossier de sauvegarde à la longue."
+
+msgid "Gelöschte Dateien im Papierkorb werden nach so vielen Tagen endgültig entfernt."
+msgstr "Les fichiers supprimés dans la corbeille sont définitivement supprimés après ce nombre de jours."
+
+msgid "Gerade eben"
+msgstr "À l’instant"
+
+msgid "Gespeicherte Browser-Passwörter sind mit einem Schlüssel aus dem GNOME-Schlüsselbund verschlüsselt und lassen sich ohne diesen nicht wiederherstellen. Sie werden deshalb nicht gesichert – nutze für Passwörter einen Passwort-Manager oder Brave Sync."
+msgstr "Les mots de passe enregistrés du navigateur sont chiffrés avec une clé du trousseau GNOME et ne peuvent pas être restaurés sans elle. Ils ne sont donc pas sauvegardés – utilisez un gestionnaire de mots de passe ou Brave Sync pour les mots de passe."
+
+msgid "Gespeicherte Passwörter des Systems (Schlüsselbund)"
+msgstr "Mots de passe enregistrés du système (trousseau)"
+
+msgid "Gestoppt"
+msgstr "Arrêté"
+
+msgid "Größe wird ermittelt …"
+msgstr "Taille en cours de calcul …"
+
+msgid "Hell"
+msgstr "Clair"
+
+msgid "Hell, dunkel oder der Systemeinstellung folgen."
+msgstr "Clair, sombre ou suivre le réglage du système."
+
+msgid "Hier holst du frühere Stände deiner Dateien zurück und findest gelöschte Dateien wieder. Links die Datei wählen, rechts den gewünschten Stand."
+msgstr "Ici vous récupérez des versions antérieures de vos fichiers et vous retrouvez les fichiers supprimés. Choisissez le fichier à gauche, la version souhaitée à droite."
+
+msgid "Hilfe"
+msgstr "Aide"
+
+msgid "Hintergrundbild, Tastenkürzel, Erweiterungen der Oberfläche, Autostart-Einträge, selbst angelegte Programmstarter und eigene Skripte."
+msgstr "Fond d’écran, raccourcis clavier, extensions du bureau, entrées de démarrage automatique, lanceurs de programmes créés par vos soins et vos propres scripts."
+
+msgid "Hinzufügen"
+msgstr "Ajouter"
+
+msgid "Im Ordner anzeigen"
+msgstr "Afficher dans le dossier"
+
+msgid "Im Papierkorb"
+msgstr "Dans la corbeille"
+
+msgid "In Ordnung"
+msgstr "D’accord"
+
+msgid "In den Papierkorb auf dem Netzlaufwerk verschieben"
+msgstr "Déplacer vers la corbeille du lecteur réseau"
+
+msgid "In den Papierkorb verschieben"
+msgstr "Mettre à la corbeille"
+
+msgid "Jetzt erhöhen …"
+msgstr "Augmenter maintenant …"
+
+msgid "Jetzt sichern"
+msgstr "Sauvegarder maintenant"
+
+msgid "Kein eingehängtes Laufwerk gefunden – ist das Netzlaufwerk verbunden?"
+msgstr "Aucun lecteur monté trouvé – le lecteur réseau est-il connecté ?"
+
+msgid "Keine Leseberechtigung"
+msgstr "Pas de permission de lecture"
+
+msgid "Keine Ordner gefunden."
+msgstr "Aucun dossier trouvé."
+
+msgid "Keine Ordner in der Sicherung gefunden."
+msgstr "Aucun dossier trouvé dans la sauvegarde."
+
+msgid "Keine Programmdaten in der Sicherung gefunden."
+msgstr "Aucune donnée de programme trouvée dans la sauvegarde."
+
+msgid "Keine Stände vorhanden."
+msgstr "Aucune version disponible."
+
+msgid "Keine Treffer für „{text}“"
+msgstr "Aucun résultat pour « {text} »"
+
+msgid "Keine unterstützten Programme gefunden"
+msgstr "Aucun programme pris en charge trouvé"
+
+msgid "Keine vorhanden"
+msgstr "Aucune"
+
+msgid "Lesefehler auf dem Datenträger"
+msgstr "Erreur de lecture sur le disque"
+
+msgid "Lesezeichen, Einstellungen und Erweiterungen deines Browsers. Verlauf und Zwischenspeicher werden nicht gesichert."
+msgstr "Marque-pages, paramètres et extensions de votre navigateur. L’historique et le cache ne sont pas sauvegardés."
+
+msgid "Letzte Sicherung"
+msgstr "Dernière sauvegarde"
+
+msgid "Letzter Stand vor dem Löschen"
+msgstr "Dernière version avant suppression"
+
+msgid "Logdatei öffnen"
+msgstr "Ouvrir le fichier journal"
+
+msgid "Löschaufträge verwerfen"
+msgstr "Ignorer les suppressions"
+
+msgid "Löschaufträge verworfen – nichts wurde gelöscht."
+msgstr "Suppressions ignorées – rien n’a été supprimé."
+
+msgid "Löschungen freigegeben – die Sicherung läuft weiter."
+msgstr "Suppressions autorisées – la sauvegarde continue."
+
+msgid "Löschungen zulassen"
+msgstr "Autoriser les suppressions"
+
+msgid "Markierungsdateien beachten (.nobackup)"
+msgstr "Tenir compte des fichiers marqueurs (.nobackup)"
+
+msgid "Mehr als {grenze} Treffer – bitte genauer suchen."
+msgstr "Plus de {grenze} résultats – veuillez préciser la recherche."
+
+msgid "Mehr erfahren"
+msgstr "En savoir plus"
+
+msgid "Mehr erfahren …"
+msgstr "En savoir plus …"
+
+msgid "Meine Liste behalten"
+msgstr "Garder ma liste"
+
+msgid "Menü"
+msgstr "Menu"
+
+msgid "Mindestens zwei Zeichen eingeben."
+msgstr "Saisissez au moins deux caractères."
+
+msgid "Entwickelt mit KI-Unterstützung"
+msgstr "Développé avec l'aide de l'IA"
+
+msgid "Muster entfernen"
+msgstr "Supprimer le modèle"
+
+msgid "Muster für Dateien, die nicht gesichert werden – z. B. „Downloads/tmp/*“ oder „*.part“. Normalerweise ist hier nichts zu tun: Versteckte Programmdaten bleiben automatisch außen vor."
+msgstr "Modèles de fichiers qui ne sont pas sauvegardés – p. ex. « Downloads/tmp/* » ou « *.part ». Normalement, il n’y a rien à faire ici : les données de programmes cachées restent automatiquement exclues."
+
+msgid "Muster speichern"
+msgstr "Enregistrer les modèles"
+
+msgid "Nach dem Wiederherstellen die Rechte prüfen: Der Ordner .ssh darf nur für dich lesbar sein."
+msgstr "Après la restauration, vérifiez les permissions : le dossier .ssh ne doit être lisible que par vous."
+
+msgid "Nach dieser Ruhepause wird eine geänderte Datei übertragen. Verhindert halbe Dateien beim Speichern."
+msgstr "Un fichier modifié est transféré après ce temps de pause. Évite les fichiers à moitié écrits lors de l’enregistrement."
+
+msgid "Nach so vielen Tagen werden ältere Stände von Programmdaten entfernt."
+msgstr "Les versions antérieures des données de programmes sont supprimées après ce nombre de jours."
+
+msgid "Name vom Netzlaufwerk abgelehnt"
+msgstr "Nom refusé par le lecteur réseau"
+
+msgid "Nein, später"
+msgstr "Non, plus tard"
+
+msgid "Netzlaufwerk-Prüfung fehlt"
+msgstr "Vérification du lecteur réseau manquante"
+
+msgid "Neu einlesen"
+msgstr "Relire"
+
+msgid "Neue Ordner werden automatisch mitgesichert."
+msgstr "Les nouveaux dossiers sont sauvegardés automatiquement."
+
+msgid "Neue Änderungen werden nur alle 5 Minuten geprüft."
+msgstr "Les nouvelles modifications ne sont vérifiées que toutes les 5 minutes."
+
+msgid "Neuer Ordner wird mitgesichert"
+msgstr "Nouveau dossier sauvegardé"
+
+msgid "Neues Muster (z. B. Downloads/tmp/*)"
+msgstr "Nouveau modèle (p. ex. Downloads/tmp/*)"
+
+msgid "Nicht eingerichtet"
+msgstr "Non configuré"
+
+msgid "Nicht erhöht – Crosswalk prüft Änderungen alle 5 Minuten."
+msgstr "Non augmenté – Crosswalk vérifie les modifications toutes les 5 minutes."
+
+msgid "Nicht erhöht: {meldung}. Crosswalk prüft betroffene Ordner weiterhin alle 5 Minuten."
+msgstr "Non augmenté : {meldung}. Crosswalk continue de vérifier les dossiers concernés toutes les 5 minutes."
+
+msgid "Nicht mehr ausgewählte Daten aufräumen?"
+msgstr "Nettoyer les données qui ne font plus partie de la sélection ?"
+
+msgid "Nicht mehr ausgewählte Daten im Sicherungsordner aufräumen"
+msgstr "Nettoyer dans le dossier de sauvegarde les données qui ne font plus partie de la sélection"
+
+msgid "Nicht sichern"
+msgstr "Ne pas sauvegarder"
+
+msgid "Nichts aufzuräumen – der Sicherungsordner enthält nur aktuell ausgewählte Daten."
+msgstr "Rien à nettoyer – le dossier de sauvegarde ne contient que des données actuellement sélectionnées."
+
+msgid "Nichts ausgewählt – bitte Häkchen setzen."
+msgstr "Rien de sélectionné – veuillez cocher une case."
+
+msgid "Noch keine Logdatei vorhanden."
+msgstr "Pas encore de fichier journal."
+
+msgid "Noch nichts gesichert"
+msgstr "Rien de sauvegardé pour l’instant"
+
+msgid "Normalerweise sichert Crosswalk deinen persönlichen Ordner. Der Sonderfall ist für besondere Situationen gedacht – z. B. genau ein Projektordner."
+msgstr "Normalement, Crosswalk sauvegarde votre dossier personnel. Le cas particulier est prévu pour des situations particulières – p. ex. exactement un dossier de projet."
+
+msgid "Nur Fehler"
+msgstr "Uniquement les erreurs"
+
+msgid "Nur Hinweise & Fehler"
+msgstr "Uniquement les remarques & erreurs"
+
+msgid "Nur einen selbst gewählten Ordner sichern"
+msgstr "Ne sauvegarder qu’un seul dossier au choix"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Ordner in der Sicherung"
+msgstr "Dossiers dans la sauvegarde"
+
+msgid "Ordner mit einer Datei namens „.nobackup“ oder „CACHEDIR.TAG“ werden nicht gesichert."
+msgstr "Les dossiers contenant un fichier nommé « .nobackup » ou « CACHEDIR.TAG » ne sont pas sauvegardés."
+
+msgid "Ordner öffnen"
+msgstr "Ouvrir le dossier"
+
+msgid "Papierkorb leeren nach"
+msgstr "Vider la corbeille après"
+
+msgid "Passwörter, die Programme im System-Schlüsselbund ablegen, z. B. WLAN- oder Netzlaufwerk-Zugänge. Lässt sich nur mit demselben Anmeldepasswort wieder öffnen."
+msgstr "Mots de passe que les programmes déposent dans le trousseau du système, p. ex. accès Wi-Fi ou lecteur réseau. Ne se déverrouille qu’avec le même mot de passe de session."
+
+msgid "Pausieren"
+msgstr "Mettre en pause"
+
+msgid "Pausiert"
+msgstr "En pause"
+
+msgid "Private Schlüssel liegen danach auf dem Netzlaufwerk. Nur aktivieren, wenn das Netzlaufwerk entsprechend geschützt ist."
+msgstr "Les clés privées se trouveront ensuite sur le lecteur réseau. N’activez cela que si le lecteur réseau est protégé en conséquence."
+
+msgid "Programm noch geöffnet"
+msgstr "Programme encore ouvert"
+
+msgid "Programmdaten"
+msgstr "Données de programmes"
+
+msgid "Programmdaten (Browser, E-Mail und Co.) ändern sich oft. Ihre älteren Stände werden zeitbasiert ausgedünnt: Die letzten 24 Stunden bleiben vollständig erhalten, danach ein Stand pro Tag. Gewöhnliche Dateien folgen der Tages-Regel aus „Ältere Stände und Papierkorb“ (oben)."
+msgstr "Les données de programmes (navigateur, e-mail etc.) changent souvent. Leurs versions antérieures sont éclaircies dans le temps : les dernières 24 heures sont entièrement conservées, puis une version par jour. Les fichiers ordinaires suivent la règle quotidienne de « Versions antérieures et corbeille » (ci-dessus)."
+
+msgid "Programmdaten höchstens alle … Minuten sichern"
+msgstr "Sauvegarder les données de programmes au plus toutes les … minutes"
+
+msgid "Programmdaten ändern sich ständig. Damit nicht jede Kleinigkeit sofort gesichert wird, wartet Crosswalk diesen Abstand ab – der letzte Stand kommt immer an. 0 = sofort."
+msgstr "Les données de programmes changent en permanence. Pour ne pas sauvegarder chaque broutille aussitôt, Crosswalk attend cet intervalle – la dernière version arrive toujours. 0 = immédiatement."
+
+msgid "Programmdaten: nächste Sicherung um {zeit}"
+msgstr "Données de programmes : prochaine sauvegarde à {zeit}"
+
+msgid "Protokoll"
+msgstr "Journal"
+
+msgid "Protokoll anzeigen"
+msgstr "Afficher le journal"
+
+msgid "Protokoll filtern"
+msgstr "Filtrer le journal"
+
+msgid "Prüfe Dateien"
+msgstr "Vérification des fichiers"
+
+msgid "Prüfe Ordner: {name}"
+msgstr "Vérification du dossier : {name}"
+
+msgid "Prüfe Systemeinstellung …"
+msgstr "Vérification du réglage système …"
+
+msgid "Prüfe Verbindung …"
+msgstr "Vérification de la connexion …"
+
+msgid "Prüfe …"
+msgstr "Vérification …"
+
+msgid "Prüfe, ob das Netzlaufwerk verbunden ist. Sobald es wieder da ist, liest Crosswalk die Sicherung von selbst neu ein."
+msgstr "Vérifiez que le lecteur réseau est connecté. Dès qu’il est de retour, Crosswalk relit la sauvegarde de lui-même."
+
+msgid "Prüfpunkt (Mountpunkt, z. B. /mnt/nas/home)"
+msgstr "Point de contrôle (point de montage, p. ex. /mnt/nas/home)"
+
+msgid "Prüfpunkt erkannt: {mount}"
+msgstr "Point de contrôle détecté : {mount}"
+
+msgid "Räume auf – die Dateien wandern in den Papierkorb auf dem Netzlaufwerk."
+msgstr "Nettoyage en cours – les fichiers sont déplacés vers la corbeille du lecteur réseau."
+
+msgid "Schaltet die Übersicht „Was wird gesichert“ aus. Stattdessen wird genau der unten eingetragene Ordner gesichert."
+msgstr "Désactive l’aperçu « Ce qui est sauvegardé ». À la place, exactement le dossier saisi ci-dessous est sauvegardé."
+
+msgid "Schlüssel für Server und Verschlüsselung (SSH, GPG)"
+msgstr "Clés pour serveurs et chiffrement (SSH, GPG)"
+
+msgid "Schritt {schritt} von 3"
+msgstr "Étape {schritt} sur 3"
+
+msgid "Sichert deine Dateien automatisch auf dem Netzlaufwerk – mit älteren Ständen, Papierkorb und Schutz vor Fehlgriffen."
+msgstr "Sauvegarde vos fichiers automatiquement sur le lecteur réseau – avec des versions antérieures, une corbeille et une protection contre les fausses manœuvres."
+
+msgid "Sicherung auf diesem Rechner fortführen"
+msgstr "Poursuivre la sauvegarde sur cet ordinateur"
+
+msgid "Sicherung wird eingelesen …"
+msgstr "Lecture de la sauvegarde …"
+
+msgid "Sicherung wird fortgeführt – vorhandene Daten bleiben erhalten."
+msgstr "La sauvegarde est poursuivie – les données existantes sont conservées."
+
+msgid "Sicherung wird gelesen …"
+msgstr "Lecture de la sauvegarde …"
+
+msgid "Sicherung wird vorbereitet …"
+msgstr "Préparation de la sauvegarde …"
+
+msgid "Sicherungsordner"
+msgstr "Dossier de sauvegarde"
+
+msgid "Sicherungsordner gespeichert – der erste Abgleich läuft. Das kann bei vielen Dateien dauern."
+msgstr "Dossier de sauvegarde enregistré – la première vérification est en cours. Avec beaucoup de fichiers, cela peut durer."
+
+msgid "Sicherungsordner gespeichert."
+msgstr "Dossier de sauvegarde enregistré."
+
+msgid "Sicherungsordner nicht erreichbar"
+msgstr "Dossier de sauvegarde inaccessible"
+
+msgid "Sicherungsordner prüfen"
+msgstr "Vérifier le dossier de sauvegarde"
+
+msgid "Sicherungsordner wählen"
+msgstr "Choisir le dossier de sauvegarde"
+
+msgid "Sicherungsordner öffnen"
+msgstr "Ouvrir le dossier de sauvegarde"
+
+msgid "Sichtbare Ordner"
+msgstr "Dossiers visibles"
+
+msgid "Sobald Crosswalk Dateien gesichert hat, findest du hier jede Datei mit ihren älteren Ständen und dem Papierkorb."
+msgstr "Dès que Crosswalk a sauvegardé des fichiers, vous trouverez ici chaque fichier avec ses versions antérieures et la corbeille."
+
+msgid "Sobald z. B. Thunderbird oder Brave eingerichtet ist, erscheinen ihre Bausteine hier."
+msgstr "Dès que p. ex. Thunderbird ou Brave est configuré, leurs blocs apparaissent ici."
+
+msgid "Sobald z. B. Thunderbird oder Brave eingerichtet ist, erscheinen ihre Bausteine unter „Auswahl“."
+msgstr "Dès que p. ex. Thunderbird ou Brave est configuré, leurs blocs apparaissent sous « Sélection »."
+
+msgid "Sonderfall: eigener Ordner"
+msgstr "Cas particulier : dossier personnalisé"
+
+msgid "Speichern"
+msgstr "Enregistrer"
+
+msgid "Sprache"
+msgstr "Langue"
+
+msgid "Später"
+msgstr "Plus tard"
+
+msgid "Stand vom {zeitpunkt}"
+msgstr "Version du {zeitpunkt}"
+
+msgid "Standard wiederherstellen"
+msgstr "Restaurer les valeurs par défaut"
+
+msgid "Standardmuster geladen – bitte noch „Muster speichern“ drücken."
+msgstr "Modèles par défaut chargés – veuillez encore appuyer sur « Enregistrer les modèles »."
+
+msgid "Starte jetzt – ausstehende Übertragungen gehen sofort raus, danach folgt der Abgleich."
+msgstr "Démarrage immédiat – les transferts en attente partent aussitôt, puis la vérification suit."
+
+msgid "Starte …"
+msgstr "Démarrage …"
+
+msgid "Status"
+msgstr "État"
+
+msgid "Stände"
+msgstr "Versions"
+
+msgid "Stände werden geladen …"
+msgstr "Chargement des versions …"
+
+msgid "Suche läuft …"
+msgstr "Recherche en cours …"
+
+msgid "Sicherung läuft"
+msgstr "Sauvegarde en cours"
+
+msgid "Systemeinstellung"
+msgstr "Réglage du système"
+
+msgid "Systemeinstellung erhöht – Crosswalk bemerkt jetzt jede Änderung sofort."
+msgstr "Réglage système augmenté – Crosswalk remarque désormais chaque modification aussitôt."
+
+msgid "Systemeinstellung für die Dateiüberwachung erhöhen?"
+msgstr "Augmenter le réglage système pour la surveillance des fichiers ?"
+
+msgid "Systemeinstellung jetzt erhöhen …"
+msgstr "Augmenter le réglage système maintenant …"
+
+msgid "Systemsprache"
+msgstr "Langue du système"
+
+msgid "Thunderbird installieren, aber nicht starten. Ist es geöffnet, bitte schließen. Dann wiederherstellen und Thunderbird starten – die E-Mails werden vom Server neu geladen."
+msgstr "Installez Thunderbird, mais ne le démarrez pas. S’il est ouvert, veuillez le fermer. Puis restaurez et démarrez Thunderbird – les e-mails seront téléchargés à nouveau depuis le serveur."
+
+msgid "Ungewöhnlich viele Löschungen"
+msgstr "Nombre inhabituel de suppressions"
+
+msgid "Verbesserte Standardliste übernommen."
+msgstr "Liste par défaut améliorée appliquée."
+
+msgid "Verbindung testen"
+msgstr "Tester la connexion"
+
+msgid "Verhalten"
+msgstr "Comportement"
+
+msgid "Verschiebe in den Papierkorb: {name}"
+msgstr "Déplacement vers la corbeille : {name}"
+
+msgid "Versteckte Arbeitsdaten der Programme bleiben außen vor – bis auf diese Bausteine. Kreuze an, was gesichert werden soll."
+msgstr "Les données de travail cachées des programmes restent exclues – sauf ces blocs. Cochez ce qui doit être sauvegardé."
+
+msgid "Wartezeit nach Änderung (Sekunden)"
+msgstr "Délai après modification (secondes)"
+
+msgid "Warum ist die Überwachung eingeschränkt?"
+msgstr "Pourquoi la surveillance est-elle limitée ?"
+
+msgid "Was soll mit Dateien passieren, die du auf dem Notebook löschst?"
+msgstr "Que doit-il se passer pour les fichiers que vous supprimez sur le portable ?"
+
+msgid "Weiter"
+msgstr "Suivant"
+
+msgid "Wie möchtest du weitermachen?"
+msgstr "Comment souhaitez-vous continuer ?"
+
+msgid "Wiederhergestellt – die Datei wird gleich wieder gesichert."
+msgstr "Restauré – le fichier sera de nouveau sauvegardé dans un instant."
+
+msgid "Wiederherstellen"
+msgstr "Restaurer"
+
+msgid "Wiederherstellen hat nicht geklappt – Details stehen im Protokoll."
+msgstr "La restauration a échoué – les détails sont dans le journal."
+
+msgid "Wiederherstellung"
+msgstr "Restauration"
+
+msgid "Wiederherstellung mit Hinweisen abgeschlossen"
+msgstr "Restauration terminée avec des remarques"
+
+msgid "Wiederherstellung öffnen"
+msgstr "Ouvrir la restauration"
+
+msgid "Willkommen bei Crosswalk"
+msgstr "Bienvenue dans Crosswalk"
+
+msgid "Wird beim nächsten Start von Crosswalk wirksam."
+msgstr "Prend effet au prochain démarrage de Crosswalk."
+
+msgid "Wird wiederhergestellt …"
+msgstr "Restauration en cours …"
+
+msgid "Wähle links eine Datei, um ihre Stände zu sehen."
+msgstr "Choisissez un fichier à gauche pour voir ses versions."
+
+msgid "Wählen"
+msgstr "Choisir"
+
+msgid "Zeitpunkt unbekannt"
+msgstr "Date inconnue"
+
+msgid "Ziel nicht erreichbar"
+msgstr "Destination inaccessible"
+
+msgid "Zu sichernden Ordner wählen"
+msgstr "Choisir le dossier à sauvegarder"
+
+msgid "Zu sichernder Ordner (nur Sonderfall)"
+msgstr "Dossier à sauvegarder (cas particulier uniquement)"
+
+msgid "Zuklappen"
+msgstr "Replier"
+
+msgid "Zurück"
+msgstr "Retour"
+
+msgid "Zähle …"
+msgstr "Comptage …"
+
+msgid "ausstehende Übertragungen"
+msgstr "transferts en attente"
+
+msgid "den Stand vom {zeitpunkt}"
+msgstr "la version du {zeitpunkt}"
+
+msgid "den aktuellen Stand im Sicherungsordner"
+msgstr "la version actuelle dans le dossier de sauvegarde"
+
+msgid "den aktuellen Stand vom {zeitpunkt}"
+msgstr "la version actuelle du {zeitpunkt}"
+
+msgid "den gewählten Stand"
+msgstr "la version sélectionnée"
+
+msgid "die letzte Sicherung"
+msgstr "la dernière sauvegarde"
+
+msgid "gesichert"
+msgstr "sauvegardé"
+
+msgid "in den Papierkorb"
+msgstr "vers la corbeille"
+
+msgid "letzte Übertragung"
+msgstr "dernier transfert"
+
+msgid "unbekannt"
+msgstr "inconnu"
+
+msgid "wiederhergestellt"
+msgstr "restauré"
+
+msgid "wird ermittelt …"
+msgstr "en cours de calcul …"
+
+msgid "{dateien} Dateien/Minute · {rate} MB/s"
+msgstr "{dateien} fichiers/minute · {rate} Mo/s"
+
+msgid "{fortschritt} · {erledigt} von {gesamt} Dateien · {tempo}"
+msgstr "{fortschritt} · {erledigt} sur {gesamt} fichiers · {tempo}"
+
+msgid "{name} ist noch geöffnet"
+msgstr "{name} est encore ouvert"
+
+msgid "{name} wiederherstellen?"
+msgstr "Restaurer {name} ?"
+
+msgid "{name} wurde wiederhergestellt"
+msgstr "{name} a été restauré"
+
+msgid "{name} {version} · läuft nativ auf diesem System"
+msgstr "{name} {version} · fonctionne nativement sur ce système"
+
+msgid "{name}: Starte …"
+msgstr "{name} : Démarrage …"
+
+msgid "Ältere Stände aufbewahren (Tage)"
+msgstr "Conserver les versions antérieures (jours)"
+
+msgid "Ältere Stände und Papierkorb"
+msgstr "Versions antérieures et corbeille"
+
+msgid "Älterer Stand"
+msgstr "Version antérieure"
+
+msgid "Änderungsprotokoll"
+msgstr "Journal des modifications"
+
+msgid "Änderungsprotokoll nicht gefunden."
+msgstr "Journal des modifications introuvable."
+
+msgid "Öffne im Dateimanager …"
+msgstr "Ouvrir dans le gestionnaire de fichiers …"
+
+msgid "Über Crosswalk"
+msgstr "À propos de Crosswalk"
+
+msgid "Übernehmen"
+msgstr "Appliquer"
+
+msgid "Übertrage: {name}"
+msgstr "Transfert : {name}"
+
+msgid "Überwachung meldet ein Problem"
+msgstr "La surveillance signale un problème"
+
+msgid "älterer Stand angelegt"
+msgstr "version antérieure créée"
+
+msgid "übersprungen (wird noch geschrieben)"
+msgstr "ignoré (encore en cours d’écriture)"
+
+msgid "übertragene Dateien gesamt"
+msgstr "fichiers transférés au total"
+
+msgid "„Zurückholen“ legt die gesicherten Dateien auf diesem Rechner ab. „Fortführen“ nutzt die Sicherung weiter – alles bleibt erhalten, nichts wird gelöscht."
+msgstr "« Rapatrier » place les fichiers sauvegardés sur cet ordinateur. « Poursuivre » continue d’utiliser la sauvegarde – tout est conservé, rien n’est supprimé."
+
+msgid "„{name}“ ist eine Programm-Datenbank. Beende das dazugehörige Programm vorher vollständig – sonst überschreibt es den wiederhergestellten Stand sofort wieder."
+msgstr "« {name} » est une base de données de programme. Quittez complètement le programme associé au préalable – sinon il écrasera immédiatement la version restaurée."
+
+msgid "„{name}“ ist eine Programm-Datenbank. Beende „{programm}“ vorher vollständig – sonst überschreibt das Programm den wiederhergestellten Stand sofort wieder."
+msgstr "« {name} » est une base de données de programme. Quittez complètement « {programm} » au préalable – sinon le programme écrasera immédiatement la version restaurée."
+
+msgid "„{name}“ wiederherstellen?"
+msgstr "Restaurer « {name} » ?"
+
+msgid "„{name}“ wird ab jetzt mitgesichert."
+msgstr "« {name} » est désormais sauvegardé."
+
+msgid "„{name}“ wird nicht gesichert. Was bisher gesichert wurde, bleibt auf dem Netzlaufwerk erhalten."
+msgstr "« {name} » n’est pas sauvegardé. Ce qui a été sauvegardé jusqu’ici reste sur le lecteur réseau."
+
+msgid "„{name}“ wird nicht mehr gesichert. Bisherige Sicherungen bleiben erhalten."
+msgstr "« {name} » n’est plus sauvegardé. Les sauvegardes précédentes sont conservées."
+
+msgid "„{name}“ wird nicht mehr gesichert. Was bisher gesichert wurde, bleibt auf dem Netzlaufwerk erhalten."
+msgstr "« {name} » n’est plus sauvegardé. Ce qui a été sauvegardé jusqu’ici reste sur le lecteur réseau."
+
+msgid "„{name}“ wird wieder gesichert."
+msgstr "« {name} » est à nouveau sauvegardé."
+
+msgid "„{rel}“ wird gleich erneut versucht."
+msgstr "« {rel} » sera réessayé dans un instant."
+
+msgid "… und {anzahl} weitere."
+msgstr "… et {anzahl} autres."
+
+msgid "✔ Alles erreichbar und beschreibbar (geprüft um {zeit})."
+msgstr "✔ Tout est accessible et accessible en écriture (vérifié à {zeit})."
+
+msgid "Am Sicherungsordner liegt {anzahl} Datei ({groesse}), die nicht mehr zur Auswahl gehört.\n\nSie wird in den Papierkorb auf dem Netzlaufwerk verschoben und nach Ablauf der Papierkorb-Frist endgültig entfernt. Aktuell ausgewählte Daten bleiben unangetastet."
+msgid_plural "Am Sicherungsordner liegen {anzahl} Dateien ({groesse}), die nicht mehr zur Auswahl gehören.\n\nSie werden in den Papierkorb auf dem Netzlaufwerk verschoben und nach Ablauf der Papierkorb-Frist endgültig entfernt. Aktuell ausgewählte Daten bleiben unangetastet."
+msgstr[0] "{anzahl} fichier ({groesse}) ne faisant plus partie de la sélection se trouve dans le dossier de sauvegarde.\n\nIl sera déplacé vers la corbeille du lecteur réseau et définitivement supprimé à la fin du délai de la corbeille. Les données actuellement sélectionnées restent intactes."
+msgstr[1] "{anzahl} fichiers ({groesse}) ne faisant plus partie de la sélection se trouvent dans le dossier de sauvegarde.\n\nIls seront déplacés vers la corbeille du lecteur réseau et définitivement supprimés à la fin du délai de la corbeille. Les données actuellement sélectionnées restent intactes."
+
+msgid "Es ist {anzahl} aufbewahrte Datei ({groesse}) vorhanden. Sie wird endgültig gelöscht – das betrifft nur die beim Wiederherstellen beiseitegelegten früheren Programmdaten, nicht deine Sicherung auf dem Netzlaufwerk."
+msgid_plural "Es sind {anzahl} aufbewahrte Dateien ({groesse}) vorhanden. Sie werden endgültig gelöscht – das betrifft nur die beim Wiederherstellen beiseitegelegten früheren Programmdaten, nicht deine Sicherung auf dem Netzlaufwerk."
+msgstr[0] "Il y a {anzahl} fichier conservé ({groesse}). Il sera supprimé définitivement – cela ne concerne que les anciennes données de programmes mises de côté lors d’une restauration, pas votre sauvegarde sur le lecteur réseau."
+msgstr[1] "Il y a {anzahl} fichiers conservés ({groesse}). Ils seront supprimés définitivement – cela ne concerne que les anciennes données de programmes mises de côté lors d’une restauration, pas votre sauvegarde sur le lecteur réseau."
+
+msgid "In diesem Sicherungsordner liegt bereits eine Sicherung ({anzahl} Datei, {groesse}, zuletzt geändert am {zuletzt})."
+msgid_plural "In diesem Sicherungsordner liegt bereits eine Sicherung ({anzahl} Dateien, {groesse}, zuletzt geändert am {zuletzt})."
+msgstr[0] "Ce dossier de sauvegarde contient déjà une sauvegarde ({anzahl} fichier, {groesse}, dernière modification le {zuletzt})."
+msgstr[1] "Ce dossier de sauvegarde contient déjà une sauvegarde ({anzahl} fichiers, {groesse}, dernière modification le {zuletzt})."
+
+msgid "{anzahl} Datei gezählt"
+msgid_plural "{anzahl} Dateien gezählt"
+msgstr[0] "{anzahl} fichier recensé"
+msgstr[1] "{anzahl} fichiers recensés"
+
+msgid "{anzahl} Datei konnte nicht gesichert werden"
+msgid_plural "{anzahl} Dateien konnten nicht gesichert werden"
+msgstr[0] "{anzahl} fichier n’a pas pu être sauvegardé"
+msgstr[1] "{anzahl} fichiers n’ont pas pu être sauvegardés"
+
+msgid "{anzahl} Datei wiederhergestellt."
+msgid_plural "{anzahl} Dateien wiederhergestellt."
+msgstr[0] "{anzahl} fichier restauré."
+msgstr[1] "{anzahl} fichiers restaurés."
+
+msgid "{anzahl} Datei · aktueller Stand im Sicherungsordner"
+msgid_plural "{anzahl} Dateien · aktueller Stand im Sicherungsordner"
+msgstr[0] "{anzahl} fichier · version actuelle dans le dossier de sauvegarde"
+msgstr[1] "{anzahl} fichiers · version actuelle dans le dossier de sauvegarde"
+
+msgid "{anzahl} Datei · {groesse}"
+msgid_plural "{anzahl} Dateien · {groesse}"
+msgstr[0] "{anzahl} fichier · {groesse}"
+msgstr[1] "{anzahl} fichiers · {groesse}"
+
+msgid "{anzahl} Datei · {name}"
+msgid_plural "{anzahl} Dateien · {name}"
+msgstr[0] "{anzahl} fichier · {name}"
+msgstr[1] "{anzahl} fichiers · {name}"
+
+msgid "{name}: {anzahl} Datei auf {zeitpunkt} zurückgesetzt."
+msgid_plural "{name}: {anzahl} Dateien auf {zeitpunkt} zurückgesetzt."
+msgstr[0] "{name} : {anzahl} fichier remis à l’état du {zeitpunkt}."
+msgstr[1] "{name} : {anzahl} fichiers remis à l’état du {zeitpunkt}."
+
+msgid "Programmdaten (werden als Ganzes wiederhergestellt)"
+msgstr "Données de programmes (restaurées comme un tout)"
+
+msgid "Versteckte Dateien und Programm-Bausteine"
+msgstr "Fichiers cachés et blocs de données de programmes"
+
+msgid "gesichert · {stand}"
+msgstr "sauvegardé · {stand}"
+
+msgid "gelöscht – im Papierkorb"
+msgstr "supprimé – dans la corbeille"
+
+msgid "gelöscht"
+msgstr "supprimé"
+
+msgid "1 älterer Stand"
+msgid_plural "{anzahl} ältere Stände"
+msgstr[0] "1 version antérieure"
+msgstr[1] "{anzahl} versions antérieures"
+
+msgid "Crosswalk: {text}"
+msgstr "Crosswalk : {text}"
+
+msgid "{anzahl} Datei ausstehend"
+msgid_plural "{anzahl} Dateien ausstehend"
+msgstr[0] "{anzahl} fichier en attente"
+msgstr[1] "{anzahl} fichiers en attente"
+
+msgid "{erledigt} von {gesamt} {einheit}"
+msgstr "{erledigt} sur {gesamt} {einheit}"
+
+msgid "Konnte den Ordner nicht öffnen – ist das Netzlaufwerk verbunden?"
+msgstr "Impossible d'ouvrir le dossier – le lecteur réseau est-il connecté ?"
+
+msgid "Das ist eine Programm-Datenbank von „{programm}“. Crosswalk holt alle dazugehörigen Dateien gemeinsam zurück – „{programm}“ muss dabei geschlossen sein, sonst überschreibt das Programm den wiederhergestellten Stand sofort wieder."
+msgstr "Ceci est une base de données du programme « {programm} ». Crosswalk restaure tous les fichiers associés ensemble – « {programm} » doit être fermé pendant cette opération, sinon le programme écrasera immédiatement la version restaurée."
+
+msgid "Das ist eine Programm-Datenbank. Crosswalk holt alle dazugehörigen Dateien gemeinsam zurück – das Programm muss dabei geschlossen sein, sonst überschreibt es den wiederhergestellten Stand sofort wieder."
+msgstr "Ceci est une base de données de programme. Crosswalk restaure tous les fichiers associés ensemble – le programme doit être fermé pendant cette opération, sinon il écrasera immédiatement la version restaurée."
+
+msgid "Linux begrenzt, wie viele Ordner ein Programm gleichzeitig beobachten darf. Diese Grenze ist auf deinem Rechner erreicht – mehrere Programme (z. B. Dateisuche oder andere Sicherungsprogramme) teilen sie sich.\n\nDie Sofort-Überwachung ist derzeit ganz aus. Crosswalk sichert weiterhin alles – neue Änderungen kommen spätestens nach 5 Minuten auf das Netzlaufwerk.\n\nDu kannst die Systemeinstellung einmalig anheben (Passwort nötig). Danach bemerkt Crosswalk jede Änderung wieder sofort."
+msgstr "Linux limite le nombre de dossiers qu'un programme peut surveiller en même temps. Cette limite est atteinte sur votre ordinateur – plusieurs programmes (p. ex. la recherche de fichiers ou d'autres programmes de sauvegarde) se la partagent.\n\nLa surveillance instantanée est actuellement complètement arrêtée. Crosswalk continue de tout sauvegarder – les nouvelles modifications arrivent sur le lecteur réseau au plus tard après 5 minutes.\n\nVous pouvez augmenter le réglage système une fois (mot de passe requis). Ensuite, Crosswalk remarque à nouveau chaque modification immédiatement."
+
+msgid "Linux begrenzt, wie viele Ordner ein Programm gleichzeitig beobachten darf. Diese Grenze ist auf deinem Rechner erreicht – mehrere Programme (z. B. Dateisuche oder andere Sicherungsprogramme) teilen sie sich.\n\nDie Sofort-Überwachung ist teilweise aus. Crosswalk sichert weiterhin alles – Ordner ohne Sofort-Überwachung werden alle 5 Minuten geprüft.\n\nDu kannst die Systemeinstellung einmalig anheben (Passwort nötig). Danach bemerkt Crosswalk jede Änderung wieder sofort."
+msgstr "Linux limite le nombre de dossiers qu'un programme peut surveiller en même temps. Cette limite est atteinte sur votre ordinateur – plusieurs programmes (p. ex. la recherche de fichiers ou d'autres programmes de sauvegarde) se la partagent.\n\nLa surveillance instantanée est partiellement arrêtée. Crosswalk continue de tout sauvegarder – les dossiers sans surveillance instantanée sont vérifiés toutes les 5 minutes.\n\nVous pouvez augmenter le réglage système une fois (mot de passe requis). Ensuite, Crosswalk remarque à nouveau chaque modification immédiatement."
+
+msgid "Damit Crosswalk alle Ordner sofort bemerkt, muss eine Systemeinstellung erhöht werden (einmalig, Passwort nötig).\n\nDeine Auswahl umfasst etwa {ordner} Ordner; die Systemgrenze deines Rechners ist dafür zu niedrig gesetzt. Lehnst du ab, sichert Crosswalk trotzdem alles – neue Änderungen werden dann bis zu 5 Minuten später übernommen und der Status zeigt das ehrlich an."
+msgstr "Pour que Crosswalk remarque tous les dossiers immédiatement, un réglage système doit être augmenté (une fois, mot de passe requis).\n\nVotre sélection comprend environ {ordner} dossiers ; la limite système de votre ordinateur est trop basse pour cela. Si vous refusez, Crosswalk sauvegarde quand même tout – les nouvelles modifications sont alors reprises jusqu'à 5 minutes plus tard et le statut l'indique honnêtement."
+
+msgid "{anzahl} danebengelegt als „(wiederhergestellt)“, weil es sie hier schon gab."
+msgid_plural "{anzahl} danebengelegt als „(wiederhergestellt)“, weil es sie hier schon gab."
+msgstr[0] "{anzahl} mis de côté sous le nom « (wiederhergestellt) » parce qu'il existait déjà ici."
+msgstr[1] "{anzahl} mis de côté sous le nom « (wiederhergestellt) » parce qu'ils existaient déjà ici."
+
+msgid "{anzahl} Hinweis – Details stehen im Protokoll."
+msgid_plural "{anzahl} Hinweise – Details stehen im Protokoll."
+msgstr[0] "{anzahl} remarque – les détails sont dans le journal."
+msgstr[1] "{anzahl} remarques – les détails sont dans le journal."
+
+msgid "{anzahl} Ordner"
+msgid_plural "{anzahl} Ordner"
+msgstr[0] "{anzahl} dossier"
+msgstr[1] "{anzahl} dossiers"
+
+msgid "{anzahl} Programmdaten-Baustein"
+msgid_plural "{anzahl} Programmdaten-Bausteine"
+msgstr[0] "{anzahl} bloc de données de programmes"
+msgstr[1] "{anzahl} blocs de données de programmes"
+
+msgid "Gesichert werden: {ordner} und {bausteine}."
+msgstr "Sont sauvegardés : {ordner} et {bausteine}."
+
+msgid "{n} Byte"
+msgid_plural "{n} Bytes"
+msgstr[0] "{n} octet"
+msgstr[1] "{n} octets"
+
+msgid "Crosswalk ist ein freies, quelloffenes Werkzeug zur Datensicherung."
+msgstr "Crosswalk est un outil libre et à code source ouvert pour sauvegarder vos données."
+
+msgid "Copyright © 2026 Stefan Fehr\nVeröffentlicht unter der {lizenz}."
+msgstr "Copyright © 2026 Stefan Fehr\nPublié sous la {lizenz}."
+
+msgid "[GNU General Public License v3.0 oder später](https://www.gnu.org/licenses/gpl-3.0.html)"
+msgstr "[GNU General Public License v3.0 ou ultérieure](https://www.gnu.org/licenses/gpl-3.0.html)"
+
+msgid "Crosswalk baut auf diesen freien Projekten auf:\n– [Python](https://www.python.org/)\n– {gtk4} und {libadwaita} für das Fenster\n– {gtk3} und {ayatana} für das Leistensymbol\n– [PyGObject](https://pygobject.gnome.org/)\n– [SQLite](https://sqlite.org/)\n– [gettext](https://www.gnu.org/software/gettext/)\n– [watchdog](https://github.com/gorakhargosh/watchdog)"
+msgstr "Crosswalk s'appuie sur ces projets libres :\n– [Python](https://www.python.org/)\n– {gtk4} et {libadwaita} pour la fenêtre\n– {gtk3} et {ayatana} pour l'icône de la barre d'état\n– [PyGObject](https://pygobject.gnome.org/)\n– [SQLite](https://sqlite.org/)\n– [gettext](https://www.gnu.org/software/gettext/)\n– [watchdog](https://github.com/gorakhargosh/watchdog)"
+
+msgid "Den Quelltext gibt es unter {adresse}."
+msgstr "Le code source est disponible sur {adresse}."
+
+msgid "Die Veröffentlichung dieses Programms erfolgt in der Hoffnung, dass es dir von Nutzen sein wird, aber OHNE IRGENDEINE GARANTIE, sogar ohne die implizite Garantie der MARKTREIFE oder der VERWENDBARKEIT FÜR EINEN BESTIMMTEN ZWECK."
+msgstr "Ce programme est distribué dans l'espoir qu'il vous sera utile, mais SANS AUCUNE GARANTIE, y compris sans la garantie implicite de VALEUR MARCHANDE ou d'ADÉQUATION À UN USAGE PARTICULIER."
+
+msgid "Entwickelt mit KI-Unterstützung, aus Dankbarkeit für {zorin} und als Beitrag zu seiner Verbreitung."
+msgstr "Développé avec l'aide de l'IA, par gratitude pour {zorin} et comme contribution à sa diffusion."
+

@@ -1,0 +1,16 @@
+dbus-daemon[17103]: [session uid=999 pid=17103] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=999 pid=17104 comm="/usr/bin/python3 -m pytest tests/test_gui_smoke.py" label="kernel")
+dbus-daemon[17103]: [session uid=999 pid=17103] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[17136]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=999 pid=17104 comm="/usr/bin/python3 -m pytest tests/test_gui_smoke.py" label="kernel")
+.dbus-daemon[17136]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+.................................                                       [100%]
+34 passed in 40.80s
+EXIT-SMOKE:0
+dbus-daemon[17432]: [session uid=999 pid=17432] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=999 pid=17433 comm="/usr/bin/python3 -m pytest tests/test_baum_stress." label="kernel")
+dbus-daemon[17432]: [session uid=999 pid=17432] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[17453]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=999 pid=17433 comm="/usr/bin/python3 -m pytest tests/test_baum_stress." label="kernel")
+dbus-daemon[17453]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+...                                                                      [100%]
+3 passed in 100.27s (0:01:40)
+EXIT-STRESS:0

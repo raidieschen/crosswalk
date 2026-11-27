@@ -1,0 +1,261 @@
+F.FFFF.F................................................................ [ 24%]
+........................................................................ [ 48%]
+........................................................................ [ 73%]
+.......................................................FFFF............. [ 97%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+_______________________ test_versionsnummer_ist_die_neue _______________________
+
+    def test_versionsnummer_ist_die_neue():
+>       assert crosswalk.__version__ == VERSION, (
+            f"__version__ ist {crosswalk.__version__}, erwartet {VERSION}")
+E       AssertionError: __version__ ist 0.3.5, erwartet 0.3.6
+E       assert '0.3.5' == '0.3.6'
+E         
+E         - 0.3.6
+E         ?     ^
+E         + 0.3.5
+E         ?     ^
+
+acceptance/test_abnahme_basis.py:38: AssertionError
+______________________ test_version_aus_der_kommandozeile ______________________
+
+    def test_version_aus_der_kommandozeile():
+        import subprocess
+        import sys
+        aus = subprocess.run(
+            [sys.executable, "-m", "crosswalk", "--version"],
+            cwd=WURZEL, capture_output=True, text=True, timeout=60,
+        )
+>       assert aus.stdout.strip() == f"Crosswalk {VERSION}", (
+            f"--version liefert „{aus.stdout.strip() or aus.stderr.strip()}“")
+E       AssertionError: --version liefert „Crosswalk 0.3.5“
+E       assert 'Crosswalk 0.3.5' == 'Crosswalk 0.3.6'
+E         
+E         - Crosswalk 0.3.6
+E         ?               ^
+E         + Crosswalk 0.3.5
+E         ?               ^
+
+acceptance/test_abnahme_basis.py:54: AssertionError
+________________________ test_changelog_ist_fortlaufend ________________________
+
+    def test_changelog_ist_fortlaufend():
+        """Jede Version genau einmal, neueste oben, streng absteigend –
+        und der Vorgänger steht direkt darunter (keine Lieferung ohne
+        eigenen Eintrag, keine Lücke, keine Nummer doppelt)."""
+        text = _text("CHANGELOG.md")
+        nummern = re.findall(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+        assert len(nummern) == len(set(nummern)), (
+            f"Versionsnummer mehrfach im CHANGELOG: {nummern}")
+        assert nummern == sorted(nummern, key=_v, reverse=True), (
+            f"CHANGELOG nicht absteigend sortiert: {nummern}")
+>       assert nummern[:2] == [VERSION, VORGAENGER], (
+            f"Erwartet {VERSION}, darunter {VORGAENGER} – vorhanden: {nummern[:2]}")
+E       AssertionError: Erwartet 0.3.6, darunter 0.3.5 – vorhanden: ['0.3.5', '0.3.4']
+E       assert ['0.3.5', '0.3.4'] == ['0.3.6', '0.3.5']
+E         
+E         At index 0 diff: '0.3.5' != '0.3.6'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:68: AssertionError
+______________________ test_abnahmeprotokoll_zur_version _______________________
+
+    def test_abnahmeprotokoll_zur_version():
+        docs = WURZEL / "docs"
+        aktuell = sorted(p.name for p in docs.glob("ABNAHMEPROTOKOLL-*.md"))
+>       assert aktuell == [f"ABNAHMEPROTOKOLL-{VERSION}.md"], (
+            f"In docs/ gehört genau das Protokoll zu {VERSION}, "
+            f"ältere nach docs/historie/ – vorhanden: {aktuell}")
+E       AssertionError: In docs/ gehört genau das Protokoll zu 0.3.6, ältere nach docs/historie/ – vorhanden: ['ABNAHMEPROTOKOLL-0.3.5.md']
+E       assert ['ABNAHMEPROTOKOLL-0.3.5.md'] == ['ABNAHMEPROTOKOLL-0.3.6.md']
+E         
+E         At index 0 diff: 'ABNAHMEPROTOKOLL-0.3.5.md' != 'ABNAHMEPROTOKOLL-0.3.6.md'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:75: AssertionError
+_________________ test_changelog_beginnt_mit_der_basisversion __________________
+
+    def test_changelog_beginnt_mit_der_basisversion():
+        text = _text("CHANGELOG.md")
+        erste = re.search(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+>       assert erste and erste.group(1) == VERSION, "Oberster CHANGELOG-Eintrag ist nicht " + VERSION
+E       AssertionError: Oberster CHANGELOG-Eintrag ist nicht 0.3.6
+E       assert (<re.Match object; span=(527, 535), match='## 0.3.5'> and '0.3.5' == '0.3.6'
+E         
+E         - 0.3.6
+E         ?     ^
+E         + 0.3.5
+E         ?     ^)
+
+acceptance/test_abnahme_basis.py:87: AssertionError
+___________________ test_anwender_dokumentation_ist_aktuell ____________________
+
+    def test_anwender_dokumentation_ist_aktuell():
+        dateien = ["README.md", "docs/KONFIGURATION.md", "docs/ARCHITEKTUR.md"]
+        for rel in dateien:
+            text = _text(rel)
+>           assert VERSION in text or rel != "README.md", f"README nennt die Version {VERSION} nicht"
+E           AssertionError: README nennt die Version 0.3.6 nicht
+E           assert ('0.3.6' in '# Crosswalk\n\n**Deine Dateien aufs Netzlaufwerk – automatisch, mit älteren Ständen und Papierkorb.**\n\nCrosswalk is...**Stefan Fehr**, © 2026. Mit KI-Unterstützung entwickelt:\nUmsetzung Kimi (Moonshot AI), Prüfung Claude (Anthropic).\n' or 'README.md' != 'README.md')
+
+acceptance/test_abnahme_basis.py:102: AssertionError
+________________ test_neue_datei_nach_ruhephase_kein_fehlalarm _________________
+
+laeuft = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_neue_datei_nach_ruhephase0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/te...bd2ede0>, <crosswalk.state.StateDB object at 0x7f5efbd2e0c0>, <Beobachter(Thread-208, started daemon 140045352683200)>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5efbd2ea80>
+
+    def test_neue_datei_nach_ruhephase_kein_fehlalarm(laeuft, monkeypatch):
+        """Nach der Ruhephase kommt eine neue Datei; ihre Prüfung vor dem
+        Kopieren dauert 2,5 s (kürzer als die Frist). Kein „Fehler"."""
+        tmp, home, ziel, e, db, b = laeuft
+        original = SyncEngine._is_stable
+    
+        def langsam_pruefen(self, path):
+            if path.name == "neu.txt":
+                time.sleep(2.5)
+            return original(self, path)
+    
+        monkeypatch.setattr(SyncEngine, "_is_stable", langsam_pruefen)
+        _ruhephase(b)
+        _neu(home, "neu.txt")
+        _warte(lambda: (ziel / "Dokumente" / "neu.txt").exists() and _ruhig(e),
+               30, "neue Datei gesichert", e)
+>       assert EngineState.ERROR not in b.zustaende, (
+            f"Fehlalarm nach Ruhephase: {b.fehler[:1]}")
+E       AssertionError: Fehlalarm nach Ruhephase: ['Seit 7 Sekunden keine Übertragung, obwohl 1 Dateien warten – der Zugriff auf das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen (findmnt) und Crosswalk neu starten.']
+E       assert <EngineState.ERROR: 'Fehler'> not in [<EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, ...]
+E        +  where <EngineState.ERROR: 'Fehler'> = EngineState.ERROR
+E        +  and   [<EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, ...] = <Beobachter(Thread-208, started daemon 140045352683200)>.zustaende
+
+acceptance/test_abnahme_waechter.py:181: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    abnahme-waechter:engine.py:2075 Übertragung hängt: Seit 7 Sekunden keine Übertragung, obwohl 1 Dateien warten – der Zugriff auf das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen (findmnt) und Crosswalk neu starten.
+___________ test_mehrere_neue_dateien_nach_ruhephase_kein_fehlalarm ____________
+
+laeuft = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_mehrere_neue_dateien_nach0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/te...bd2d580>, <crosswalk.state.StateDB object at 0x7f5efbd2cfe0>, <Beobachter(Thread-214, started daemon 140045352683200)>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5efbd2f7a0>
+
+    def test_mehrere_neue_dateien_nach_ruhephase_kein_fehlalarm(laeuft,
+                                                                monkeypatch):
+        """Wie oben mit drei Dateien nacheinander (je 1,5 s Prüfung) – die
+        Arbeit insgesamt dauert länger als die Frist, jeder einzelne
+        Schritt aber nicht."""
+        tmp, home, ziel, e, db, b = laeuft
+        original = SyncEngine._is_stable
+    
+        def langsam_pruefen(self, path):
+            if path.name.startswith("serie"):
+                time.sleep(1.5)
+            return original(self, path)
+    
+        monkeypatch.setattr(SyncEngine, "_is_stable", langsam_pruefen)
+        _ruhephase(b)
+        for i in range(3):
+            _neu(home, f"serie{i}.txt", f"inhalt {i}")
+        _warte(lambda: all((ziel / "Dokumente" / f"serie{i}.txt").exists()
+                           for i in range(3)) and _ruhig(e),
+               40, "drei Dateien gesichert", e)
+>       assert EngineState.ERROR not in b.zustaende, (
+            f"Fehlalarm bei mehreren Dateien: {b.fehler[:1]}")
+E       AssertionError: Fehlalarm bei mehreren Dateien: ['Seit 7 Sekunden keine Übertragung, obwohl 3 Dateien warten – der Zugriff auf das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen (findmnt) und Crosswalk neu starten.']
+E       assert <EngineState.ERROR: 'Fehler'> not in [<EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, ...]
+E        +  where <EngineState.ERROR: 'Fehler'> = EngineState.ERROR
+E        +  and   [<EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, ...] = <Beobachter(Thread-214, started daemon 140045352683200)>.zustaende
+
+acceptance/test_abnahme_waechter.py:205: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    abnahme-waechter:engine.py:2075 Übertragung hängt: Seit 7 Sekunden keine Übertragung, obwohl 3 Dateien warten – der Zugriff auf das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen (findmnt) und Crosswalk neu starten.
+____________________ test_datei_in_wartezeit_kein_fehlalarm ____________________
+
+laeuft = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_datei_in_wartezeit_kein_f0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/te...bd2c620>, <crosswalk.state.StateDB object at 0x7f5efbd2cd70>, <Beobachter(Thread-221, started daemon 140045352683200)>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5efbd2d7f0>
+
+    def test_datei_in_wartezeit_kein_fehlalarm(laeuft, monkeypatch):
+        """Eine Datei scheitert mit „Keine Berechtigung" und wartet auf den
+        nächsten Versuch (erste Stufe: 60 s). Während der Wartezeit – hier
+        beobachtet über die dreifache Frist – kein „Fehler". Andere Dateien
+        werden in dieser Zeit weiter gesichert."""
+        tmp, home, ziel, e, db, b = laeuft
+        original = SyncEngine._atomic_copy
+    
+        def gesperrt(self, source_file, target_file, rel, store, stamp=None):
+            if rel.endswith("gesperrt.txt"):
+                raise PermissionError(errno.EACCES, "Permission denied")
+            return original(self, source_file, target_file, rel, store,
+                            stamp=stamp)
+    
+        monkeypatch.setattr(SyncEngine, "_atomic_copy", gesperrt)
+        _ruhephase(b)
+        rel = _neu(home, "gesperrt.txt")
+        _warte(lambda: (db.fehler_status(rel) or {}).get("attempts", 0) >= 1,
+               30, "erster Fehlversuch", e)
+        time.sleep(1.5)
+        _neu(home, "danach.txt")
+        _warte(lambda: (ziel / "Dokumente" / "danach.txt").exists(),
+               30, "andere Datei gesichert", e)
+        time.sleep(3 * FRIST)
+        status = db.fehler_status(rel) or {}
+        assert status.get("attempts") == 1 and not status.get("geparkt"), (
+            f"Datei sollte in der Wartezeit stehen: {status}")
+>       assert EngineState.ERROR not in b.zustaende, (
+            f"Fehlalarm während der Wartezeit: {b.fehler[:1]}")
+E       AssertionError: Fehlalarm während der Wartezeit: ['Seit 7 Sekunden keine Übertragung, obwohl 1 Dateien warten – der Zugriff auf das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen (findmnt) und Crosswalk neu starten.']
+E       assert <EngineState.ERROR: 'Fehler'> not in [<EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, ...]
+E        +  where <EngineState.ERROR: 'Fehler'> = EngineState.ERROR
+E        +  and   [<EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, ...] = <Beobachter(Thread-221, started daemon 140045352683200)>.zustaende
+
+acceptance/test_abnahme_waechter.py:237: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  abnahme-waechter:engine.py:844 Übertragung fehlgeschlagen: Dokumente/gesperrt.txt (Fehler 13: Permission denied, Versuch 1/5, nächster Versuch 26.11.2026 16:26).
+ERROR    abnahme-waechter:engine.py:2075 Übertragung hängt: Seit 7 Sekunden keine Übertragung, obwohl 1 Dateien warten – der Zugriff auf das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen (findmnt) und Crosswalk neu starten.
+ERROR    abnahme-waechter:engine.py:2075 Übertragung hängt: Seit 3 Sekunden keine Übertragung, obwohl 1 Dateien warten – der Zugriff auf das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen (findmnt) und Crosswalk neu starten.
+____________ test_datei_die_laenger_geschrieben_wird_kein_fehlalarm ____________
+
+laeuft = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_datei_die_laenger_geschri0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/te...bd2ed80>, <crosswalk.state.StateDB object at 0x7f5efbd2fa70>, <Beobachter(Thread-233, started daemon 140045352683200)>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5efbd2d0a0>
+
+    def test_datei_die_laenger_geschrieben_wird_kein_fehlalarm(laeuft,
+                                                               monkeypatch):
+        """Eine Datei gilt 9 s lang als „wird noch geschrieben" (dreifache
+        Frist, wie ein laufender Download) und wird danach gesichert. Das
+        Zurückstellen ist kein Hänger."""
+        tmp, home, ziel, e, db, b = laeuft
+        original = SyncEngine._is_stable
+        fertig_ab = [0.0]
+    
+        def noch_offen(self, path):
+            if path.name == "aufnahme.mkv" and time.time() < fertig_ab[0]:
+                time.sleep(0.5)
+                return False
+            return original(self, path)
+    
+        monkeypatch.setattr(SyncEngine, "_is_stable", noch_offen)
+        _ruhephase(b)
+        fertig_ab[0] = time.time() + 3 * FRIST
+        _neu(home, "aufnahme.mkv", "x" * 4096)
+        _warte(lambda: (ziel / "Dokumente" / "aufnahme.mkv").exists()
+               and _ruhig(e), 40, "Aufnahme gesichert", e)
+>       assert EngineState.ERROR not in b.zustaende, (
+            f"Fehlalarm bei Datei im Schreiben: {b.fehler[:1]}")
+E       AssertionError: Fehlalarm bei Datei im Schreiben: ['Seit 7 Sekunden keine Übertragung, obwohl 1 Dateien warten – der Zugriff auf das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen (findmnt) und Crosswalk neu starten.']
+E       assert <EngineState.ERROR: 'Fehler'> not in [<EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, ...]
+E        +  where <EngineState.ERROR: 'Fehler'> = EngineState.ERROR
+E        +  and   [<EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, <EngineState.IDLE: 'Alles aktuell'>, ...] = <Beobachter(Thread-233, started daemon 140045352683200)>.zustaende
+
+acceptance/test_abnahme_waechter.py:263: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    abnahme-waechter:engine.py:2075 Übertragung hängt: Seit 7 Sekunden keine Übertragung, obwohl 1 Dateien warten – der Zugriff auf das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen (findmnt) und Crosswalk neu starten.
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_basis.py::test_versionsnummer_ist_die_neue - A...
+FAILED acceptance/test_abnahme_basis.py::test_version_aus_der_kommandozeile
+FAILED acceptance/test_abnahme_basis.py::test_changelog_ist_fortlaufend - Ass...
+FAILED acceptance/test_abnahme_basis.py::test_abnahmeprotokoll_zur_version - ...
+FAILED acceptance/test_abnahme_basis.py::test_changelog_beginnt_mit_der_basisversion
+FAILED acceptance/test_abnahme_basis.py::test_anwender_dokumentation_ist_aktuell
+FAILED acceptance/test_abnahme_waechter.py::test_neue_datei_nach_ruhephase_kein_fehlalarm
+FAILED acceptance/test_abnahme_waechter.py::test_mehrere_neue_dateien_nach_ruhephase_kein_fehlalarm
+FAILED acceptance/test_abnahme_waechter.py::test_datei_in_wartezeit_kein_fehlalarm
+FAILED acceptance/test_abnahme_waechter.py::test_datei_die_laenger_geschrieben_wird_kein_fehlalarm
+10 failed, 285 passed in 442.46s (0:07:22)
+EXIT:1

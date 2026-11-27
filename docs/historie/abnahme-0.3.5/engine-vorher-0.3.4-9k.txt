@@ -1,0 +1,4 @@
+Version 0.3.4, 9000 Dateien (9000 Pfade, 450 Stände):
+  erster Aufruf (Wurzel):           0.179 s
+  Aufklappen/Programmdaten, Median über 27 Aufrufe:     29.1 ms
+  Suche, Median über 5 Begriffe:     37.7 ms

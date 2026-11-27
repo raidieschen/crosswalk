@@ -1,0 +1,159 @@
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/agents/output/Crosswalk
+plugins: anyio-4.9.0
+[1mcollecting ... [0mcollected 125 items
+
+tests/test_activity.py::test_snapshot_enthaelt_gerade_eben_felder [32mPASSED[0m[32m [  0%][0m
+tests/test_activity.py::test_gesichert_aktion_mit_groesse [32mPASSED[0m[32m         [  1%][0m
+tests/test_activity.py::test_neueste_aktion_oben [32mPASSED[0m[32m                  [  2%][0m
+tests/test_activity.py::test_aelterer_stand_aktion [32mPASSED[0m[32m                [  3%][0m
+tests/test_activity.py::test_papierkorb_aktion [32mPASSED[0m[32m                    [  4%][0m
+tests/test_activity.py::test_ringpuffer_maximal_50 [32mPASSED[0m[32m                [  4%][0m
+tests/test_activity.py::test_uebersprungen_nur_einmal_je_datei [32mPASSED[0m[32m    [  5%][0m
+tests/test_activity.py::test_durchsatz_fenster_gleitet [32mPASSED[0m[32m            [  6%][0m
+tests/test_activity.py::test_vorgang_zeile_setzen_und_loeschen [32mPASSED[0m[32m    [  7%][0m
+tests/test_dconf.py::test_gruppe_user_und_abzug_von_beiden_seiten [32mPASSED[0m[32m [  8%][0m
+tests/test_dconf.py::test_thunderbird_gruppen_bleiben_profilbezogen [32mPASSED[0m[32m [  8%][0m
+tests/test_dconf.py::test_abzug_frisch_und_gleicher_stempel [32mPASSED[0m[32m       [  9%][0m
+tests/test_dconf.py::test_wiederherstellung_nutzt_abzug_des_gewaehlten_stands [32mPASSED[0m[32m [ 10%][0m
+tests/test_dconf.py::test_wiederherstellung_ohne_abzug_meldet_ehrlich [32mPASSED[0m[32m [ 11%][0m
+tests/test_dconf.py::test_wiederherstellung_dconf_fehlschlag_ist_klarer_fehler [32mPASSED[0m[32m [ 12%][0m
+tests/test_engine.py::test_new_and_modified_files_sync [32mPASSED[0m[32m            [ 12%][0m
+tests/test_engine.py::test_versioning_keeps_max_n [32mPASSED[0m[32m                 [ 13%][0m
+tests/test_engine.py::test_delete_type1_keeps_target [32mPASSED[0m[32m              [ 14%][0m
+tests/test_engine.py::test_delete_type2_moves_to_trash [32mPASSED[0m[32m            [ 15%][0m
+tests/test_engine.py::test_exclusions [32mPASSED[0m[32m                             [ 16%][0m
+tests/test_engine.py::test_offline_replay_priority [32mPASSED[0m[32m                [ 16%][0m
+tests/test_engine.py::test_trash_purge [32mPASSED[0m[32m                            [ 17%][0m
+tests/test_engine.py::test_restore_from_version [32mPASSED[0m[32m                   [ 18%][0m
+tests/test_engine.py::test_synology_drive_in_default_excludes [32mPASSED[0m[32m     [ 19%][0m
+tests/test_engine.py::test_internal_data_dir_never_synced [32mPASSED[0m[32m         [ 20%][0m
+tests/test_engine.py::test_watchdog_reports_hung_worker [32mPASSED[0m[32m           [ 20%][0m
+tests/test_engine.py::test_startup_logs_target [32mPASSED[0m[32m                    [ 21%][0m
+tests/test_engine.py::test_reveal_in_file_manager_reports_result [32mPASSED[0m[32m  [ 22%][0m
+tests/test_engine.py::test_reveal_in_file_manager_fallback [32mPASSED[0m[32m        [ 23%][0m
+tests/test_engine.py::test_reveal_in_file_manager_timeout [32mPASSED[0m[32m         [ 24%][0m
+tests/test_engine.py::test_atomic_copy_leaves_no_temp_or_half_file [32mPASSED[0m[32m [ 24%][0m
+tests/test_engine.py::test_atomic_copy_failure_keeps_old_file [32mPASSED[0m[32m     [ 25%][0m
+tests/test_engine.py::test_mount_guard_blocks_writes [32mPASSED[0m[32m              [ 26%][0m
+tests/test_engine.py::test_unfinished_file_is_not_copied [32mPASSED[0m[32m          [ 27%][0m
+tests/test_engine.py::test_delete_guard_trips_and_allow [32mPASSED[0m[32m           [ 28%][0m
+tests/test_engine.py::test_delete_guard_cancel_drops_pending [32mPASSED[0m[32m      [ 28%][0m
+tests/test_engine.py::test_per_file_log_is_debug_only [32mPASSED[0m[32m             [ 29%][0m
+tests/test_engine.py::test_queued_excluded_items_are_skipped [32mPASSED[0m[32m      [ 30%][0m
+tests/test_engine.py::test_scan_orders_visible_files_first [32mPASSED[0m[32m        [ 31%][0m
+tests/test_engine.py::test_stale_temp_files_are_cleaned_up [32mPASSED[0m[32m        [ 32%][0m
+tests/test_engine.py::test_purge_trash_uses_stamp_not_mtime [32mPASSED[0m[32m       [ 32%][0m
+tests/test_engine.py::test_purge_trash_keeps_entries_without_stamp [32mPASSED[0m[32m [ 33%][0m
+tests/test_engine.py::test_deleted_folder_is_removed_at_target [32mPASSED[0m[32m    [ 34%][0m
+tests/test_engine.py::test_full_scan_detects_delete_while_stopped [32mPASSED[0m[32m [ 35%][0m
+tests/test_engine.py::test_full_scan_never_deletes_engine_temp_files [32mPASSED[0m[32m [ 36%][0m
+tests/test_engine.py::test_delete_guard_ignores_temp_file_saves [32mPASSED[0m[32m   [ 36%][0m
+tests/test_engine.py::test_delete_guard_limit_uses_target_file_count [32mPASSED[0m[32m [ 37%][0m
+tests/test_engine.py::test_delete_guard_window_slides [32mPASSED[0m[32m             [ 38%][0m
+tests/test_engine.py::test_delete_guard_trips_on_real_deletes_in_window [32mPASSED[0m[32m [ 39%][0m
+tests/test_engine.py::test_events_do_not_spawn_thread_per_file [32mPASSED[0m[32m    [ 40%][0m
+tests/test_engine.py::test_observer_restart_when_dead [32mPASSED[0m[32m             [ 40%][0m
+tests/test_engine.py::test_orphan_versions_are_purged [32mPASSED[0m[32m             [ 41%][0m
+tests/test_engine.py::test_default_excludes_are_precise [32mPASSED[0m[32m           [ 42%][0m
+tests/test_engine.py::test_default_excludes_extended_home_scenario [32mPASSED[0m[32m [ 43%][0m
+tests/test_engine_selection.py::test_cache_erzeugt_keine_ereignisse [32mPASSED[0m[32m [ 44%][0m
+tests/test_engine_selection.py::test_beobachtungspunkte_nur_auswahl [32mPASSED[0m[32m [ 44%][0m
+tests/test_engine_selection.py::test_verstecktes_in_sichtbarem_ordner_kommt_mit [32mPASSED[0m[32m [ 45%][0m
+tests/test_engine_selection.py::test_gruppe_bekommt_identischen_stempel [32mPASSED[0m[32m [ 46%][0m
+tests/test_engine_selection.py::test_gruppe_ueber_ereignis_pfad [32mPASSED[0m[32m   [ 47%][0m
+tests/test_engine_selection.py::test_gruppe_vereinigung_alle_fuenf_dateien [32mPASSED[0m[32m [ 48%][0m
+tests/test_engine_selection.py::test_gruppenstempel_in_baustein_staenden [32mPASSED[0m[32m [ 48%][0m
+tests/test_engine_selection.py::test_baustein_wiederherstellen [32mPASSED[0m[32m    [ 49%][0m
+tests/test_engine_selection.py::test_neuer_ordner_hinweis_ueber_schwelle [32mPASSED[0m[32m [ 50%][0m
+tests/test_engine_selection.py::test_neuer_ordner_nicht_sichern [32mPASSED[0m[32m   [ 51%][0m
+tests/test_engine_selection.py::test_abgewaehlte_zieldaten_sind_keine_loeschungen [32mPASSED[0m[32m [ 52%][0m
+tests/test_engine_selection.py::test_abwahl_eines_ordners_loescht_nichts [32mPASSED[0m[32m [ 52%][0m
+tests/test_engine_selection.py::test_loeschung_IN_der_auswahl_funktioniert_weiter [32mPASSED[0m[32m [ 53%][0m
+tests/test_engine_selection.py::test_cleanup_raeumt_genau_die_altlasten_weg [32mPASSED[0m[32m [ 54%][0m
+tests/test_m3_migration.py::test_alte_standardliste_wird_automatisch_ersetzt [32mPASSED[0m[32m [ 55%][0m
+tests/test_m3_migration.py::test_nutzerliste_mit_relikten_bleibt_und_merkt_hinweis [32mPASSED[0m[32m [ 56%][0m
+tests/test_m3_migration.py::test_nutzerliste_ohne_relikte_bekommt_keinen_hinweis [32mPASSED[0m[32m [ 56%][0m
+tests/test_m3_migration.py::test_aktuelle_liste_loest_nichts_aus [32mPASSED[0m[32m  [ 57%][0m
+tests/test_m3_migration.py::test_hinweis_flag_bleibt_nach_speichern_erhalten [32mPASSED[0m[32m [ 58%][0m
+tests/test_m3_migration.py::test_engine_protokolliert_die_ersetzung [32mPASSED[0m[32m [ 59%][0m
+tests/test_restore.py::test_letzte_sicherung_ohne_eigene_staende [32mPASSED[0m[32m  [ 60%][0m
+tests/test_restore.py::test_baustein_erscheint_sobald_datei_im_sicherungsordner [32mPASSED[0m[32m [ 60%][0m
+tests/test_restore.py::test_letzte_sicherung_laest_geloeschte_dateien_weg [32mPASSED[0m[32m [ 61%][0m
+tests/test_restore.py::test_stand_vom_t_komposition [32mPASSED[0m[32m               [ 62%][0m
+tests/test_restore.py::test_stand_vom_t_nicht_rekonstruierbar_meldet_hinweis [32mPASSED[0m[32m [ 63%][0m
+tests/test_restore.py::test_restore_full_konfliktregel [32mPASSED[0m[32m            [ 64%][0m
+tests/test_restore.py::test_restore_full_konflikt_nummeriert_weiter [32mPASSED[0m[32m [ 64%][0m
+tests/test_restore.py::test_restore_full_baustein_legt_profilstruktur_an [32mPASSED[0m[32m [ 65%][0m
+tests/test_restore.py::test_restore_full_fortschritt_wird_gemeldet [32mPASSED[0m[32m [ 66%][0m
+tests/test_restore.py::test_backup_ordner_ignoriert_verstecktes_und_meta [32mPASSED[0m[32m [ 67%][0m
+tests/test_selection.py::test_interne_pfade_niemals [32mPASSED[0m[32m               [ 68%][0m
+tests/test_selection.py::test_sichtbarer_ordner_wird_gesichert [32mPASSED[0m[32m    [ 68%][0m
+tests/test_selection.py::test_lose_datei_im_home_wird_gesichert [32mPASSED[0m[32m   [ 69%][0m
+tests/test_selection.py::test_abgewaehlter_ordner_nicht [32mPASSED[0m[32m           [ 70%][0m
+tests/test_selection.py::test_marker_nobackup_sperrt_ordner [32mPASSED[0m[32m       [ 71%][0m
+tests/test_selection.py::test_marker_cachedirtag_sperrt_ordner [32mPASSED[0m[32m    [ 72%][0m
+tests/test_selection.py::test_marker_im_unterordner_sperrt_nur_darunter [32mPASSED[0m[32m [ 72%][0m
+tests/test_selection.py::test_marker_kann_abgeschaltet_werden [32mPASSED[0m[32m     [ 73%][0m
+tests/test_selection.py::test_markerdatei_selbst_wird_nie_gesichert [32mPASSED[0m[32m [ 74%][0m
+tests/test_selection.py::test_versteckter_ordner_nicht_ohne_baustein [32mPASSED[0m[32m [ 75%][0m
+tests/test_selection.py::test_versteckte_datei_oberster_ebene_nicht [32mPASSED[0m[32m [ 76%][0m
+tests/test_selection.py::test_baustein_waehlt_verstecktes_aus [32mPASSED[0m[32m     [ 76%][0m
+tests/test_selection.py::test_baustein_ausgeschaltet_waehlt_nichts_aus [32mPASSED[0m[32m [ 77%][0m
+tests/test_selection.py::test_verstecktes_in_sichtbarem_ordner_wird_gesichert [32mPASSED[0m[32m [ 78%][0m
+tests/test_selection.py::test_ausgewaehlte_ordner_und_zusammenfassung [32mPASSED[0m[32m [ 79%][0m
+tests/test_selection.py::test_scan_wurzeln_deckt_nur_auswahl_ab [32mPASSED[0m[32m   [ 80%][0m
+tests/test_selection.py::test_modulfunktion_is_selected [32mPASSED[0m[32m           [ 80%][0m
+tests/test_selection.py::test_marker_cache_wird_ungueltig [32mPASSED[0m[32m         [ 81%][0m
+tests/test_selection.py::test_baustein_gewinnt_vor_abgewaehltem_ordner [32mPASSED[0m[32m [ 82%][0m
+tests/test_selection.py::test_baustein_gewinnt_vor_markierungsdatei [32mPASSED[0m[32m [ 83%][0m
+tests/test_selection.py::test_muster_segmentweise [32mPASSED[0m[32m                 [ 84%][0m
+tests/test_selection.py::test_thunderbird_gruppenmitglieder [32mPASSED[0m[32m       [ 84%][0m
+tests/test_selection.py::test_gruppen_vereinigung_transitiv_von_jedem_mitglied [32mPASSED[0m[32m [ 85%][0m
+tests/test_selection.py::test_thunderbird_erkennung_und_groesse [32mPASSED[0m[32m   [ 86%][0m
+tests/test_selection.py::test_thunderbird_ausschluss_gewinnt [32mPASSED[0m[32m      [ 87%][0m
+tests/test_selection.py::test_flatpak_schließt_browserdaten_aus [32mPASSED[0m[32m   [ 88%][0m
+tests/test_selection.py::test_alle_bausteine_haben_pflichtfelder [32mPASSED[0m[32m  [ 88%][0m
+tests/test_thinning.py::test_ausduennung_ueber_20_tage [32mPASSED[0m[32m            [ 89%][0m
+tests/test_thinning.py::test_normale_dateien_bleiben_unberuehrt [32mPASSED[0m[32m   [ 90%][0m
+tests/test_thinning.py::test_ausduennung_abschaltbar [32mPASSED[0m[32m              [ 91%][0m
+tests/test_thinning.py::test_gruppenstempel_geht_nur_geschlossen [32mPASSED[0m[32m  [ 92%][0m
+tests/test_transferred.py::test_neuinstallation_loescht_bestandssicherung_nicht [32mPASSED[0m[32m [ 92%][0m
+tests/test_transferred.py::test_eigene_uebertragene_datei_loeschen_erzeugt_auftrag [32mPASSED[0m[32m [ 93%][0m
+tests/test_transferred.py::test_uebernommene_datei_darf_danach_geloescht_werden [32mPASSED[0m[32m [ 94%][0m
+tests/test_transferred.py::test_migration_befuellt_uebertragungsliste_einmalig [32mPASSED[0m[32m [ 95%][0m
+tests/test_transferred.py::test_papierkorb_traegt_aus_der_liste_aus [32mPASSED[0m[32m [ 96%][0m
+tests/test_watches.py::test_relevante_unterordner_aus_positivliste [32mPASSED[0m[32m [ 96%][0m
+tests/test_watches.py::test_ausgespart_trifft_profilebene [32mPASSED[0m[32m         [ 97%][0m
+tests/test_watches.py::test_beobachtungspunkte_verengt [32mPASSED[0m[32m            [ 98%][0m
+tests/test_watches.py::test_neue_flatpak_app_taucht_in_wunschliste_auf [32mPASSED[0m[32m [ 99%][0m
+tests/test_watches.py::test_1000_cache_dateien_kein_notify [32mPASSED[0m[32m        [100%][0m
+
+[32m======================= [32m[1m125 passed[0m[32m in 106.67s (0:01:46)[0m[32m ========================[0m
+
+
+=== GUI-Suite (tests/test_gui_smoke.py, xvfb + dbus-run-session) ===
+
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-7.2.1, pluggy-1.0.0+repack -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/agents/output/Crosswalk
+collecting ... collected 12 items
+
+tests/test_gui_smoke.py::test_window_builds_and_pages_exist SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+PASSED       [  8%]
+tests/test_gui_smoke.py::test_status_updates_from_snapshot PASSED        [ 16%]
+tests/test_gui_smoke.py::test_status_gerade_eben_bereich PASSED          [ 25%]
+tests/test_gui_smoke.py::test_tab_switching PASSED                       [ 33%]
+tests/test_gui_smoke.py::test_theme_switching PASSED                     [ 41%]
+tests/test_gui_smoke.py::test_delete_guard_dialog_flow PASSED            [ 50%]
+tests/test_gui_smoke.py::test_selection_page_lists_home_folders PASSED   [ 58%]
+tests/test_gui_smoke.py::test_wizard_builds_three_steps PASSED           [ 66%]
+tests/test_gui_smoke.py::test_wizard_shows_existing_backup_options PASSED [ 75%]
+tests/test_gui_smoke.py::test_restore_wizard_flow PASSED                 [ 83%]
+tests/test_gui_smoke.py::test_excludes_hint_accept_flow PASSED           [ 91%]
+tests/test_gui_smoke.py::test_no_qt_anywhere PASSED                      [100%]
+
+============================== 12 passed in 5.63s ==============================

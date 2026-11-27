@@ -1,0 +1,81 @@
+
+=== K1: Neuinstallation, 200 Dateien im Sicherungsordner ===
+[OK ] K1.1 Szenario 200 Dateien → Löschaufträge: 0 Löschaufträge beobachtet (erwartet: 0; vor dem Fix: 200)
+[OK ] K1.1 Sicherung unversehrt, Papierkorb leer: 201 Dateien am Ziel (200 Bestand + neu.txt), 0 im Papierkorb
+[OK ] K1.1 1 Upsert (neu.txt übertragen): neu.txt liegt im Sicherungsordner
+[OK ] K1.4 Migration: Übertragungsliste einmalig befüllt: Einmalige Übernahme der bestehenden Sicherung: 3 identische Dateien in die Übertragungsliste aufgenommen.
+[OK ] K1.2 eigene Datei löschen → genau 1 Löschauftrag: 1 Löschauftrag(e) beobachtet, neu.txt im Papierkorb
+
+=== K2: Wiederherstellung Thunderbird + Brave ===
+[OK ] K2 Sicherung Baustein-Dateien: 13 Positivlisten-Dateien im Sicherungsordner
+[OK ] K2 Caches nicht gesichert: weder cache2 noch Browser-Cache im Sicherungsordner
+[OK ] K2.1 Thunderbird komplett wiederhergestellt (Dateivergleich): 9 Dateien restauriert, 0 Abweichungen, Hinweise: []
+[OK ] K2.2 Brave komplett wiederhergestellt (Dateivergleich): 4 Dateien restauriert, 0 Abweichungen, Hinweise: []
+[OK ] K2.3 Ordnerstruktur auf leerem System neu angelegt: Profil- und Browser-Verzeichnisse wurden neu erstellt
+
+=== M2: Beobachtungspunkte vorher/nachher ===
+  VORHER (2.1.0, rekursiv): 27 Beobachtungspunkte
+    - .config/BraveSoftware/Brave-Browser
+    - .config/BraveSoftware/Brave-Browser/Default
+    - .config/BraveSoftware/Brave-Browser/Default/Cache
+    - .config/BraveSoftware/Brave-Browser/Default/Code Cache
+    - .config/BraveSoftware/Brave-Browser/Default/Extensions
+    - .config/BraveSoftware/Brave-Browser/Default/GPUCache
+    - .config/BraveSoftware/Brave-Browser/Default/Local Extension Settings
+    - .config/BraveSoftware/Brave-Browser/Default/Service Worker
+    - .thunderbird
+    - .thunderbird/abc.default-release
+    - .thunderbird/abc.default-release/ImapMail
+    - .thunderbird/abc.default-release/ImapMail/imap.example.org
+    - .thunderbird/abc.default-release/Mail
+    - .thunderbird/abc.default-release/Mail/lokale
+    - .thunderbird/abc.default-release/cache2
+    - .thunderbird/abc.default-release/calendar-data
+    - .thunderbird/abc.default-release/extensions
+    - .var/app
+    - .var/app/com.example.App
+    - .var/app/com.example.App/cache
+    - .var/app/com.example.App/config
+    - .var/app/org.example.Werkzeug
+    - .var/app/org.example.Werkzeug/cache
+    - .var/app/org.example.Werkzeug/config
+    - .var/app/org.onlyoffice.desktopeditors
+    - .var/app/org.onlyoffice.desktopeditors/cache
+    - .var/app/org.onlyoffice.desktopeditors/config
+  NACHHER (2.1.1): 16 Beobachtungspunkte
+    -  (flach)
+    - .config/BraveSoftware/Brave-Browser (flach)
+    - .config/BraveSoftware/Brave-Browser/Default (flach)
+    - .config/BraveSoftware/Brave-Browser/Default/Extensions (rekursiv)
+    - .config/BraveSoftware/Brave-Browser/Default/Local Extension Settings (rekursiv)
+    - .thunderbird (flach)
+    - .thunderbird/abc.default-release (flach)
+    - .thunderbird/abc.default-release/calendar-data (rekursiv)
+    - .thunderbird/abc.default-release/extensions (rekursiv)
+    - .var/app (flach)
+    - .var/app/com.example.App (flach)
+    - .var/app/com.example.App/config (rekursiv)
+    - .var/app/org.example.Werkzeug (flach)
+    - .var/app/org.example.Werkzeug/config (rekursiv)
+    - .var/app/org.onlyoffice.desktopeditors (flach)
+    - .var/app/org.onlyoffice.desktopeditors/config (rekursiv)
+[OK ] M2 Beobachtungspunkte deutlich weniger: 27 → 16 Punkte (Demo-Landschaft mit leeren Cache-Ordnern; auf einem echten System mit gefüllten Caches ist die Ersparnis um Größenordnungen größer, weil jeder Cache-Unterordner vorher ein eigener Beobachtungspunkt war)
+[OK ] M2 keine Cache-/Mail-Punkte mehr: verbotene Punkte: []
+[OK ] M2 flacher Punkt auf .var/app (neue Apps erkennbar): .var/app flach, je App config rekursiv
+
+=== Zusammenfassung ===
+[OK ] K1.1 Szenario 200 Dateien → Löschaufträge
+[OK ] K1.1 Sicherung unversehrt, Papierkorb leer
+[OK ] K1.1 1 Upsert (neu.txt übertragen)
+[OK ] K1.4 Migration: Übertragungsliste einmalig befüllt
+[OK ] K1.2 eigene Datei löschen → genau 1 Löschauftrag
+[OK ] K2 Sicherung Baustein-Dateien
+[OK ] K2 Caches nicht gesichert
+[OK ] K2.1 Thunderbird komplett wiederhergestellt (Dateivergleich)
+[OK ] K2.2 Brave komplett wiederhergestellt (Dateivergleich)
+[OK ] K2.3 Ordnerstruktur auf leerem System neu angelegt
+[OK ] M2 Beobachtungspunkte deutlich weniger
+[OK ] M2 keine Cache-/Mail-Punkte mehr
+[OK ] M2 flacher Punkt auf .var/app (neue Apps erkennbar)
+
+13/13 Abnahmepunkte bestanden

@@ -1,0 +1,196 @@
+F.FFFF.F................................................................ [ 21%]
+...................................F............FF.FF................... [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 87%]
+...........................................                              [100%]
+=================================== FAILURES ===================================
+_______________________ test_versionsnummer_ist_die_neue _______________________
+
+    def test_versionsnummer_ist_die_neue():
+>       assert crosswalk.__version__ == VERSION, (
+            f"__version__ ist {crosswalk.__version__}, erwartet {VERSION}")
+E       AssertionError: __version__ ist 1.0.0, erwartet 1.0.1
+E       assert '1.0.0' == '1.0.1'
+E         
+E         - 1.0.1
+E         ?     ^
+E         + 1.0.0
+E         ?     ^
+
+acceptance/test_abnahme_basis.py:40: AssertionError
+______________________ test_version_aus_der_kommandozeile ______________________
+
+    def test_version_aus_der_kommandozeile():
+        import subprocess
+        import sys
+        aus = subprocess.run(
+            [sys.executable, "-m", "crosswalk", "--version"],
+            cwd=WURZEL, capture_output=True, text=True, timeout=60,
+        )
+>       assert aus.stdout.strip() == f"Crosswalk {VERSION}", (
+            f"--version liefert „{aus.stdout.strip() or aus.stderr.strip()}“")
+E       AssertionError: --version liefert „Crosswalk 1.0.0“
+E       assert 'Crosswalk 1.0.0' == 'Crosswalk 1.0.1'
+E         
+E         - Crosswalk 1.0.1
+E         ?               ^
+E         + Crosswalk 1.0.0
+E         ?               ^
+
+acceptance/test_abnahme_basis.py:56: AssertionError
+________________________ test_changelog_ist_fortlaufend ________________________
+
+    def test_changelog_ist_fortlaufend():
+        """Jede Version genau einmal, neueste oben, streng absteigend –
+        und der Vorgänger steht direkt darunter (keine Lieferung ohne
+        eigenen Eintrag, keine Lücke, keine Nummer doppelt)."""
+        text = _text("CHANGELOG.md")
+        nummern = re.findall(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+        assert len(nummern) == len(set(nummern)), (
+            f"Versionsnummer mehrfach im CHANGELOG: {nummern}")
+        assert nummern == sorted(nummern, key=_v, reverse=True), (
+            f"CHANGELOG nicht absteigend sortiert: {nummern}")
+>       assert nummern[:2] == [VERSION, VORGAENGER], (
+            f"Erwartet {VERSION}, darunter {VORGAENGER} – vorhanden: {nummern[:2]}")
+E       AssertionError: Erwartet 1.0.1, darunter 1.0.0 – vorhanden: ['1.0.0', '0.3.7']
+E       assert ['1.0.0', '0.3.7'] == ['1.0.1', '1.0.0']
+E         
+E         At index 0 diff: '1.0.0' != '1.0.1'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:70: AssertionError
+______________________ test_abnahmeprotokoll_zur_version _______________________
+
+    def test_abnahmeprotokoll_zur_version():
+        docs = WURZEL / "docs"
+        aktuell = sorted(p.name for p in docs.glob("ABNAHMEPROTOKOLL-*.md"))
+>       assert aktuell == [f"ABNAHMEPROTOKOLL-{VERSION}.md"], (
+            f"In docs/ gehört genau das Protokoll zu {VERSION}, "
+            f"ältere nach docs/historie/ – vorhanden: {aktuell}")
+E       AssertionError: In docs/ gehört genau das Protokoll zu 1.0.1, ältere nach docs/historie/ – vorhanden: ['ABNAHMEPROTOKOLL-1.0.0.md']
+E       assert ['ABNAHMEPROTOKOLL-1.0.0.md'] == ['ABNAHMEPROTOKOLL-1.0.1.md']
+E         
+E         At index 0 diff: 'ABNAHMEPROTOKOLL-1.0.0.md' != 'ABNAHMEPROTOKOLL-1.0.1.md'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:77: AssertionError
+_________________ test_changelog_beginnt_mit_der_basisversion __________________
+
+    def test_changelog_beginnt_mit_der_basisversion():
+        text = _text("CHANGELOG.md")
+        erste = re.search(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+>       assert erste and erste.group(1) == VERSION, "Oberster CHANGELOG-Eintrag ist nicht " + VERSION
+E       AssertionError: Oberster CHANGELOG-Eintrag ist nicht 1.0.1
+E       assert (<re.Match object; span=(546, 554), match='## 1.0.0'> and '1.0.0' == '1.0.1'
+E         
+E         - 1.0.1
+E         ?     ^
+E         + 1.0.0
+E         ?     ^)
+
+acceptance/test_abnahme_basis.py:89: AssertionError
+___________________ test_anwender_dokumentation_ist_aktuell ____________________
+
+    def test_anwender_dokumentation_ist_aktuell():
+        dateien = ["README.md", "docs/KONFIGURATION.md", "docs/ARCHITEKTUR.md"]
+        for rel in dateien:
+            text = _text(rel)
+>           assert VERSION in text or rel != "README.md", f"README nennt die Version {VERSION} nicht"
+E           AssertionError: README nennt die Version 1.0.1 nicht
+E           assert ('1.0.1' in '# Crosswalk\n\n**Deine Dateien aufs Netzlaufwerk – automatisch, mit älteren Ständen und Papierkorb.**\n\nCrosswalk is...**Stefan Fehr**, © 2026. Mit KI-Unterstützung entwickelt:\nUmsetzung Kimi (Moonshot AI), Prüfung Claude (Anthropic).\n' or 'README.md' != 'README.md')
+
+acceptance/test_abnahme_basis.py:104: AssertionError
+____________ test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta _____________
+
+    def test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta():
+        # 1.0.1: Der Stand folgt der jeweiligen Version (test_abnahme_basis).
+        from test_abnahme_basis import VERSION
+        text = _text("README.md")
+        m = re.search(r"Aktueller Stand:\s*\*\*([^*]+)\*\*", text)
+        assert m, "README: Zeile „Aktueller Stand: **…**“ fehlt"
+>       assert m.group(1).strip() == VERSION, (
+            f"README: aktueller Stand ist „{m.group(1)}“, erwartet „{VERSION}“")
+E       AssertionError: README: aktueller Stand ist „1.0.0“, erwartet „1.0.1“
+E       assert '1.0.0' == '1.0.1'
+E         
+E         - 1.0.1
+E         ?     ^
+E         + 1.0.0
+E         ?     ^
+
+acceptance/test_abnahme_freigabe.py:58: AssertionError
+______________________ test_einleitung_verharmlost_nicht _______________________
+
+    def test_einleitung_verharmlost_nicht():
+        einleitung, _ = _grenzen()
+        flach = " ".join(einleitung.split())
+        for muster, grund in (
+            (r"gefährd", "behauptet, die Grenzen gefährdeten die Sicherung nicht"),
+            (r"Absicht", "nennt die Grenzen „Absicht“"),
+            (r"\bPlan\b", "nennt alle Grenzen eingeplant"),
+            (r"\bkeine[rs]?\s+davon\b", "spricht pauschal alle Punkte frei"),
+        ):
+>           assert not re.search(muster, flach, re.IGNORECASE), (
+                f"Einleitung zu „Bekannte Grenzen“ {grund}: {flach!r}")
+E           AssertionError: Einleitung zu „Bekannte Grenzen“ behauptet, die Grenzen gefährdeten die Sicherung nicht: 'Diese Grenzen hat Crosswalk 1.0.0 – sie sind Absicht oder stehen auf dem Plan, keiner davon gefährdet deine gesicherten Dateien:'
+E           assert not <re.Match object; span=(92, 99), match='gefährd'>
+E            +  where <re.Match object; span=(92, 99), match='gefährd'> = <function search at 0x7fbbae4e4f40>('gefährd', 'Diese Grenzen hat Crosswalk 1.0.0 – sie sind Absicht oder stehen auf dem Plan, keiner davon gefährdet deine gesicherten Dateien:', re.IGNORECASE)
+E            +    where <function search at 0x7fbbae4e4f40> = re.search
+E            +    and   re.IGNORECASE = re.IGNORECASE
+
+acceptance/test_abnahme_grenzen.py:55: AssertionError
+_____________________ test_einleitung_ohne_versionsnummer ______________________
+
+    def test_einleitung_ohne_versionsnummer():
+        """Die Nummer veraltet mit jeder Lieferung; der Stand steht oben."""
+        einleitung, _ = _grenzen()
+>       assert not re.search(r"\d+\.\d+\.\d+", einleitung), (
+            f"Einleitung nennt eine Versionsnummer: {' '.join(einleitung.split())!r}")
+E       AssertionError: Einleitung nennt eine Versionsnummer: 'Diese Grenzen hat Crosswalk 1.0.0 – sie sind Absicht oder stehen auf dem Plan, keiner davon gefährdet deine gesicherten Dateien:'
+E       assert not <re.Match object; span=(29, 34), match='1.0.0'>
+E        +  where <re.Match object; span=(29, 34), match='1.0.0'> = <function search at 0x7fbbae4e4f40>('\\d+\\.\\d+\\.\\d+', '\nDiese Grenzen hat Crosswalk 1.0.0 – sie sind Absicht oder stehen auf\ndem Plan, keiner davon gefährdet deine gesicherten Dateien:\n')
+E        +    where <function search at 0x7fbbae4e4f40> = re.search
+
+acceptance/test_abnahme_grenzen.py:62: AssertionError
+______________ test_changelog_verspricht_keine_fehlalarmfreiheit _______________
+
+    def test_changelog_verspricht_keine_fehlalarmfreiheit():
+        """Geprüft wird der Eintrag 1.0.0; der Eintrag 1.0.1 darf die
+        gestrichene Wendung als Korrektur zitieren."""
+        text = _text("CHANGELOG.md")
+        m = re.search(r"^##\s*1\.0\.0\b.*$", text, re.MULTILINE)
+        assert m, "CHANGELOG: Eintrag „## 1.0.0“ fehlt"
+        ende = re.search(r"^##\s*\d", text[m.end():], re.MULTILINE)
+        eintrag = text[m.end(): m.end() + ende.start()] if ende else text[m.end():]
+        treffer = re.search(r"ohne\s+Fehlalarm", eintrag, re.IGNORECASE)
+>       assert not treffer, (
+            "CHANGELOG 1.0.0 verspricht „ohne Fehlalarme“ – belegt ist nur der "
+            "Wächter")
+E       AssertionError: CHANGELOG 1.0.0 verspricht „ohne Fehlalarme“ – belegt ist nur der Wächter
+E       assert not <re.Match object; span=(466, 480), match='ohne Fehlalarm'>
+
+acceptance/test_abnahme_grenzen.py:86: AssertionError
+___________________ test_changelog_1_0_1_nennt_die_korrektur ___________________
+
+    def test_changelog_1_0_1_nennt_die_korrektur():
+        text = _text("CHANGELOG.md")
+        m = re.search(r"^##\s*1\.0\.1\b.*$", text, re.MULTILINE)
+>       assert m, "CHANGELOG: Eintrag „## 1.0.1“ fehlt"
+E       AssertionError: CHANGELOG: Eintrag „## 1.0.1“ fehlt
+E       assert None
+
+acceptance/test_abnahme_grenzen.py:94: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_basis.py::test_versionsnummer_ist_die_neue - A...
+FAILED acceptance/test_abnahme_basis.py::test_version_aus_der_kommandozeile
+FAILED acceptance/test_abnahme_basis.py::test_changelog_ist_fortlaufend - Ass...
+FAILED acceptance/test_abnahme_basis.py::test_abnahmeprotokoll_zur_version - ...
+FAILED acceptance/test_abnahme_basis.py::test_changelog_beginnt_mit_der_basisversion
+FAILED acceptance/test_abnahme_basis.py::test_anwender_dokumentation_ist_aktuell
+FAILED acceptance/test_abnahme_freigabe.py::test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta
+FAILED acceptance/test_abnahme_grenzen.py::test_einleitung_verharmlost_nicht
+FAILED acceptance/test_abnahme_grenzen.py::test_einleitung_ohne_versionsnummer
+FAILED acceptance/test_abnahme_grenzen.py::test_changelog_verspricht_keine_fehlalarmfreiheit
+FAILED acceptance/test_abnahme_grenzen.py::test_changelog_1_0_1_nennt_die_korrektur
+11 failed, 320 passed in 444.41s (0:07:24)
+EXIT:1
