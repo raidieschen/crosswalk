@@ -222,7 +222,7 @@ class RestoreWizard(Adw.Window):
         # in allen Sprachen deutsch (echter Dateiname).
         if bericht["probleme"]:
             for problem in bericht["probleme"][:5]:
-                self.engine.log.warning("Wiederherstellung: %s", problem)
+                self.engine.log.warning(_("Wiederherstellung: %s"), problem)
         self.fortschritt_datei.set_label(wiederherstellung_ergebnis(
             bericht["dateien"], bericht["konflikte"],
             len(bericht["probleme"])))

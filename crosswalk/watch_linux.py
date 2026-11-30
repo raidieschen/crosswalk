@@ -36,6 +36,7 @@ import os
 import select
 import struct
 import threading
+from .i18n import _
 
 log = logging.getLogger("crosswalk.watch")
 
@@ -150,7 +151,7 @@ class LinuxObserver:
                 if fehler not in (errno_mod.ENOENT, errno_mod.EACCES,
                                   errno_mod.ENOTDIR):
                     log.warning(
-                        "Beobachtungspunkt %s nicht möglich: %s",
+                        _("Beobachtungspunkt %s nicht möglich: %s"),
                         pfad, os.strerror(fehler),
                     )
                 return None
@@ -220,7 +221,7 @@ class LinuxObserver:
             try:
                 self._verarbeite(daten)
             except Exception:  # noqa: BLE001 – Überwachung darf nie sterben
-                log.exception("Fehler beim Verarbeiten der Ereignisse.")
+                log.exception(_("Fehler beim Verarbeiten der Ereignisse."))
 
     def _verarbeite(self, daten: bytes) -> None:
         """Parst einen Lesepuffer und verteilt die Ereignisse.
@@ -261,7 +262,7 @@ class LinuxObserver:
                     try:
                         rueckruf()
                     except Exception:  # noqa: BLE001
-                        log.exception("Overflow-Rückruf fehlgeschlagen.")
+                        log.exception(_("Overflow-Rückruf fehlgeschlagen."))
                 continue
             if maske & IN_IGNORED:
                 self._remove(wd, kernel_aufruf=False)
@@ -291,7 +292,7 @@ class LinuxObserver:
                     inhalt = self._melde_baum_an(pfad)
                     verteilen.extend(inhalt)
                 if quelle is not None:
-                    quell_pfad, _ = quelle
+                    quell_pfad, _rest = quelle
                     if ist_ordner:
                         self._benenne_baum_um(quell_pfad, pfad)
                     verteilen.append(FsEreignis(quell_pfad, pfad,
@@ -343,7 +344,7 @@ class LinuxObserver:
                 else:
                     handler.on_created(ereignis)
             except Exception:  # noqa: BLE001 – Lesethread darf nie sterben
-                log.exception("Ereignis-Verteilung fehlgeschlagen.")
+                log.exception(_("Ereignis-Verteilung fehlgeschlagen."))
 
     # ----------------------------------------------------- Rekursion
     def _melde_baum_an(self, pfad: str,

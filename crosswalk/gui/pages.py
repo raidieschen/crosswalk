@@ -1704,7 +1704,7 @@ class TimelinePage:
             try:
                 daten = arbeit()
             except Exception:  # noqa: BLE001 – Anzeige darf nicht hängen
-                log.exception("Wiederherstellung: Laden fehlgeschlagen.")
+                log.exception(_("Wiederherstellung: Laden fehlgeschlagen."))
                 daten = (False, [])
             GLib.idle_add(fertig, daten)
 
@@ -1922,7 +1922,7 @@ class TimelinePage:
             try:
                 daten = arbeit()
             except Exception:  # noqa: BLE001 – Anzeige darf nicht hängen
-                log.exception("Wiederherstellung: Ordner lesen fehlgeschlagen.")
+                log.exception(_("Wiederherstellung: Ordner lesen fehlgeschlagen."))
                 daten = []
             GLib.idle_add(fertig, daten)
 
@@ -2039,10 +2039,10 @@ class TimelinePage:
             try:
                 daten = arbeit()
             except Exception:  # noqa: BLE001 – Anzeige darf nicht hängen
-                log.exception("Wiederherstellung: Suche fehlgeschlagen.")
+                log.exception(_("Wiederherstellung: Suche fehlgeschlagen."))
                 daten = []
             log.debug(
-                "Suche „%s“: %.2f s, %d Treffer",
+                _("Suche „%s“: %.2f s, %d Treffer"),
                 text, time.monotonic() - begonnen, len(daten))
             GLib.idle_add(fertig, daten)
 
@@ -2213,7 +2213,7 @@ class TimelinePage:
             try:
                 daten = arbeit()
             except Exception:  # noqa: BLE001 – Anzeige darf nicht hängen
-                log.exception("Wiederherstellung: Stände laden fehlgeschlagen.")
+                log.exception(_("Wiederherstellung: Stände laden fehlgeschlagen."))
                 daten = ("datei", [])
             GLib.idle_add(fertig, daten)
 

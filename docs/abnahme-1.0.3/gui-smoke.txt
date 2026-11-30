@@ -1,0 +1,7 @@
+dbus-daemon[22532]: [session uid=999 pid=22532] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=999 pid=22533 comm="/usr/bin/python3 -m pytest tests/test_gui_smoke.py" label="kernel")
+dbus-daemon[22532]: [session uid=999 pid=22532] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[22562]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=999 pid=22533 comm="/usr/bin/python3 -m pytest tests/test_gui_smoke.py" label="kernel")
+.dbus-daemon[22562]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+.................................                                       [100%]
+34 passed in 39.76s

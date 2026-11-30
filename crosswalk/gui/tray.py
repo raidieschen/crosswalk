@@ -94,7 +94,7 @@ class CrosswalkTray:
 
     def _activate(self, action: str, param: str | None) -> None:
         if self.actions is None:
-            log.warning("Aktion %s verworfen – App nicht am Bus.", action)
+            log.warning(_("Aktion %s verworfen – App nicht am Bus."), action)
             return
         variant = GLib.Variant("s", param) if param is not None else None
         self.actions.activate_action(action, variant)
@@ -121,13 +121,13 @@ class CrosswalkTray:
             Gio.DBusSignalFlags.NONE,
             self._on_status_changed,
         )
-        log.info("App am Bus gefunden – Tray aktiv.")
+        log.info(_("App am Bus gefunden – Tray aktiv."))
 
     def _on_app_vanished(self, _conn, _name) -> None:
         if not self._seen_app:
-            log.info("App noch nicht am Bus – Tray wartet weiter.")
+            log.info(_("App noch nicht am Bus – Tray wartet weiter."))
             return
-        log.info("App vom Bus verschwunden – Tray beendet sich.")
+        log.info(_("App vom Bus verschwunden – Tray beendet sich."))
         Gtk.main_quit()
 
     # ------------------------------------------------------------ Status
@@ -136,7 +136,7 @@ class CrosswalkTray:
         try:
             state_text, color, pending, paused, _error = params.unpack()
         except (TypeError, ValueError) as exc:
-            log.debug("Status-Signal unlesbar: %s", exc)
+            log.debug(_("Status-Signal unlesbar: %s"), exc)
             return
         # Tooltip und Statuszeile kommen übersetzt aus anzeige.py –
         # die Engine-Schlüssel bleiben deutsch, die Übersetzung
@@ -154,7 +154,7 @@ def main() -> int:
     # Statuszeile deutsch, egal was eingestellt ist.
     aktivieren(sprache_waehlen(Config().get("sprache"), os.environ))
     if os.environ.get("XDG_CURRENT_DESKTOP", "").upper() in {"KDE", "LXQT"}:
-        log.info("Hinweis: Bei KDE/LXQT kann ein SNI-Öffner nötig sein.")
+        log.info(_("Hinweis: Bei KDE/LXQT kann ein SNI-Öffner nötig sein."))
     tray = CrosswalkTray()
     tray.connect_bus()
     try:

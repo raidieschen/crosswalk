@@ -1,0 +1,60 @@
+--- [1] ---
+DE: Crosswalk-Engine gestartet.
+EN: Crosswalk engine started.
+FR: Moteur Crosswalk démarré.
+ES: Motor de Crosswalk iniciado.
+
+--- [2] ---
+DE: Zielordner erreichbar: %s
+EN: Target folder reachable: %s
+FR: Dossier cible accessible : %s
+ES: Carpeta destino accesible: %s
+
+--- [3] ---
+DE: Echtzeit-Überwachung: %d Beobachtungspunkte (vorher: gesamte Quelle rekursiv, inkl. aller versteckten Programm-Ordner).
+EN: Real-time watching: %d watch points (before: entire source recursively, including all hidden program folders).
+FR: Surveillance en temps réel : %d points de surveillance (avant : toute la source récursivement, y compris tous les dossiers de programmes cachés).
+ES: Vigilancia en tiempo real: %d puntos de vigilancia (antes: toda la fuente recursivamente, incluidas todas las carpetas ocultas de programas).
+
+--- [4] ---
+DE: Vollabgleich: %d Dateien geprüft, %d zur Übertragung vorgemerkt.
+EN: Full check: %d files checked, %d marked for transfer.
+FR: Vérification complète : %d fichiers vérifiés, %d marqués pour transfert.
+ES: Comprobación completa: %d archivos comprobados, %d marcados para transferir.
+
+--- [5] ---
+DE: Übertragungslauf: %s · %d ausstehend.
+EN: Transfer run: %s · %d pending.
+FR: Passage de transfert : %s · %d en attente.
+ES: Recorrido de transferencia: %s · %d pendientes.
+
+--- [6] ---
+DE: %d in den Papierkorb verschoben
+EN: %d moved to the trash
+FR: %d déplacés vers la corbeille
+ES: %d movidos a la papelera
+
+--- [7] ---
+DE: Löschauftrag verworfen, Quelle vorhanden: %s
+EN: Delete order discarded, source exists: %s
+FR: Ordre de suppression abandonné, source présente : %s
+ES: Orden de borrado descartada, origen presente: %s
+
+--- [8] ---
+DE: In Papierkorb verschoben: %s
+EN: Moved to trash: %s
+FR: Déplacé vers la corbeille : %s
+ES: Movido a la papelera: %s
+
+--- [9] ---
+DE: Zeitleisten-Datenbestand aufgebaut: %d Dateien im Sicherungsordner, %d ältere Stände/Papierkorb-Einträge.
+EN: Timeline data stock built: %d files in the backup folder, %d older versions/trash entries.
+FR: Stock de données de la chronologie construit : %d fichiers dans le dossier de sauvegarde, %d versions anciennes/entrées de corbeille.
+ES: Stock de datos de la línea de tiempo construido: %d archivos en la carpeta de copia, %d versiones antiguas/entradas de papelera.
+
+--- [10] ---
+DE: Ausschluss-Liste aus Version 1.5.x erkannt und durch die verbesserte Standardliste ersetzt (Projekt-Historie .git und Ordner namens „Cache“ werden jetzt wieder gesichert).
+EN: Exclusion list from version 1.5.x detected and replaced by the improved default list (project history .git and folders named “Cache” are backed up again now).
+FR: Liste d'exclusion de la version 1.5.x détectée et remplacée par la liste standard améliorée (l'historique de projet .git et les dossiers nommés « Cache » sont à nouveau sauvegardés).
+ES: Lista de exclusión de la versión 1.5.x detectada y sustituida por la lista estándar mejorada (el historial de proyecto .git y las carpetas llamadas «Cache» vuelven a copiarse).
+

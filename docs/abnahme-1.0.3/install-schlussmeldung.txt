@@ -1,0 +1,5 @@
+==> Fertig! Crosswalk 1.0.3 ist installiert.
+    • Eine zuvor laufende Instanz wurde für die Installation beendet.
+    • Start:      jetzt über das Anwendungsmenü („Crosswalk“) oder: crosswalk --show
+    • Autostart:  aktiv – läuft nach der nächsten Anmeldung automatisch
+    • Einrichten: Der Assistent führt beim ersten Start hindurch, später im Reiter „Einstellungen“.

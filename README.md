@@ -10,7 +10,7 @@ eingebunden hast. Kein Konto, keine Cloud, kein Herstellerzwang: Der
 Sicherungsordner ist ein ganz normaler Ordner, den du auch ohne
 Crosswalk mit jedem Dateimanager lesen kannst.
 
-Aktueller Stand: **1.0.2** – stabile Version. Crosswalk
+Aktueller Stand: **1.0.3** – stabile Version. Crosswalk
 sichert deine Auswahl fortlaufend aufs Netzlaufwerk, behält ältere
 Stände und einen Papierkorb vor und holt einzelne Dateien und Ordner
 im Reiter „Wiederherstellung" zurück. Was noch fehlt, steht unter
@@ -389,10 +389,11 @@ Tray-Symbol läuft aus technischen Gründen als eigener kleiner Prozess
 Direkt darunter wählst du die **Sprache** der Oberfläche:
 **Systemsprache** (Standard), Deutsch, English, Français oder Español.
 Die Umstellung wirkt nach dem nächsten Start von Crosswalk und gilt
-für Fenster, Leistenmenü, Dialoge und Meldungen; Protokoll und
-Dokumentation bleiben deutsch. Folgt die Auswahl der Systemsprache
-und ist diese nicht unterstützt, erscheint die Oberfläche auf
-Englisch.
+für Fenster, Leistenmenü, Dialoge, Meldungen und – seit 1.0.3 – auch
+für das Protokoll. Dateiorte, Zahlen und Fehlertexte des Systems
+bleiben darin unverändert; die Dokumentation bleibt deutsch. Folgt
+die Auswahl der Systemsprache und ist diese nicht unterstützt,
+erscheinen Oberfläche und Protokoll auf Englisch.
 
 ## Version & Updates
 

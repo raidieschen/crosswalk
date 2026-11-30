@@ -9,6 +9,20 @@ steht in `docs/historie/CHANGELOG-vor-0.2.2.md`. Crosswalk ist ein
 **Backup-Werkzeug**: Es sichert einseitig vom Rechner auf das
 Netzlaufwerk und gleicht nichts in zwei Richtungen ab.
 
+## 1.0.3 – Protokoll in der eingestellten Sprache
+
+Das Protokoll erscheint in der eingestellten Sprache (Deutsch,
+Englisch, Französisch, Spanisch): Alle 110 festen Protokolltexte sind
+als Übersetzungsvorlagen markiert und in die Kataloge eingepflegt;
+eingebettete Texte (Zustandsnamen, Klartext-Gründe, der Hinweis zur
+Ausschluss-Umstellung) werden beim Einsetzen übersetzt. Dateiorte,
+Zahlen und Fehlertexte des Systems bleiben unverändert; Stufen-Marken
+und Zeitformat des Protokolls ebenso. Die Schlussmeldung des
+Installations-Skripts verweist jetzt richtig auf den Assistenten und
+den Reiter „Einstellungen" (vorher „Ordner" – den Reiter gibt es
+nicht). README und Dokumentation bleiben deutsch. Abnahmeprotokoll:
+`docs/ABNAHMEPROTOKOLL-1.0.3.md`.
+
 ## 1.0.2 – Veröffentlichung vorbereitet
 
 Vor der Veröffentlichung des Quellcodes sind Geräte- und Ordnernamen aus

@@ -13,6 +13,8 @@ import threading
 from pathlib import Path
 from typing import Any
 
+from .i18n import N_
+
 CONFIG_DIR = Path.home() / ".config" / "crosswalk"
 CONFIG_FILE = CONFIG_DIR / "config.json"
 
@@ -255,7 +257,7 @@ class Config:
         for alt in ALT_STANDARD_EXCLUDES:
             if gespeichert == alt:
                 merged["excludes"] = aktuell
-                self.excludes_migration_note = (
+                self.excludes_migration_note = N_(
                     "Ausschluss-Liste aus Version 1.5.x erkannt und "
                     "durch die verbesserte Standardliste ersetzt "
                     "(Projekt-Historie .git und Ordner namens „Cache“ "

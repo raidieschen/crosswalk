@@ -30,13 +30,15 @@ def main() -> int:
     args = parser.parse_args()
 
     logger = setup_logging(verbose=args.verbose)
-    logger.info("Starte %s %s", APP_NAME, __version__)
 
     config = Config()
     # 0.3.0 (A4): Sprache aktivieren, bevor GTK importiert wird – so
     # ziehen auch GTK-eigene Texte (Dateiauswahl, Über-Fenster) mit.
-    from .i18n import aktivieren, sprache_waehlen
+    # 1.0.3: Sie steht auch vor der ersten Protokollzeile, damit das
+    # Protokoll der eingestellten Sprache folgt.
+    from .i18n import _, aktivieren, sprache_waehlen
     aktivieren(sprache_waehlen(config.get("sprache"), os.environ))
+    logger.info(_("Starte %s %s"), APP_NAME, __version__)
 
     state_db = StateDB(DB_FILE)
     engine = SyncEngine(config, state_db, logger)

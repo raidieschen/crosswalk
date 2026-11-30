@@ -1,0 +1,18 @@
+2026-11-27 23:26:34 [INFO] Real-time watching: 2 watch points (before: entire source recursively, including all hidden program folders).
+2026-11-27 23:26:34 [INFO] Crosswalk engine started.
+2026-11-27 23:26:34 [INFO] Source: /tmp/crosswalk-fotos-oiaqz3h9/home | Target folder: /tmp/crosswalk-fotos-oiaqz3h9/ziel | Mount: —
+2026-11-27 23:26:34 [INFO] Target folder reachable: /tmp/crosswalk-fotos-oiaqz3h9/ziel
+2026-11-27 23:26:34 [INFO] One-time adoption of the existing backup: 0 identical files added to the transfer list.
+2026-11-27 23:26:34 [INFO] Full check: 5 files checked, 5 marked for transfer.
+2026-11-27 23:26:34 [INFO] Initial check finished.
+2026-11-27 23:26:35 [DEBUG] Transferring (#1): Dokumente/brief0.odt
+2026-11-27 23:26:35 [DEBUG] Transferring (#2): Dokumente/brief1.odt
+2026-11-27 23:26:36 [DEBUG] Transferring (#3): Dokumente/brief2.odt
+2026-11-27 23:26:36 [DEBUG] Transferring (#4): Dokumente/brief3.odt
+2026-11-27 23:26:36 [DEBUG] Transferring (#5): Dokumente/brief4.odt
+2026-11-27 23:26:36 [INFO] Transfer run: 5 transferred · 0 pending.
+2026-11-27 23:26:37 [INFO] Delete order discarded, source exists: Dokumente/brief0.odt
+2026-11-27 23:26:37 [DEBUG] Moved to trash: Dokumente/brief1.odt
+2026-11-27 23:26:37 [INFO] Transfer run: 1 moved to the trash · 0 pending.
+2026-11-27 23:26:38 [INFO] Crosswalk engine stopped.
+2026-11-27 23:26:38 [INFO] Timeline data stock built: 4 files in the backup folder, 1 older versions/trash entries.

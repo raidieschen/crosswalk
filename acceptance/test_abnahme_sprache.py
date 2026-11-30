@@ -16,7 +16,8 @@ Festlegungen (Arbeitsauftrag 0.3.0, Abschnitt 2):
   der Anzeige) und ``ngettext("…", "…", n)``. Platzhalter benannt:
   ``_("{anzahl} Dateien").format(anzahl=n)`` – keine f-Strings in der
   Markierung.
-* Protokollzeilen (Logdatei) bleiben deutsch.
+* Protokollzeilen (Logdatei) folgen seit 1.0.3 ebenfalls der Sprache
+  (test_abnahme_protokollsprache.py).
 
 Was diese Tests NICHT können: Texte, die über Variablen an die
 Oberfläche gelangen, ohne markiert zu sein. Dafür gibt es die

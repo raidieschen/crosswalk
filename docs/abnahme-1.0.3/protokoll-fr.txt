@@ -1,0 +1,18 @@
+2026-11-27 23:26:48 [INFO] Surveillance en temps réel : 2 points de surveillance (avant : toute la source récursivement, y compris tous les dossiers de programmes cachés).
+2026-11-27 23:26:48 [INFO] Moteur Crosswalk démarré.
+2026-11-27 23:26:48 [INFO] Source : /tmp/crosswalk-fotos-bxaz3cmn/home | Dossier cible : /tmp/crosswalk-fotos-bxaz3cmn/ziel | Montage : —
+2026-11-27 23:26:48 [INFO] Dossier cible accessible : /tmp/crosswalk-fotos-bxaz3cmn/ziel
+2026-11-27 23:26:48 [INFO] Reprise unique de la sauvegarde existante : 0 fichiers identiques ajoutés à la liste de transfert.
+2026-11-27 23:26:48 [INFO] Vérification complète : 5 fichiers vérifiés, 5 marqués pour transfert.
+2026-11-27 23:26:48 [INFO] Vérification initiale terminée.
+2026-11-27 23:26:48 [DEBUG] Transfert (#1) : Dokumente/brief0.odt
+2026-11-27 23:26:49 [DEBUG] Transfert (#2) : Dokumente/brief1.odt
+2026-11-27 23:26:49 [DEBUG] Transfert (#3) : Dokumente/brief2.odt
+2026-11-27 23:26:50 [DEBUG] Transfert (#4) : Dokumente/brief3.odt
+2026-11-27 23:26:50 [DEBUG] Transfert (#5) : Dokumente/brief4.odt
+2026-11-27 23:26:50 [INFO] Passage de transfert : 5 transférés · 0 en attente.
+2026-11-27 23:26:50 [INFO] Ordre de suppression abandonné, source présente : Dokumente/brief0.odt
+2026-11-27 23:26:50 [DEBUG] Déplacé vers la corbeille : Dokumente/brief1.odt
+2026-11-27 23:26:50 [INFO] Passage de transfert : 1 déplacés vers la corbeille · 0 en attente.
+2026-11-27 23:26:52 [INFO] Moteur Crosswalk arrêté.
+2026-11-27 23:26:52 [INFO] Stock de données de la chronologie construit : 4 fichiers dans le dossier de sauvegarde, 1 versions anciennes/entrées de corbeille.

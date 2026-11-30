@@ -27,6 +27,8 @@ import os
 import subprocess
 from pathlib import Path
 
+from .i18n import _
+
 log = logging.getLogger("crosswalk.syslimits")
 
 # Mindestwerte aus dem Arbeitsauftrag: Instanzen mindestens 512,
@@ -117,13 +119,13 @@ def erhoehen(watches: int, instanzen: int) -> tuple[bool, str]:
         return False, "Zeitüberschreitung bei der Passwort-Abfrage."
     if erg.returncode == 0:
         log.info(
-            "Systemgrenzen angehoben: watches=%d, instanzen=%d",
+            _("Systemgrenzen angehoben: watches=%d, instanzen=%d"),
             watches, instanzen,
         )
         return True, ""
     # 126/127: abgebrochen/nicht autorisiert – kein Fehler im Dialog.
     fehler = (erg.stderr or "").strip()
-    log.info("Grenzen nicht angehoben (rc=%d): %s", erg.returncode, fehler)
+    log.info(_("Grenzen nicht angehoben (rc=%d): %s"), erg.returncode, fehler)
     return False, fehler or "Abgebrochen oder nicht autorisiert."
 
 

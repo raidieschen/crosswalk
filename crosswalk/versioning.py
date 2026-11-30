@@ -25,6 +25,7 @@ from pathlib import Path
 
 from .blockcopy import copy_in_blocks
 from .config import META_DIR_NAME, TRASH_DIR_NAME, VERSIONS_DIR_NAME
+from .i18n import _
 
 log = logging.getLogger("crosswalk")
 
@@ -250,11 +251,11 @@ class VersionStore:
             parsed = _parse_stamp(file.name, TRASH_SUFFIX)
             if parsed is None:
                 log.warning(
-                    "Papierkorb-Eintrag ohne Datumsstempel wird nicht "
-                    "gelöscht: %s", file,
+                    _("Papierkorb-Eintrag ohne Datumsstempel wird nicht "
+                    "gelöscht: %s"), file,
                 )
                 continue
-            _, deleted_at, _kollision = parsed
+            _basisname, deleted_at, _kollision = parsed
             if deleted_at < cutoff:
                 try:
                     file.unlink()

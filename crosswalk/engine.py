@@ -29,7 +29,7 @@ from collections import deque
 from datetime import datetime, timedelta
 from enum import Enum
 
-from .i18n import N_
+from .i18n import _, N_
 from pathlib import Path
 
 from watchdog.events import FileSystemEventHandler
@@ -148,14 +148,14 @@ class _SourceEventHandler(FileSystemEventHandler):
             else:
                 self._engine.notify_changed(event.src_path)
         except Exception:  # noqa: BLE001 – Observer darf nicht sterben
-            self._engine.log.exception("Datei-Ereignis fehlgeschlagen.")
+            self._engine.log.exception(_("Datei-Ereignis fehlgeschlagen."))
 
     def on_modified(self, event):
         try:
             if not event.is_directory:
                 self._engine.notify_changed(event.src_path)
         except Exception:  # noqa: BLE001 – Observer darf nicht sterben
-            self._engine.log.exception("Datei-Ereignis fehlgeschlagen.")
+            self._engine.log.exception(_("Datei-Ereignis fehlgeschlagen."))
 
     def on_deleted(self, event):
         try:
@@ -166,7 +166,7 @@ class _SourceEventHandler(FileSystemEventHandler):
             else:
                 self._engine.notify_deleted(event.src_path)
         except Exception:  # noqa: BLE001 – Observer darf nicht sterben
-            self._engine.log.exception("Datei-Ereignis fehlgeschlagen.")
+            self._engine.log.exception(_("Datei-Ereignis fehlgeschlagen."))
 
     def on_moved(self, event):
         try:
@@ -176,7 +176,7 @@ class _SourceEventHandler(FileSystemEventHandler):
                 self._engine.notify_deleted(event.src_path)
                 self._engine.notify_changed(event.dest_path)
         except Exception:  # noqa: BLE001 – Observer darf nicht sterben
-            self._engine.log.exception("Datei-Ereignis fehlgeschlagen.")
+            self._engine.log.exception(_("Datei-Ereignis fehlgeschlagen."))
 
 
 class SyncEngine:
@@ -458,7 +458,7 @@ class SyncEngine:
                 rels.add(rel)
                 self._preset_nachlauf[key] = (min(due, faellig), rels)
         self.log.debug(
-            "Baustein-Datei gedrosselt (nächste Sicherung in %.0f s): %s",
+            _("Baustein-Datei gedrosselt (nächste Sicherung in %.0f s): %s"),
             rest, rel,
         )
         return True
@@ -546,7 +546,7 @@ class SyncEngine:
         while self._durchsatz_dateien and self._durchsatz_dateien[0] < cutoff:
             self._durchsatz_dateien.popleft()
         anzahl = len(self._durchsatz_dateien)
-        bytes_gesamt = sum(b for _, b in self._durchsatz_bytes)
+        bytes_gesamt = sum(b for _zeit, b in self._durchsatz_bytes)
         return {
             # 30-s-Fenster → Dateien pro Minute verdoppelt
             "files_per_min": anzahl * 2,
@@ -834,14 +834,14 @@ class SyncEngine:
                 item.id, fehler_text, None, src_size, src_mtime
             )
             self.log.warning(
-                "Übertragung fehlgeschlagen: %s (Fehler %s, Versuch %d/%d).",
+                _("Übertragung fehlgeschlagen: %s (Fehler %s, Versuch %d/%d)."),
                 item.rel_path, fehler_text, versuch, _MAX_VERSUCHE,
             )
             self.state_db.parken(item.id, fehler_text)
             self.log.warning(
-                "%s als Problemdatei geparkt – kein automatischer "
+                _("%s als Problemdatei geparkt – kein automatischer "
                 "Versuch mehr (Änderung, „Erneut versuchen“ oder der "
-                "tägliche Pflegelauf holen sie zurück).", item.rel_path,
+                "tägliche Pflegelauf holen sie zurück)."), item.rel_path,
             )
             # Fortschritt: geparkte Datei gilt als abgearbeitet (2.6).
             self._lauf_datei_parken(item.rel_path)
@@ -852,8 +852,8 @@ class SyncEngine:
                 item.id, fehler_text, pause, src_size, src_mtime
             )
             self.log.warning(
-                "Übertragung fehlgeschlagen: %s (Fehler %s, Versuch %d/%d, "
-                "nächster Versuch %s).",
+                _("Übertragung fehlgeschlagen: %s (Fehler %s, Versuch %d/%d, "
+                "nächster Versuch %s)."),
                 item.rel_path, fehler_text, versuch, _MAX_VERSUCHE,
                 datetime.fromtimestamp(naechster).strftime("%d.%m.%Y %H:%M"),
             )
@@ -861,17 +861,17 @@ class SyncEngine:
         # Erfolg → globaler Zielfehler; die angerechneten Fehlversuche
         # der Serie werden zurückgenommen.
         self._fehler_serie.append((item.id, item.rel_path))
-        verschiedene = {rel for _, rel in self._fehler_serie}
+        verschiedene = {rel for _id, rel in self._fehler_serie}
         if len(verschiedene) >= _SICHERHEITSNETZ_SERIE:
             self.state_db.fehlversuche_zuruecknehmen(
-                [item_id for item_id, _ in self._fehler_serie]
+                [item_id for item_id, _rel in self._fehler_serie]
             )
             self.log.error(
-                "Übertragung abgebrochen: %d verschiedene Dateien sind "
+                _("Übertragung abgebrochen: %d verschiedene Dateien sind "
                 "hintereinander fehlgeschlagen, ohne dass dazwischen "
                 "eine Übertragung gelang – das Ziel ist vermutlich "
                 "gestört. Die Fehlversuche dieser Serie wurden "
-                "zurückgenommen.", len(verschiedene),
+                "zurückgenommen."), len(verschiedene),
             )
             self._fehler_serie.clear()
             self._set_state(
@@ -1024,14 +1024,14 @@ class SyncEngine:
         threading.Thread(
             target=self._watchdog, name="crosswalk-watchdog", daemon=True
         ).start()
-        self.log.info("Crosswalk-Engine gestartet.")
+        self.log.info(_("Crosswalk-Engine gestartet."))
         # M3: automatisch ersetzte Alt-Standardliste einmal protokollieren.
         notiz = getattr(self.config, "excludes_migration_note", None)
         if notiz:
-            self.log.info(notiz)
+            self.log.info(_(notiz))
             self.config.excludes_migration_note = None
         self.log.info(
-            "Quelle: %s | Zielordner: %s | Mount: %s",
+            _("Quelle: %s | Zielordner: %s | Mount: %s"),
             self.config.get("source") or "—",
             self.config.get("target") or "—",
             self.config.get("expected_mount") or "—",
@@ -1055,7 +1055,7 @@ class SyncEngine:
         self._set_state(EngineState.STOPPED)
         # 2.1.3 (Befund 5): ordnungsgemäß beendet → Markierung weg.
         self._markierung_entfernen()
-        self.log.info("Crosswalk-Engine gestoppt.")
+        self.log.info(_("Crosswalk-Engine gestoppt."))
 
     # ----------------------------------------- Lebenszeichen (2.1.3, Befund 5)
     def _markierung_anlegen(self) -> None:
@@ -1073,8 +1073,8 @@ class SyncEngine:
                     markierung.stat().st_mtime
                 ).strftime("%Y-%m-%d %H:%M:%S")
                 self.log.warning(
-                    "Crosswalk wurde beim letzten Mal nicht "
-                    "ordnungsgemäß beendet (%s).",
+                    _("Crosswalk wurde beim letzten Mal nicht "
+                    "ordnungsgemäß beendet (%s)."),
                     zeitpunkt,
                 )
             markierung.write_text(
@@ -1084,7 +1084,7 @@ class SyncEngine:
             self._markierung = markierung
         except OSError:
             self._markierung = None
-            self.log.debug("Markierungsdatei konnte nicht geschrieben werden.")
+            self.log.debug(_("Markierungsdatei konnte nicht geschrieben werden."))
 
     def _markierung_entfernen(self) -> None:
         markierung = self._markierung
@@ -1110,14 +1110,14 @@ class SyncEngine:
             faulthandler.enable(file=self._absturz_log)
         except OSError:
             self._absturz_log = None
-            self.log.debug("absturz.log konnte nicht geöffnet werden.")
+            self.log.debug(_("absturz.log konnte nicht geöffnet werden."))
 
     def reload_config(self) -> None:
         """Nach Konfigurationsänderung aufrufen: Observer neu aufsetzen."""
         # M3: automatisch ersetzte Alt-Standardliste einmal protokollieren.
         notiz = getattr(self.config, "excludes_migration_note", None)
         if notiz:
-            self.log.info(notiz)
+            self.log.info(_(notiz))
             self.config.excludes_migration_note = None
         self._build_selection()
         self._start_observer_async()
@@ -1177,7 +1177,7 @@ class SyncEngine:
                     observer.schedule(handler, source, recursive=True)
                     self._watches = {}
                     self._watch_wunsch = set()
-                    self.log.info("Überwache Quelle: %s", source)
+                    self.log.info(_("Überwache Quelle: %s"), source)
                 else:
                     # Modus „home_smart": nur die Auswahl beobachten –
                     # versteckte Programm-Ordner (.cache & Co.) lösen
@@ -1193,9 +1193,9 @@ class SyncEngine:
                     # Befund 0b: Teilausfall – der Rest bleibt aktiv,
                     # die Lücken sichert der 5-Minuten-Abgleich ab.
                     self.log.warning(
-                        "Echtzeit-Überwachung eingeschränkt: %d "
+                        _("Echtzeit-Überwachung eingeschränkt: %d "
                         "Beobachtungspunkte nicht möglich (Limit?). "
-                        "Diese Ordner werden alle 5 Minuten geprüft.",
+                        "Diese Ordner werden alle 5 Minuten geprüft."),
                         len(self._watch_fehlstellen),
                     )
             except OSError as exc:
@@ -1205,9 +1205,9 @@ class SyncEngine:
                 self._observer = None
                 self._observer_naechster_versuch = time.time() + 300.0
                 self.log.warning(
-                    "Echtzeit-Überwachung nicht möglich (%s). "
+                    _("Echtzeit-Überwachung nicht möglich (%s). "
                     "Änderungen werden alle 5 Minuten über den "
-                    "Abgleich übernommen.", exc,
+                    "Abgleich übernommen."), exc,
                 )
             self._emit(force=True)
 
@@ -1215,8 +1215,8 @@ class SyncEngine:
         """IN_Q_OVERFLOW: Ereignisse ging verloren → sofort lokaler
         Abgleich (Befund 0a) – kein stiller Verlust."""
         self.log.warning(
-            "Echtzeit-Überwachung: Ereignis-Warteschlange übergelaufen "
-            "– gleiche Quelle und Sicherung jetzt lokal ab."
+            _("Echtzeit-Überwachung: Ereignis-Warteschlange übergelaufen "
+            "– gleiche Quelle und Sicherung jetzt lokal ab.")
         )
         self.request_full_scan()
         self._wake.set()
@@ -1331,7 +1331,7 @@ class SyncEngine:
             except OSError as exc:
                 self._watch_fehlstellen.add(str(pfad))
                 self.log.warning(
-                    "Beobachtungspunkt %s nicht möglich: %s",
+                    _("Beobachtungspunkt %s nicht möglich: %s"),
                     schluessel or "(Quelle)", exc,
                 )
         # Einzelne Unterordner, die bei der rekursiven Anmeldung
@@ -1339,9 +1339,9 @@ class SyncEngine:
         for fehlstelle in getattr(observer, "fehlstellen", []):
             self._watch_fehlstellen.add(fehlstelle)
         self.log.info(
-            "Echtzeit-Überwachung: %d Beobachtungspunkte "
+            _("Echtzeit-Überwachung: %d Beobachtungspunkte "
             "(vorher: gesamte Quelle rekursiv, inkl. aller "
-            "versteckten Programm-Ordner).",
+            "versteckten Programm-Ordner)."),
             len(watches),
         )
         return watches
@@ -1499,7 +1499,7 @@ class SyncEngine:
                 # Echtzeit-Sicherung lautlos stoppen (die Anzeige
                 # bliebe „Alles aktuell").
                 self.log.exception(
-                    "Fehler beim Einreihen beruhigter Dateien.")
+                    _("Fehler beim Einreihen beruhigter Dateien."))
             self._stop.wait(0.5)
 
     def notify_deleted(self, abs_path: str) -> None:
@@ -1651,7 +1651,7 @@ class SyncEngine:
         known.append(name)
         self.config.set("known_toplevel", known)
         self.config.save()
-        self.log.info("Neuer Ordner wird ab jetzt gesichert: %s", name)
+        self.log.info(_("Neuer Ordner wird ab jetzt gesichert: %s"), name)
         self._start_size_check(name)
 
     def _update_known_toplevel(self) -> None:
@@ -1685,7 +1685,7 @@ class SyncEngine:
                 known.append(name)
                 geaendert = True
                 self.log.info(
-                    "Neuer Ordner wird ab jetzt gesichert: %s", name
+                    _("Neuer Ordner wird ab jetzt gesichert: %s"), name
                 )
                 self._start_size_check(name)
         if geaendert:
@@ -1733,7 +1733,7 @@ class SyncEngine:
                 with self._lock:
                     self._new_folder_notice = {"name": name, "size": groesse}
                 self.log.info(
-                    "Neuer Ordner %s ist %.1f GB groß – Hinweis im Fenster.",
+                    _("Neuer Ordner %s ist %.1f GB groß – Hinweis im Fenster."),
                     name, groesse / 1024**3,
                 )
                 self._emit(force=True)
@@ -1769,7 +1769,7 @@ class SyncEngine:
         self.config.set("excluded_toplevel", excluded)
         self.config.set("known_toplevel", known)
         self.config.save()
-        self.log.info("Ordner wird nicht gesichert: %s", name)
+        self.log.info(_("Ordner wird nicht gesichert: %s"), name)
         self.reload_config()
         self._emit(force=True)
 
@@ -1852,8 +1852,8 @@ class SyncEngine:
                 return False
             time.sleep(0.05)
         self.log.warning(
-            "Zeitüberschreitung beim Zugriff auf das Ziel – "
-            "Mount klemmt (Netzwerk weg oder Synology im Standby?)."
+            _("Zeitüberschreitung beim Zugriff auf das Ziel – "
+            "Mount klemmt (Netzwerk weg oder Synology im Standby?).")
         )
         return False
 
@@ -1910,7 +1910,7 @@ class SyncEngine:
                 if not self._target_announced:
                     self._target_announced = True
                     self.log.info(
-                        "Zielordner erreichbar: %s",
+                        _("Zielordner erreichbar: %s"),
                         self.config.get("target"),
                     )
 
@@ -1932,7 +1932,7 @@ class SyncEngine:
                     if completed and not self._initial_done:
                         self._initial_done = True
                         self.state_db.stat_set("initial_scan_done", "1")
-                        self.log.info("Erster Abgleich abgeschlossen.")
+                        self.log.info(_("Erster Abgleich abgeschlossen."))
                     if completed and deep:
                         self.state_db.stat_set(
                             "last_deep_scan", str(time.time())
@@ -1970,9 +1970,9 @@ class SyncEngine:
                             str(wartung_gesperrt_bis),
                         )
                         self.log.error(
-                            "Pflegelauf fehlgeschlagen (Ursache: %s) – "
+                            _("Pflegelauf fehlgeschlagen (Ursache: %s) – "
                             "nächster Versuch frühestens in einer "
-                            "Stunde.", exc, exc_info=True,
+                            "Stunde."), exc, exc_info=True,
                         )
                     else:
                         letzte_wartung = time.time()
@@ -1993,7 +1993,7 @@ class SyncEngine:
                     )
                 self._wait(poll)
             except Exception as exc:  # noqa: BLE001 – Hauptschleife darf nie sterben
-                self.log.exception("Unerwarteter Fehler in der Sicherungsschleife.")
+                self.log.exception(_("Unerwarteter Fehler in der Sicherungsschleife."))
                 self._set_state(EngineState.ERROR, str(exc))
                 self._wait(poll * 2)
 
@@ -2035,7 +2035,7 @@ class SyncEngine:
         self._last_progress = time.time()
         if self._hang_reported:
             self._hang_reported = False
-            self.log.info("Übertragung läuft wieder.")
+            self.log.info(_("Übertragung läuft wieder."))
             if self._state == EngineState.ERROR:
                 self._set_state(EngineState.SYNCING)
 
@@ -2096,7 +2096,7 @@ class SyncEngine:
                     f"das Ziel hängt (Mount klemmt?). Netzlaufwerk prüfen "
                     f"(findmnt) und Crosswalk neu starten."
                 )
-                self.log.error("Übertragung hängt: %s", msg)
+                self.log.error(_("Übertragung hängt: %s"), msg)
                 self._set_state(EngineState.ERROR, msg)
 
     def _ensure_observer_alive(self) -> None:
@@ -2123,14 +2123,14 @@ class SyncEngine:
             ):
                 self._observer_naechster_versuch = now + 300.0
                 self.log.info(
-                    "Echtzeit-Überwachung: neuer Aufbauversuch …"
+                    _("Echtzeit-Überwachung: neuer Aufbauversuch …")
                 )
                 self._start_observer_async()
             return
         if observer.is_alive():
             if self._observer_restart_pending:
                 self._observer_restart_pending = False
-                self.log.info("Echtzeit-Überwachung läuft wieder.")
+                self.log.info(_("Echtzeit-Überwachung läuft wieder."))
                 if self._state == EngineState.ERROR:
                     # Der nächste Worker-Durchlauf setzt den passenden Stand.
                     self._set_state(EngineState.IDLE)
@@ -2142,9 +2142,9 @@ class SyncEngine:
         self._observer_restart_pending = True
         self._observer = None
         self.log.error(
-            "Echtzeit-Überwachung ist unerwartet gestoppt – wird neu "
+            _("Echtzeit-Überwachung ist unerwartet gestoppt – wird neu "
             "gestartet. Bis dahin sichert der regelmäßige Abgleich "
-            "weiter."
+            "weiter.")
         )
         self._set_state(
             EngineState.ERROR,
@@ -2429,7 +2429,7 @@ class SyncEngine:
                         return
                     except MountLostError as exc:
                         self.log.warning(
-                            "Mount mitten im Lauf verloren: %s", exc
+                            _("Mount mitten im Lauf verloren: %s"), exc
                         )
                         self._set_state(EngineState.OFFLINE)
                         return
@@ -2451,15 +2451,15 @@ class SyncEngine:
                             self.state_db.ack(item.id)
                             self._lauf_ohne_uebertragung(item.rel_path)
                             self.log.debug(
-                                "Quelle während der Übertragung "
+                                _("Quelle während der Übertragung "
                                 "verschwunden – als erledigt verrechnet: "
-                                "%s", item.rel_path,
+                                "%s"), item.rel_path,
                             )
                             continue
                         if einstufung == "global":
                             self.log.error(
-                                "Übertragung wegen Zielfehler abgebrochen "
-                                "(%s): %s", item.rel_path, exc,
+                                _("Übertragung wegen Zielfehler abgebrochen "
+                                "(%s): %s"), item.rel_path, exc,
                             )
                             self._fehler_serie.clear()
                             self._set_state(EngineState.ERROR, str(exc))
@@ -2477,11 +2477,11 @@ class SyncEngine:
                 # pro Datei – Einzeldateien stehen nur noch im Debug-Log.
                 parts = []
                 if upserts:
-                    parts.append(f"{upserts} übertragen")
+                    parts.append(_("%d übertragen") % upserts)
                 if deletes:
-                    parts.append(f"{deletes} in den Papierkorb verschoben")
+                    parts.append(_("%d in den Papierkorb verschoben") % deletes)
                 self.log.info(
-                    "Übertragungslauf: %s · %d ausstehend.",
+                    _("Übertragungslauf: %s · %d ausstehend."),
                     ", ".join(parts),
                     self.state_db.pending_count_aktiv(),
                 )
@@ -2528,9 +2528,9 @@ class SyncEngine:
         self._delete_guard = True
         self._paused = True
         self.log.warning(
-            "Notbremse: %d Löschungen innerhalb von %d Minuten – Schwelle "
+            _("Notbremse: %d Löschungen innerhalb von %d Minuten – Schwelle "
             "(%d) erreicht. Pausiert, bis im Fenster bestätigt oder "
-            "verworfen wird.",
+            "verworfen wird."),
             self._recent_deletes(),
             int(self._guard_window_seconds() / 60),
             self._delete_limit(),
@@ -2544,7 +2544,7 @@ class SyncEngine:
         self._delete_guard = False
         self._paused = False
         self._wake.set()
-        self.log.info("Massenlöschung vom Nutzer bestätigt – weiter geht's.")
+        self.log.info(_("Massenlöschung vom Nutzer bestätigt – weiter geht's."))
         self._emit(force=True)
 
     def cancel_pending_deletes(self) -> int:
@@ -2559,7 +2559,7 @@ class SyncEngine:
         self._paused = False
         self._wake.set()
         self.log.warning(
-            "Massenlöschung gestoppt: %d wartende Löschaufträge verworfen.",
+            _("Massenlöschung gestoppt: %d wartende Löschaufträge verworfen."),
             removed,
         )
         self._emit(force=True)
@@ -2618,8 +2618,8 @@ class SyncEngine:
                 # erledigt verrechnen (Vermerk im Protokoll).
                 self._lauf_ohne_uebertragung(rel)
                 self.log.debug(
-                    "Übertragung entfällt, Quelle verschwunden – als "
-                    "erledigt verrechnet: %s", rel,
+                    _("Übertragung entfällt, Quelle verschwunden – als "
+                    "erledigt verrechnet: %s"), rel,
                 )
                 return False
             # Ereignisgesteuert = strikt: auch schnelle, gleich große
@@ -2706,13 +2706,13 @@ class SyncEngine:
             self._skip_gemeldet.discard(rel)
             # Einzeldateien nur im Debug-Log – das normale Protokoll
             # bekommt eine Zusammenfassung pro Übertragungslauf.
-            self.log.debug("Übertragen (#%d): %s", total, rel)
+            self.log.debug(_("Übertragen (#%d): %s"), total, rel)
             return True
 
         elif op == OP_DELETE:
             if self.config.get("delete_mode") == DELETE_MODE_KEEP:
                 # Typ 1: am Ziel niemals löschen.
-                self.log.debug("Am Ziel belassen (Typ 1): %s", rel)
+                self.log.debug(_("Am Ziel belassen (Typ 1): %s"), rel)
                 return False
             # Typ 2: in den Papierkorb verschieben.
             # 0.2.4 (B1): Rennen zwischen Tiefenabgleich und Ereignis-
@@ -2727,12 +2727,12 @@ class SyncEngine:
             quell_nachweis = datei_nachweislich_weg(source_file)
             if quell_nachweis is False:
                 self.log.info(
-                    "Löschauftrag verworfen, Quelle vorhanden: %s", rel
+                    _("Löschauftrag verworfen, Quelle vorhanden: %s"), rel
                 )
                 return False
             if quell_nachweis is None:
                 self.log.warning(
-                    "Löschauftrag verworfen, Quelle nicht prüfbar: %s",
+                    _("Löschauftrag verworfen, Quelle nicht prüfbar: %s"),
                     rel,
                 )
                 return False
@@ -2761,7 +2761,7 @@ class SyncEngine:
                     self._stand_vermerken(
                         ziel_papierkorb, rel, "trash", papierkorb_groesse
                     )
-                    self.log.debug("In Papierkorb verschoben: %s", rel)
+                    self.log.debug(_("In Papierkorb verschoben: %s"), rel)
                     # Leer gewordene Ordner am Ziel aufraeumen, sonst
                     # bleibt nach gelöschten Ordnern ein leeres Gerüst.
                     self._prune_empty_dirs_up(target_file.parent, target_root)
@@ -2896,7 +2896,7 @@ class SyncEngine:
                 try:
                     if stale.stat().st_mtime < cutoff:
                         stale.unlink()
-                        self.log.debug("Temp-Leiche entfernt: %s", stale)
+                        self.log.debug(_("Temp-Leiche entfernt: %s"), stale)
                 except OSError:
                     pass
         except OSError:
@@ -3030,8 +3030,8 @@ class SyncEngine:
         uebernommen = self._adopt_identical_target_files(target)
         self.state_db.stat_set("transferred_migrated", "1")
         self.log.info(
-            "Bestehende Sicherung übernommen: %d identische Dateien "
-            "bekannt, alles andere am Ziel bleibt unangetastet.",
+            _("Bestehende Sicherung übernommen: %d identische Dateien "
+            "bekannt, alles andere am Ziel bleibt unangetastet."),
             uebernommen,
         )
         self.request_full_scan()
@@ -3083,7 +3083,7 @@ class SyncEngine:
         removed = store.purge_trash(days)
         if removed:
             self.log.info(
-                "Papierkorb aufgeräumt: %d alte Dateien entfernt.",
+                _("Papierkorb aufgeräumt: %d alte Dateien entfernt."),
                 len(removed),
             )
         # Verwaiste Versionen gelöschter Dateien wachsen sonst
@@ -3092,7 +3092,7 @@ class SyncEngine:
         orphans = store.purge_orphan_versions(days)
         if orphans:
             self.log.info(
-                "Versionen aufgeräumt: %d verwaiste Versionen entfernt.",
+                _("Versionen aufgeräumt: %d verwaiste Versionen entfernt."),
                 len(orphans),
             )
         # 0.2.2 (Nachtrag 1, 9b/9c): Zuerst den Zeitleisten-
@@ -3127,8 +3127,8 @@ class SyncEngine:
         if not geparkte:
             return
         self.log.info(
-            "Pflegelauf: %d Problemdatei(en) werden einmal erneut "
-            "versucht.", len(geparkte),
+            _("Pflegelauf: %d Problemdatei(en) werden einmal erneut "
+            "versucht."), len(geparkte),
         )
         for item in geparkte:
             if self._stop.is_set() or self._paused:
@@ -3139,7 +3139,7 @@ class SyncEngine:
                 self._process(item.rel_path, item.op)
                 self.state_db.ack(item.id)
                 self.log.info(
-                    "Pflegelauf: Problemdatei gesichert: %s", item.rel_path
+                    _("Pflegelauf: Problemdatei gesichert: %s"), item.rel_path
                 )
             except Exception as exc:  # noqa: BLE001
                 einstufung = self._fehler_einstufen(
@@ -3153,8 +3153,8 @@ class SyncEngine:
                     # Ziel gestört – der Rest bleibt geparkt; die
                     # Hauptschleife meldet den Zustand wie üblich.
                     self.log.error(
-                        "Pflegelauf: Problemdatei-Versuche abgebrochen, "
-                        "Ziel gestört (%s): %s", item.rel_path, exc,
+                        _("Pflegelauf: Problemdatei-Versuche abgebrochen, "
+                        "Ziel gestört (%s): %s"), item.rel_path, exc,
                     )
                     break
                 fehler_nr = exc.errno if isinstance(exc, OSError) else None
@@ -3164,8 +3164,8 @@ class SyncEngine:
                 )
                 self.state_db.parken_versuch(item.id, fehler_text)
                 self.log.warning(
-                    "Pflegelauf: Problemdatei weiterhin nicht "
-                    "übertragbar: %s (Fehler %s).", item.rel_path, fehler_text,
+                    _("Pflegelauf: Problemdatei weiterhin nicht "
+                    "übertragbar: %s (Fehler %s)."), item.rel_path, fehler_text,
                 )
         self._emit(force=True)
 
@@ -3239,9 +3239,9 @@ class SyncEngine:
                 uebernommen = self._adopt_identical_target_files(target)
                 self.state_db.stat_set("transferred_migrated", "1")
                 self.log.info(
-                    "Einmalige Übernahme der bestehenden Sicherung: "
+                    _("Einmalige Übernahme der bestehenden Sicherung: "
                     "%d identische Dateien in die Übertragungsliste "
-                    "aufgenommen.",
+                    "aufgenommen."),
                     uebernommen,
                 )
             # K1-Assistent: „Sicherung auf diesem Rechner fortführen"
@@ -3250,8 +3250,8 @@ class SyncEngine:
                 self.config.set("adopt_existing_on_start", False)
                 self.config.save()
                 self.log.info(
-                    "Bestehende Sicherung fortgeführt: %d identische "
-                    "Dateien übernommen.",
+                    _("Bestehende Sicherung fortgeführt: %d identische "
+                    "Dateien übernommen."),
                     uebernommen,
                 )
         found = 0
@@ -3363,8 +3363,8 @@ class SyncEngine:
                         # erledigt verrechnen (Vermerk im Protokoll).
                         self._lauf_ohne_uebertragung(rel)
                         self.log.debug(
-                            "Abgleich: Quelldatei nicht lesbar – als "
-                            "erledigt verrechnet: %s", rel,
+                            _("Abgleich: Quelldatei nicht lesbar – als "
+                            "erledigt verrechnet: %s"), rel,
                         )
                     elif st.st_size != eintrag[0] or abs(
                         st.st_mtime - (eintrag[1] or 0.0)
@@ -3418,7 +3418,7 @@ class SyncEngine:
             self.state_db.mark_transferred_many(auffrischung)
         if found:
             self.log.info(
-                "Vollabgleich: %d Dateien geprüft, %d zur Übertragung vorgemerkt.",
+                _("Vollabgleich: %d Dateien geprüft, %d zur Übertragung vorgemerkt."),
                 scanned, found,
             )
         if not aborted:
@@ -3466,9 +3466,9 @@ class SyncEngine:
             if ".SynologyDrive" in dirs and not self._synology_note_logged:
                 self._synology_note_logged = True
                 self.log.info(
-                    ".SynologyDrive gefunden – Arbeitsdaten des "
+                    _(".SynologyDrive gefunden – Arbeitsdaten des "
                     "Synology-Drive-Clients werden grundsätzlich nicht "
-                    "gesichert."
+                    "gesichert.")
                 )
             dirs[:] = [
                 d
@@ -3590,8 +3590,8 @@ class SyncEngine:
             self.state_db.enqueue_many(batch)
         if count:
             self.log.info(
-                "Abgleich: %d gesicherte Dateien haben keine Quelle "
-                "mehr – als gelöscht vorgemerkt (Typ 2: Papierkorb).",
+                _("Abgleich: %d gesicherte Dateien haben keine Quelle "
+                "mehr – als gelöscht vorgemerkt (Typ 2: Papierkorb)."),
                 count,
             )
         return count
@@ -3651,8 +3651,8 @@ class SyncEngine:
             self.state_db.stat_set("target_file_count", str(visited))
         if count:
             self.log.info(
-                "Vollabgleich: %d Dateien am Ziel haben keine Quelle "
-                "mehr – als gelöscht vorgemerkt (Typ 2: Papierkorb).",
+                _("Vollabgleich: %d Dateien am Ziel haben keine Quelle "
+                "mehr – als gelöscht vorgemerkt (Typ 2: Papierkorb)."),
                 count,
             )
         return count
@@ -3706,7 +3706,7 @@ class SyncEngine:
         verschoben, nichts endgültig entfernt."""
         expected_mount = (self.config.get("expected_mount") or "").strip()
         if expected_mount and not os.path.ismount(expected_mount):
-            self.log.warning("Aufräumen übersprungen: Netzlaufwerk fehlt.")
+            self.log.warning(_("Aufräumen übersprungen: Netzlaufwerk fehlt."))
             return
         target = Path(self.config.get("target"))
         if not target.is_dir():
@@ -3735,10 +3735,10 @@ class SyncEngine:
                     if verschoben % 100 == 0:
                         self._progress_ping()
             except OSError as exc:
-                self.log.warning("Aufräumen: %s nicht verschoben: %s", rel, exc)
+                self.log.warning(_("Aufräumen: %s nicht verschoben: %s"), rel, exc)
         self.log.info(
-            "Aufräumen abgeschlossen: %d nicht mehr ausgewählte "
-            "Dateien in den Papierkorb verschoben.",
+            _("Aufräumen abgeschlossen: %d nicht mehr ausgewählte "
+            "Dateien in den Papierkorb verschoben."),
             verschoben,
         )
         self._emit(force=True)
@@ -3844,7 +3844,7 @@ class SyncEngine:
             )
         except Exception:  # noqa: BLE001 – nie die Übertragung stören
             self.log.debug(
-                "Zeitleisten-Vermerk fehlgeschlagen.", exc_info=True
+                _("Zeitleisten-Vermerk fehlgeschlagen."), exc_info=True
             )
 
     def _staende_austragen(
@@ -3918,7 +3918,7 @@ class SyncEngine:
             """onerror für os.walk: nicht lesbarer Ordner."""
             unvollstaendig.append(f"{fehler.filename}: {fehler}")
             self.log.warning(
-                "Durchlauf unvollständig – Ordner nicht lesbar: %s (%s)",
+                _("Durchlauf unvollständig – Ordner nicht lesbar: %s (%s)"),
                 fehler.filename, fehler,
             )
 
@@ -3955,8 +3955,8 @@ class SyncEngine:
                     if not verschwunden(fehler):
                         unvollstaendig.append(f"{voll}: {fehler}")
                         self.log.warning(
-                            "Durchlauf unvollständig – Datei nicht "
-                            "lesbar: %s (%s)", voll, fehler,
+                            _("Durchlauf unvollständig – Datei nicht "
+                            "lesbar: %s (%s)"), voll, fehler,
                         )
                     continue
                 rel = os.path.relpath(voll, ziel).replace(os.sep, "/")
@@ -3994,8 +3994,8 @@ class SyncEngine:
                         if not verschwunden(fehler):
                             unvollstaendig.append(f"{voll}: {fehler}")
                             self.log.warning(
-                                "Durchlauf unvollständig – Stand nicht "
-                                "lesbar: %s (%s)", voll, fehler,
+                                _("Durchlauf unvollständig – Stand nicht "
+                                "lesbar: %s (%s)"), voll, fehler,
                             )
                         continue
                     staende.append((zieldatei, rel, art, stempel, groesse))
@@ -4009,10 +4009,10 @@ class SyncEngine:
         # Ordners als gelöscht und ihr Mindestbestand entfiele.
         if unvollstaendig:
             self.log.warning(
-                "Durchlauf des Sicherungsordners unvollständig (%d "
+                _("Durchlauf des Sicherungsordners unvollständig (%d "
                 "Lesefehler) – Übertragungsliste und Zeitleisten-"
                 "Bestand bleiben unverändert, Ausdünnen entfällt in "
-                "diesem Lauf. Erster Fehler: %s",
+                "diesem Lauf. Erster Fehler: %s"),
                 len(unvollstaendig), unvollstaendig[0],
             )
             return False
@@ -4063,8 +4063,8 @@ class SyncEngine:
         self.state_db.staende_ersetzen(staende)
         self.state_db.stat_set("timeline_index_built", "1")
         self.log.info(
-            "Zeitleisten-Datenbestand aufgebaut: %d Dateien im "
-            "Sicherungsordner, %d ältere Stände/Papierkorb-Einträge.",
+            _("Zeitleisten-Datenbestand aufgebaut: %d Dateien im "
+            "Sicherungsordner, %d ältere Stände/Papierkorb-Einträge."),
             len(bestand), len(staende),
         )
         return True
@@ -4296,9 +4296,9 @@ class SyncEngine:
             self._staende_austragen(entfernte, store)
             VersionStore._cleanup_empty_dirs(store.versions_root)
             self.log.info(
-                "Ältere Stände ausgedünnt: %d Dateien entfernt "
+                _("Ältere Stände ausgedünnt: %d Dateien entfernt "
                 "(letzte 24 h vollständig, davor 1 Stand pro Tag, "
-                "%d Tage; jüngster Stand bleibt als Mindestbestand).",
+                "%d Tage; jüngster Stand bleibt als Mindestbestand)."),
                 len(entfernte), tage,
             )
         return len(entfernte)
@@ -4350,7 +4350,7 @@ class SyncEngine:
         if not versionen:
             return 0
         alle_stempel = sorted(
-            {s for liste in versionen.values() for s, _ in liste},
+            {s for liste in versionen.values() for s, _rest in liste},
             key=stempel_schluessel,
         )
         stichtage = self._stichtage(alle_stempel, jetzt, tage)
@@ -4395,9 +4395,9 @@ class SyncEngine:
             self._staende_austragen(entfernte_dateien, store)
             VersionStore._cleanup_empty_dirs(store.versions_root)
             self.log.info(
-                "Baustein-Stände ausgedünnt: %d Dateien entfernt "
+                _("Baustein-Stände ausgedünnt: %d Dateien entfernt "
                 "(Stichtage: letzte 24 h vollständig, davor 1 Stand "
-                "pro Tag, %d Tage).",
+                "pro Tag, %d Tage)."),
                 entfernt, tage,
             )
         return entfernt
@@ -5008,11 +5008,11 @@ class SyncEngine:
             return True  # war schon weg – Zielzustand erreicht
         except OSError as exc:
             self.log.error(
-                "Satz-Wiederherstellung: %s lokal nicht entfernt: %s",
+                _("Satz-Wiederherstellung: %s lokal nicht entfernt: %s"),
                 rel, exc,
             )
             return False
-        self.log.info("Lokal entfernt (Datenbank-Satz): %s", rel)
+        self.log.info(_("Lokal entfernt (Datenbank-Satz): %s"), rel)
         return True
 
     # ------------------------------------------------ Wiederherstellung
@@ -5160,7 +5160,7 @@ class SyncEngine:
                     return 0  # nichts verloren, nichts geändert
                 self.last_restore_aufbewahrt.append(zielort)
                 self.log.info(
-                    "Vorherige Programmdaten aufbewahrt: %s → %s",
+                    _("Vorherige Programmdaten aufbewahrt: %s → %s"),
                     lokal, zielort,
                 )
 
@@ -5173,7 +5173,7 @@ class SyncEngine:
                 try:
                     schritt(rel)
                 except Exception:  # Anzeige darf den Lauf nie stoppen
-                    self.log.debug("Fortschrittsanzeige fehlgeschlagen.",
+                    self.log.debug(_("Fortschrittsanzeige fehlgeschlagen."),
                                    exc_info=True)
             ziel_ort = quelle / rel
             try:
@@ -5216,7 +5216,7 @@ class SyncEngine:
         if dateiweise_kopiert and basis is not None:
             self.last_restore_aufbewahrt.append(basis)
             self.log.info(
-                "Abweichende lokale Dateien aufbewahrt unter %s", basis)
+                _("Abweichende lokale Dateien aufbewahrt unter %s"), basis)
 
         if preset_id == "desktop":
             # H2 (2.1.1): Nur einspielen, wenn der Abzug in DIESEM
@@ -5242,8 +5242,8 @@ class SyncEngine:
                     else:
                         self.last_restore_einstellungen = True
                         self.log.info(
-                            "Arbeitsplatz-Einstellungen eingespielt "
-                            "(dconf load, Stand %s).",
+                            _("Arbeitsplatz-Einstellungen eingespielt "
+                            "(dconf load, Stand %s)."),
                             stamp or "Letzte Sicherung",
                         )
                 except (OSError, subprocess.SubprocessError) as exc:
@@ -5281,15 +5281,15 @@ class SyncEngine:
                 for rel in fehlend
             ]
             self.log.warning(
-                "Baustein %s nicht zurückgespielt: %d Dateien fehlen "
-                "im Sicherungsordner (%s).",
+                _("Baustein %s nicht zurückgespielt: %d Dateien fehlen "
+                "im Sicherungsordner (%s)."),
                 preset_id, len(fehlend), ", ".join(fehlend[:5]),
             )
             return 0, hinweise + probleme
         restauriert = self._restore_baustein(preset_id, stamp, plan,
                                              probleme)
         self.log.info(
-            "Baustein %s auf Stand %s zurückgespielt: %d Dateien.",
+            _("Baustein %s auf Stand %s zurückgespielt: %d Dateien."),
             preset_id, stamp or "Letzte Sicherung", restauriert,
         )
         return restauriert, probleme
@@ -5411,7 +5411,7 @@ class SyncEngine:
                 try:
                     fortschritt(zaehler / gesamt, rel)
                 except Exception:  # Anzeige darf den Lauf nie stoppen
-                    self.log.debug("Fortschrittsanzeige fehlgeschlagen.",
+                    self.log.debug(_("Fortschrittsanzeige fehlgeschlagen."),
                                    exc_info=True)
 
         for quelldatei, rel in zu_tun:
@@ -5448,8 +5448,8 @@ class SyncEngine:
                 preset_id, None, plan, bericht["probleme"],
                 schritt=schritt)
         self.log.info(
-            "Wiederherstellung aus dem Sicherungsordner: %d Dateien, "
-            "%d Konflikte, %d Hinweise.",
+            _("Wiederherstellung aus dem Sicherungsordner: %d Dateien, "
+            "%d Konflikte, %d Hinweise."),
             bericht["dateien"], bericht["konflikte"],
             len(bericht["probleme"]),
         )
@@ -5479,7 +5479,7 @@ class SyncEngine:
                 timeout=15,
             )
             if proc.returncode != 0:
-                self.log.debug("dconf dump fehlgeschlagen (Code %s).",
+                self.log.debug(_("dconf dump fehlgeschlagen (Code %s)."),
                                proc.returncode)
                 return False
             try:
@@ -5507,7 +5507,7 @@ class SyncEngine:
                 raise
             return True
         except (OSError, subprocess.SubprocessError) as exc:
-            self.log.debug("dconf-Abzug nicht möglich: %s", exc)
+            self.log.debug(_("dconf-Abzug nicht möglich: %s"), exc)
             return False
 
     def restore_version(self, rel: str, version_file) -> bool:
@@ -5521,8 +5521,8 @@ class SyncEngine:
             # dafür gibt es den Baustein „Desktop-Einstellungen" mit
             # dconf-Abzug (Abschnitt 4.4).
             self.log.warning(
-                "Wiederherstellen von .config/dconf/user verweigert "
-                "(nur über den Baustein, mit dconf-Abzug)."
+                _("Wiederherstellen von .config/dconf/user verweigert "
+                "(nur über den Baustein, mit dconf-Abzug).")
             )
             return False
         try:
@@ -5530,10 +5530,10 @@ class SyncEngine:
             VersionStore.restore(Path(version_file), quelle / rel)
         except OSError as exc:
             self.log.error(
-                "Wiederherstellen fehlgeschlagen (%s): %s", rel, exc
+                _("Wiederherstellen fehlgeschlagen (%s): %s"), rel, exc
             )
             return False
-        self.log.info("Wiederhergestellt: %s", rel)
+        self.log.info(_("Wiederhergestellt: %s"), rel)
         try:
             groesse = (Path(self.config.get("source")) / rel).stat().st_size
         except OSError:

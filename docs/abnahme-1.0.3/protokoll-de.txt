@@ -1,0 +1,18 @@
+2026-11-27 23:26:55 [INFO] Crosswalk-Engine gestartet.
+2026-11-27 23:26:55 [INFO] Quelle: /tmp/crosswalk-fotos-ntfj21tt/home | Zielordner: /tmp/crosswalk-fotos-ntfj21tt/ziel | Mount: —
+2026-11-27 23:26:55 [INFO] Echtzeit-Überwachung: 2 Beobachtungspunkte (vorher: gesamte Quelle rekursiv, inkl. aller versteckten Programm-Ordner).
+2026-11-27 23:26:55 [INFO] Zielordner erreichbar: /tmp/crosswalk-fotos-ntfj21tt/ziel
+2026-11-27 23:26:55 [INFO] Einmalige Übernahme der bestehenden Sicherung: 0 identische Dateien in die Übertragungsliste aufgenommen.
+2026-11-27 23:26:55 [INFO] Vollabgleich: 5 Dateien geprüft, 5 zur Übertragung vorgemerkt.
+2026-11-27 23:26:55 [INFO] Erster Abgleich abgeschlossen.
+2026-11-27 23:26:55 [DEBUG] Übertragen (#1): Dokumente/brief0.odt
+2026-11-27 23:26:56 [DEBUG] Übertragen (#2): Dokumente/brief1.odt
+2026-11-27 23:26:56 [DEBUG] Übertragen (#3): Dokumente/brief2.odt
+2026-11-27 23:26:57 [DEBUG] Übertragen (#4): Dokumente/brief3.odt
+2026-11-27 23:26:57 [DEBUG] Übertragen (#5): Dokumente/brief4.odt
+2026-11-27 23:26:57 [INFO] Übertragungslauf: 5 übertragen · 0 ausstehend.
+2026-11-27 23:26:57 [INFO] Löschauftrag verworfen, Quelle vorhanden: Dokumente/brief0.odt
+2026-11-27 23:26:57 [DEBUG] In Papierkorb verschoben: Dokumente/brief1.odt
+2026-11-27 23:26:57 [INFO] Übertragungslauf: 1 in den Papierkorb verschoben · 0 ausstehend.
+2026-11-27 23:26:59 [INFO] Crosswalk-Engine gestoppt.
+2026-11-27 23:26:59 [INFO] Zeitleisten-Datenbestand aufgebaut: 4 Dateien im Sicherungsordner, 1 ältere Stände/Papierkorb-Einträge.

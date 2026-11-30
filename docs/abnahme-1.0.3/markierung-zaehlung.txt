@@ -1,0 +1,4 @@
+Protokollaufrufe gesamt (AST, logging-Methoden am *log*-Objekt): 118
+Markierte Protokolltexte (_() / ngettext()-Konstanten am ersten Argument): 110
+… davon verschiedene Texte: 110 (Soll 110 = DEUTSCH_1_0_2)
+Deckung DEUTSCH_1_0_2: 110/110

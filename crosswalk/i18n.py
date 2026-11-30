@@ -2,10 +2,12 @@
 # SPDX-FileCopyrightText: 2026 Stefan Fehr
 """Mehrsprachigkeit von Crosswalk (0.3.0, Befund A4).
 
-Quelltext und Protokoll bleiben deutsch; die Oberfläche (Fenster,
-Leistenmenü, Dialoge, Benachrichtigungen, Kommentar im Menüeintrag)
-läuft über gettext-Kataloge in Deutsch, Englisch, Französisch und
-Spanisch.
+Der Quelltext bleibt deutsch; die Oberfläche (Fenster, Leistenmenü,
+Dialoge, Benachrichtigungen, Kommentar im Menüeintrag) und seit 1.0.3
+auch das Protokoll laufen über gettext-Kataloge in Deutsch, Englisch,
+Französisch und Spanisch. Im Protokoll ist jede feste Meldung am
+Log-Aufruf mit ``_()`` markiert; Dateiorte, Zahlen und Fehlertexte
+des Systems bleiben Argumente und werden nicht übersetzt.
 
 - ``sprache_waehlen`` ist eine reine Funktion: Einstellung
   (``"system"`` oder Sprachcode) + Umgebung → aktiver Sprachcode.
@@ -17,7 +19,8 @@ Spanisch.
   an den jeweils aktuellen Katalog, kein einmal gebundenes gettext).
 - ``N_`` markiert Konstanten (z. B. Zustandsnamen), die bei der
   Anzeige mit ``_()`` übersetzt werden; die Werte selbst bleiben
-  deutsch, damit Vergleiche und Protokoll unverändert bleiben.
+  deutsch, damit Vergleiche unverändert bleiben – im Protokoll
+  werden sie beim Einsetzen mit ``_()`` übersetzt.
 """
 from __future__ import annotations
 

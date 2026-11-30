@@ -12,8 +12,8 @@ from pathlib import Path
 import crosswalk
 
 WURZEL = Path(__file__).resolve().parent.parent
-VERSION = "1.0.2"
-VORGAENGER = "1.0.1"
+VERSION = "1.0.3"
+VORGAENGER = "1.0.2"
 
 # Begriffe, die in Anwender-Dokumentation nicht (mehr) vorkommen dürfen:
 # veraltete Technik, alter Name, Herstellerbindung, Fachbegriffe statt

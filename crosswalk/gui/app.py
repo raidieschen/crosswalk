@@ -80,7 +80,7 @@ class CrosswalkApp(Adw.Application):
             self.engine.config.get("source") and self.engine.config.get("target")
         )
         if hidden:
-            log.info("Start im Hintergrund (Fenster bleibt verborgen).")
+            log.info(_("Start im Hintergrund (Fenster bleibt verborgen)."))
             if erstkonfiguration:
                 hidden = False  # Erstkonfiguration braucht den Assistenten
         if not hidden:
@@ -111,7 +111,7 @@ class CrosswalkApp(Adw.Application):
         wizard.present()
 
     def do_shutdown(self) -> None:
-        log.info("Beende Crosswalk …")
+        log.info(_("Beende Crosswalk …"))
         self.engine.stop()
         self.engine.state_db.close()
         self._stop_tray()
@@ -229,7 +229,7 @@ class CrosswalkApp(Adw.Application):
                 payload,
             )
         except GLib.Error as exc:
-            log.debug("Status-Signal nicht gesendet: %s", exc)
+            log.debug(_("Status-Signal nicht gesendet: %s"), exc)
 
     # ------------------------------------------------------------ Tray-Prozess
     def _start_tray(self) -> None:
@@ -237,8 +237,8 @@ class CrosswalkApp(Adw.Application):
             return
         if not appindicator_available():
             log.warning(
-                "AyatanaAppIndicator3 nicht verfügbar – kein Tray-Symbol. "
-                "Das Fenster bleibt geöffnet."
+                _("AyatanaAppIndicator3 nicht verfügbar – kein Tray-Symbol. "
+                "Das Fenster bleibt geöffnet.")
             )
             self._tray_failed = True
             if self.window is not None:
@@ -252,9 +252,9 @@ class CrosswalkApp(Adw.Application):
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
-            log.info("Tray-Symbol gestartet (PID %s).", self._tray_proc.pid)
+            log.info(_("Tray-Symbol gestartet (PID %s)."), self._tray_proc.pid)
         except OSError as exc:
-            log.warning("Tray-Symbol konnte nicht gestartet werden: %s", exc)
+            log.warning(_("Tray-Symbol konnte nicht gestartet werden: %s"), exc)
             self._tray_failed = True
             if self.window is not None:
                 self.window.present()

@@ -1,0 +1,381 @@
+F.FFFF.F................................................................ [ 20%]
+...................................F.................................... [ 41%]
+.............................FFFFFF.F.FF................................ [ 62%]
+........................................................................ [ 83%]
+.........................................................                [100%]
+=================================== FAILURES ===================================
+_______________________ test_versionsnummer_ist_die_neue _______________________
+
+    def test_versionsnummer_ist_die_neue():
+>       assert crosswalk.__version__ == VERSION, (
+            f"__version__ ist {crosswalk.__version__}, erwartet {VERSION}")
+E       AssertionError: __version__ ist 1.0.2, erwartet 1.0.3
+E       assert '1.0.2' == '1.0.3'
+E         
+E         - 1.0.3
+E         ?     ^
+E         + 1.0.2
+E         ?     ^
+
+acceptance/test_abnahme_basis.py:40: AssertionError
+______________________ test_version_aus_der_kommandozeile ______________________
+
+    def test_version_aus_der_kommandozeile():
+        import subprocess
+        import sys
+        aus = subprocess.run(
+            [sys.executable, "-m", "crosswalk", "--version"],
+            cwd=WURZEL, capture_output=True, text=True, timeout=60,
+        )
+>       assert aus.stdout.strip() == f"Crosswalk {VERSION}", (
+            f"--version liefert „{aus.stdout.strip() or aus.stderr.strip()}“")
+E       AssertionError: --version liefert „Crosswalk 1.0.2“
+E       assert 'Crosswalk 1.0.2' == 'Crosswalk 1.0.3'
+E         
+E         - Crosswalk 1.0.3
+E         ?               ^
+E         + Crosswalk 1.0.2
+E         ?               ^
+
+acceptance/test_abnahme_basis.py:56: AssertionError
+________________________ test_changelog_ist_fortlaufend ________________________
+
+    def test_changelog_ist_fortlaufend():
+        """Jede Version genau einmal, neueste oben, streng absteigend –
+        und der Vorgänger steht direkt darunter (keine Lieferung ohne
+        eigenen Eintrag, keine Lücke, keine Nummer doppelt)."""
+        text = _text("CHANGELOG.md")
+        nummern = re.findall(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+        assert len(nummern) == len(set(nummern)), (
+            f"Versionsnummer mehrfach im CHANGELOG: {nummern}")
+        assert nummern == sorted(nummern, key=_v, reverse=True), (
+            f"CHANGELOG nicht absteigend sortiert: {nummern}")
+>       assert nummern[:2] == [VERSION, VORGAENGER], (
+            f"Erwartet {VERSION}, darunter {VORGAENGER} – vorhanden: {nummern[:2]}")
+E       AssertionError: Erwartet 1.0.3, darunter 1.0.2 – vorhanden: ['1.0.2', '1.0.1']
+E       assert ['1.0.2', '1.0.1'] == ['1.0.3', '1.0.2']
+E         
+E         At index 0 diff: '1.0.2' != '1.0.3'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:70: AssertionError
+______________________ test_abnahmeprotokoll_zur_version _______________________
+
+    def test_abnahmeprotokoll_zur_version():
+        docs = WURZEL / "docs"
+        aktuell = sorted(p.name for p in docs.glob("ABNAHMEPROTOKOLL-*.md"))
+>       assert aktuell == [f"ABNAHMEPROTOKOLL-{VERSION}.md"], (
+            f"In docs/ gehört genau das Protokoll zu {VERSION}, "
+            f"ältere nach docs/historie/ – vorhanden: {aktuell}")
+E       AssertionError: In docs/ gehört genau das Protokoll zu 1.0.3, ältere nach docs/historie/ – vorhanden: ['ABNAHMEPROTOKOLL-1.0.2.md']
+E       assert ['ABNAHMEPROTOKOLL-1.0.2.md'] == ['ABNAHMEPROTOKOLL-1.0.3.md']
+E         
+E         At index 0 diff: 'ABNAHMEPROTOKOLL-1.0.2.md' != 'ABNAHMEPROTOKOLL-1.0.3.md'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:77: AssertionError
+_________________ test_changelog_beginnt_mit_der_basisversion __________________
+
+    def test_changelog_beginnt_mit_der_basisversion():
+        text = _text("CHANGELOG.md")
+        erste = re.search(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+>       assert erste and erste.group(1) == VERSION, "Oberster CHANGELOG-Eintrag ist nicht " + VERSION
+E       AssertionError: Oberster CHANGELOG-Eintrag ist nicht 1.0.3
+E       assert (<re.Match object; span=(546, 554), match='## 1.0.2'> and '1.0.2' == '1.0.3'
+E         
+E         - 1.0.3
+E         ?     ^
+E         + 1.0.2
+E         ?     ^)
+
+acceptance/test_abnahme_basis.py:89: AssertionError
+___________________ test_anwender_dokumentation_ist_aktuell ____________________
+
+    def test_anwender_dokumentation_ist_aktuell():
+        dateien = ["README.md", "docs/KONFIGURATION.md", "docs/ARCHITEKTUR.md"]
+        for rel in dateien:
+            text = _text(rel)
+>           assert VERSION in text or rel != "README.md", f"README nennt die Version {VERSION} nicht"
+E           AssertionError: README nennt die Version 1.0.3 nicht
+E           assert ('1.0.3' in '# Crosswalk\n\n**Deine Dateien aufs Netzlaufwerk – automatisch, mit älteren Ständen und Papierkorb.**\n\nCrosswalk is...**Stefan Fehr**, © 2026. Mit KI-Unterstützung entwickelt:\nUmsetzung Kimi (Moonshot AI), Prüfung Claude (Anthropic).\n' or 'README.md' != 'README.md')
+
+acceptance/test_abnahme_basis.py:104: AssertionError
+____________ test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta _____________
+
+    def test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta():
+        # 1.0.1: Der Stand folgt der jeweiligen Version (test_abnahme_basis).
+        from test_abnahme_basis import VERSION
+        text = _text("README.md")
+        m = re.search(r"Aktueller Stand:\s*\*\*([^*]+)\*\*", text)
+        assert m, "README: Zeile „Aktueller Stand: **…**“ fehlt"
+>       assert m.group(1).strip() == VERSION, (
+            f"README: aktueller Stand ist „{m.group(1)}“, erwartet „{VERSION}“")
+E       AssertionError: README: aktueller Stand ist „1.0.2“, erwartet „1.0.3“
+E       assert '1.0.2' == '1.0.3'
+E         
+E         - 1.0.3
+E         ?     ^
+E         + 1.0.2
+E         ?     ^
+
+acceptance/test_abnahme_freigabe.py:58: AssertionError
+___________________ test_jede_protokollmeldung_ist_markiert ____________________
+
+    def test_jede_protokollmeldung_ist_markiert():
+        """Erstes Argument jedes Protokollaufrufs: ``_(…)``/``ngettext(…)``
+        oder eine Zeichenkette ohne Buchstaben (z. B. ``"%s"`` für einen
+        schon übersetzten Text)."""
+        roh = []
+        for datei, zeile, a in _protokollaufrufe():
+            if isinstance(a, ast.Call) and isinstance(a.func, ast.Name) \
+                    and a.func.id in MARKER:
+                continue
+            if isinstance(a, ast.Constant) and isinstance(a.value, str) \
+                    and not re.search(r"[A-Za-zÄÖÜäöüß]", a.value):
+                continue
+            roh.append(f"{datei}:{zeile}: {ast.unparse(a)[:70]}")
+>       assert not roh, (f"{len(roh)} Protokollmeldungen nicht übersetzbar:\n"
+                         + "\n".join(roh[:15]))
+E       AssertionError: 118 Protokollmeldungen nicht übersetzbar:
+E         crosswalk/__main__.py:33: 'Starte %s %s'
+E         crosswalk/engine.py:460: 'Baustein-Datei gedrosselt (nächste Sicherung in %.0f s): %s'
+E         crosswalk/engine.py:1027: 'Crosswalk-Engine gestartet.'
+E         crosswalk/engine.py:1033: 'Quelle: %s | Zielordner: %s | Mount: %s'
+E         crosswalk/engine.py:1058: 'Crosswalk-Engine gestoppt.'
+E         crosswalk/engine.py:1217: 'Echtzeit-Überwachung: Ereignis-Warteschlange übergelaufen – gleiche Q
+E         crosswalk/engine.py:1341: 'Echtzeit-Überwachung: %d Beobachtungspunkte (vorher: gesamte Quelle r
+E         crosswalk/engine.py:1654: 'Neuer Ordner wird ab jetzt gesichert: %s'
+E         crosswalk/engine.py:1772: 'Ordner wird nicht gesichert: %s'
+E         crosswalk/engine.py:1854: 'Zeitüberschreitung beim Zugriff auf das Ziel – Mount klemmt (Netzwerk
+E         crosswalk/engine.py:2144: 'Echtzeit-Überwachung ist unerwartet gestoppt – wird neu gestartet. Bi
+E         crosswalk/engine.py:2530: 'Notbremse: %d Löschungen innerhalb von %d Minuten – Schwelle (%d) err
+E         crosswalk/engine.py:2547: "Massenlöschung vom Nutzer bestätigt – weiter geht's."
+E         crosswalk/engine.py:2561: 'Massenlöschung gestoppt: %d wartende Löschaufträge verworfen.'
+E         crosswalk/engine.py:3032: 'Bestehende Sicherung übernommen: %d identische Dateien bekannt, alles
+E       assert not ["crosswalk/__main__.py:33: 'Starte %s %s'", "crosswalk/engine.py:460: 'Baustein-Datei gedrosselt (nächste Sicherung i...e gestoppt.'", "crosswalk/engine.py:1217: 'Echtzeit-Überwachung: Ereignis-Warteschlange übergelaufen – gleiche Q", ...]
+
+acceptance/test_abnahme_protokollsprache.py:200: AssertionError
+_______________ test_deutsche_protokolltexte_bleiben_wortgleich ________________
+
+    def test_deutsche_protokolltexte_bleiben_wortgleich():
+        vorhanden = _markierte_protokolltexte()
+        fehlt = [t for t in DEUTSCH_1_0_2 if t not in vorhanden]
+>       assert not fehlt, (
+            f"{len(fehlt)} deutsche Protokolltexte aus 1.0.2 fehlen oder sind "
+            f"verändert (als markierte msgid), z. B.:\n" + "\n".join(fehlt[:8]))
+E       AssertionError: 110 deutsche Protokolltexte aus 1.0.2 fehlen oder sind verändert (als markierte msgid), z. B.:
+E         %s als Problemdatei geparkt – kein automatischer Versuch mehr (Änderung, „Erneut versuchen“ oder der tägliche Pflegelauf holen sie zurück).
+E         .SynologyDrive gefunden – Arbeitsdaten des Synology-Drive-Clients werden grundsätzlich nicht gesichert.
+E         Abgleich: %d gesicherte Dateien haben keine Quelle mehr – als gelöscht vorgemerkt (Typ 2: Papierkorb).
+E         Abgleich: Quelldatei nicht lesbar – als erledigt verrechnet: %s
+E         Abweichende lokale Dateien aufbewahrt unter %s
+E         Aktion %s verworfen – App nicht am Bus.
+E         Am Ziel belassen (Typ 1): %s
+E         App am Bus gefunden – Tray aktiv.
+E       assert not ['%s als Problemdatei geparkt – kein automatischer Versuch mehr (Änderung, „Erneut versuchen“ oder der tägliche Pflege...digt verrechnet: %s', 'Abweichende lokale Dateien aufbewahrt unter %s', 'Aktion %s verworfen – App nicht am Bus.', ...]
+
+acceptance/test_abnahme_protokollsprache.py:207: AssertionError
+___________________ test_protokolltexte_sind_uebersetzt[en] ____________________
+
+sprache = 'en'
+
+    @pytest.mark.parametrize("sprache", FREMD)
+    def test_protokolltexte_sind_uebersetzt(sprache):
+        eintraege, _k, _f = _po(sprache)
+        texte = _markierte_protokolltexte()
+>       assert len(texte) >= len(DEUTSCH_1_0_2), (
+            f"nur {len(texte)} markierte Protokolltexte")
+E       AssertionError: nur 0 markierte Protokolltexte
+E       assert 0 >= 110
+E        +  where 0 = len(set())
+E        +  and   110 = len(['%s als Problemdatei geparkt – kein automatischer Versuch mehr (Änderung, „Erneut versuchen“ oder der tägliche Pflege...digt verrechnet: %s', 'Abweichende lokale Dateien aufbewahrt unter %s', 'Aktion %s verworfen – App nicht am Bus.', ...])
+
+acceptance/test_abnahme_protokollsprache.py:216: AssertionError
+___________________ test_protokolltexte_sind_uebersetzt[fr] ____________________
+
+sprache = 'fr'
+
+    @pytest.mark.parametrize("sprache", FREMD)
+    def test_protokolltexte_sind_uebersetzt(sprache):
+        eintraege, _k, _f = _po(sprache)
+        texte = _markierte_protokolltexte()
+>       assert len(texte) >= len(DEUTSCH_1_0_2), (
+            f"nur {len(texte)} markierte Protokolltexte")
+E       AssertionError: nur 0 markierte Protokolltexte
+E       assert 0 >= 110
+E        +  where 0 = len(set())
+E        +  and   110 = len(['%s als Problemdatei geparkt – kein automatischer Versuch mehr (Änderung, „Erneut versuchen“ oder der tägliche Pflege...digt verrechnet: %s', 'Abweichende lokale Dateien aufbewahrt unter %s', 'Aktion %s verworfen – App nicht am Bus.', ...])
+
+acceptance/test_abnahme_protokollsprache.py:216: AssertionError
+___________________ test_protokolltexte_sind_uebersetzt[es] ____________________
+
+sprache = 'es'
+
+    @pytest.mark.parametrize("sprache", FREMD)
+    def test_protokolltexte_sind_uebersetzt(sprache):
+        eintraege, _k, _f = _po(sprache)
+        texte = _markierte_protokolltexte()
+>       assert len(texte) >= len(DEUTSCH_1_0_2), (
+            f"nur {len(texte)} markierte Protokolltexte")
+E       AssertionError: nur 0 markierte Protokolltexte
+E       assert 0 >= 110
+E        +  where 0 = len(set())
+E        +  and   110 = len(['%s als Problemdatei geparkt – kein automatischer Versuch mehr (Änderung, „Erneut versuchen“ oder der tägliche Pflege...digt verrechnet: %s', 'Abweichende lokale Dateien aufbewahrt unter %s', 'Aktion %s verworfen – App nicht am Bus.', ...])
+
+acceptance/test_abnahme_protokollsprache.py:216: AssertionError
+_ test_sprache_aktiv_vor_der_ersten_protokollzeile[crosswalk/__main__.py-main] _
+
+rel = 'crosswalk/__main__.py', funktion = 'main'
+
+    @pytest.mark.parametrize("rel, funktion", [
+        ("crosswalk/__main__.py", "main"), ("crosswalk/gui/tray.py", "main")])
+    def test_sprache_aktiv_vor_der_ersten_protokollzeile(rel, funktion):
+        aktiv, erste = _startreihenfolge(WURZEL / rel, funktion)
+>       assert aktiv < erste, (
+            f"{rel}: erste Protokollzeile (Zeile {erste}) vor aktivieren() "
+            f"(Zeile {aktiv}) – sie stünde immer auf Deutsch")
+E       AssertionError: crosswalk/__main__.py: erste Protokollzeile (Zeile 33) vor aktivieren() (Zeile 39) – sie stünde immer auf Deutsch
+E       assert 39 < 33
+
+acceptance/test_abnahme_protokollsprache.py:248: AssertionError
+____________________ test_protokoll_erscheint_auf_englisch _____________________
+
+englisch = None
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_protokoll_erscheint_auf_e0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7faeb6ab66f0>
+
+    def test_protokoll_erscheint_auf_englisch(englisch, tmp_path, monkeypatch):
+        """Echte Engine auf Englisch: Erstsicherung, ein verworfener
+        Löschauftrag, eine Löschung in den Papierkorb, ein Pflegelauf. Keine
+        Meldung und kein eingesetzter Text darf deutsch bleiben."""
+        from crosswalk.config import Config
+        from crosswalk.engine import SyncEngine
+        from crosswalk.state import StateDB
+    
+        monkeypatch.setenv("HOME", str(tmp_path / "fake-home"))
+        home, ziel = tmp_path / "home", tmp_path / "ziel"
+        (home / "Dokumente").mkdir(parents=True)
+        ziel.mkdir()
+        for i in range(5):
+            (home / "Dokumente" / f"brief{i}.odt").write_text(f"Brief {i}")
+        cfg = Config(path=tmp_path / "cfg.json")
+        cfg.update({"source": str(home), "target": str(ziel),
+                    "selection_mode": "home_smart", "excluded_toplevel": [],
+                    "presets_enabled": [], "expected_mount": "",
+                    "settle_seconds": 0.5, "poll_seconds": 0.5,
+                    "delete_mode": "trash", "version_days": 14,
+                    "trash_days": 30})
+        db = StateDB(tmp_path / "s.db")
+        logger = logging.getLogger("abnahme-protokollsprache")
+        logger.setLevel(logging.DEBUG)
+        sammler = Sammler()
+        logger.addHandler(sammler)
+        try:
+            e = SyncEngine(cfg, db, logger)
+            e.start()
+            try:
+                _warte_bis_ruhe(e)
+                db.enqueue("Dokumente/brief0.odt", "delete")      # verworfen
+                (home / "Dokumente" / "brief1.odt").unlink()       # Papierkorb
+                time.sleep(1.5)
+                _warte_bis_ruhe(e)
+            finally:
+                e.stop()
+            e.run_maintenance()
+        finally:
+            logger.removeHandler(sammler)
+    
+        en, _k, _f = _po("en")
+        englische = {v for e in en.values() for k, v in e.items()
+                     if k.startswith("msgstr") and v}
+        deutsch_mit_uebersetzung = {k for k, e in en.items()
+                                    if isinstance(k, str) and e.get("msgstr")
+                                    and e["msgstr"] != k}
+        assert len(sammler.records) >= 5, (
+            f"zu wenige Protokollzeilen: {len(sammler.records)}")
+        deutsch, eingesetzt = [], []
+        for r in sammler.records:
+            if r.msg not in englische and re.search(r"[A-Za-z]", str(r.msg)):
+                deutsch.append(str(r.msg))
+            for arg in (r.args if isinstance(r.args, tuple) else ()):
+                if isinstance(arg, str) and arg in deutsch_mit_uebersetzung:
+                    eingesetzt.append(f"{r.msg!r} ← {arg!r}")
+>       assert not deutsch, ("Meldungen nicht auf Englisch:\n"
+                             + "\n".join(list(dict.fromkeys(deutsch))[:8]))
+E       AssertionError: Meldungen nicht auf Englisch:
+E         Crosswalk-Engine gestartet.
+E         Quelle: %s | Zielordner: %s | Mount: %s
+E         Echtzeit-Überwachung: %d Beobachtungspunkte (vorher: gesamte Quelle rekursiv, inkl. aller versteckten Programm-Ordner).
+E         Zielordner erreichbar: %s
+E         Einmalige Übernahme der bestehenden Sicherung: %d identische Dateien in die Übertragungsliste aufgenommen.
+E         Vollabgleich: %d Dateien geprüft, %d zur Übertragung vorgemerkt.
+E         Erster Abgleich abgeschlossen.
+E         Übertragen (#%d): %s
+E       assert not ['Crosswalk-Engine gestartet.', 'Quelle: %s | Zielordner: %s | Mount: %s', 'Echtzeit-Überwachung: %d Beobachtungspunkt...ateien in die Übertragungsliste aufgenommen.', 'Vollabgleich: %d Dateien geprüft, %d zur Übertragung vorgemerkt.', ...]
+
+acceptance/test_abnahme_protokollsprache.py:339: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     abnahme-protokollsprache:engine.py:1027 Crosswalk-Engine gestartet.
+INFO     abnahme-protokollsprache:engine.py:1033 Quelle: /tmp/pytest-of-kimi/pytest-0/test_protokoll_erscheint_auf_e0/home | Zielordner: /tmp/pytest-of-kimi/pytest-0/test_protokoll_erscheint_auf_e0/ziel | Mount: —
+INFO     abnahme-protokollsprache:engine.py:1341 Echtzeit-Überwachung: 2 Beobachtungspunkte (vorher: gesamte Quelle rekursiv, inkl. aller versteckten Programm-Ordner).
+INFO     abnahme-protokollsprache:engine.py:1912 Zielordner erreichbar: /tmp/pytest-of-kimi/pytest-0/test_protokoll_erscheint_auf_e0/ziel
+INFO     abnahme-protokollsprache:engine.py:3241 Einmalige Übernahme der bestehenden Sicherung: 0 identische Dateien in die Übertragungsliste aufgenommen.
+INFO     abnahme-protokollsprache:engine.py:3420 Vollabgleich: 5 Dateien geprüft, 5 zur Übertragung vorgemerkt.
+INFO     abnahme-protokollsprache:engine.py:1935 Erster Abgleich abgeschlossen.
+DEBUG    abnahme-protokollsprache:engine.py:2709 Übertragen (#1): Dokumente/brief0.odt
+DEBUG    abnahme-protokollsprache:engine.py:2709 Übertragen (#2): Dokumente/brief1.odt
+DEBUG    abnahme-protokollsprache:engine.py:2709 Übertragen (#3): Dokumente/brief2.odt
+DEBUG    abnahme-protokollsprache:engine.py:2709 Übertragen (#4): Dokumente/brief3.odt
+DEBUG    abnahme-protokollsprache:engine.py:2709 Übertragen (#5): Dokumente/brief4.odt
+INFO     abnahme-protokollsprache:engine.py:2483 Übertragungslauf: 5 übertragen · 0 ausstehend.
+INFO     abnahme-protokollsprache:engine.py:2729 Löschauftrag verworfen, Quelle vorhanden: Dokumente/brief0.odt
+DEBUG    abnahme-protokollsprache:engine.py:2764 In Papierkorb verschoben: Dokumente/brief1.odt
+INFO     abnahme-protokollsprache:engine.py:2483 Übertragungslauf: 1 in den Papierkorb verschoben · 0 ausstehend.
+INFO     abnahme-protokollsprache:engine.py:1058 Crosswalk-Engine gestoppt.
+INFO     abnahme-protokollsprache:engine.py:4065 Zeitleisten-Datenbestand aufgebaut: 4 Dateien im Sicherungsordner, 1 ältere Stände/Papierkorb-Einträge.
+______________ test_doku_sagt_nicht_mehr_protokoll_bleibt_deutsch ______________
+
+    def test_doku_sagt_nicht_mehr_protokoll_bleibt_deutsch():
+        for rel in ("README.md", "crosswalk/i18n.py"):
+            text = " ".join((WURZEL / rel).read_text(encoding="utf-8").split())
+            treffer = re.search(
+                r"Protokoll(?:zeilen)?(?: \(Logdatei\))?(?: und \w+)? bleib\w* deutsch",
+                text)
+>           assert not treffer, f"{rel}: „{treffer.group(0)}“ stimmt nicht mehr"
+E           AssertionError: README.md: „Protokoll und Dokumentation bleiben deutsch“ stimmt nicht mehr
+E           assert not <re.Match object; span=(20012, 20055), match='Protokoll und Dokumentation bleiben deutsch'>
+
+acceptance/test_abnahme_protokollsprache.py:362: AssertionError
+______________________ test_schlussmeldung_von_install_sh ______________________
+
+    def test_schlussmeldung_von_install_sh():
+        text = (WURZEL / "install.sh").read_text(encoding="utf-8")
+>       assert "Reiter „Ordner“" not in text and "Quelle und Ziel eintragen" not in text, (
+            "install.sh verweist noch auf den Reiter „Ordner“, den es nicht gibt")
+E       AssertionError: install.sh verweist noch auf den Reiter „Ordner“, den es nicht gibt
+E       assert ('Reiter „Ordner“' not in '#!/usr/bin/...eintragen"\n'
+E         
+E         'Reiter „Ordner“' is contained here:
+E           nrichten: Reiter „Ordner“ → Quelle und Ziel eintragen"
+E         ?           +++++++++++++++)
+
+acceptance/test_abnahme_protokollsprache.py:367: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_basis.py::test_versionsnummer_ist_die_neue - A...
+FAILED acceptance/test_abnahme_basis.py::test_version_aus_der_kommandozeile
+FAILED acceptance/test_abnahme_basis.py::test_changelog_ist_fortlaufend - Ass...
+FAILED acceptance/test_abnahme_basis.py::test_abnahmeprotokoll_zur_version - ...
+FAILED acceptance/test_abnahme_basis.py::test_changelog_beginnt_mit_der_basisversion
+FAILED acceptance/test_abnahme_basis.py::test_anwender_dokumentation_ist_aktuell
+FAILED acceptance/test_abnahme_freigabe.py::test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta
+FAILED acceptance/test_abnahme_protokollsprache.py::test_jede_protokollmeldung_ist_markiert
+FAILED acceptance/test_abnahme_protokollsprache.py::test_deutsche_protokolltexte_bleiben_wortgleich
+FAILED acceptance/test_abnahme_protokollsprache.py::test_protokolltexte_sind_uebersetzt[en]
+FAILED acceptance/test_abnahme_protokollsprache.py::test_protokolltexte_sind_uebersetzt[fr]
+FAILED acceptance/test_abnahme_protokollsprache.py::test_protokolltexte_sind_uebersetzt[es]
+FAILED acceptance/test_abnahme_protokollsprache.py::test_sprache_aktiv_vor_der_ersten_protokollzeile[crosswalk/__main__.py-main]
+FAILED acceptance/test_abnahme_protokollsprache.py::test_protokoll_erscheint_auf_englisch
+FAILED acceptance/test_abnahme_protokollsprache.py::test_doku_sagt_nicht_mehr_protokoll_bleibt_deutsch
+FAILED acceptance/test_abnahme_protokollsprache.py::test_schlussmeldung_von_install_sh
+16 failed, 329 passed in 450.28s (0:07:30)
+EXIT:1
