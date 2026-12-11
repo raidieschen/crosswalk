@@ -1,0 +1,26 @@
+lintian – Stellungnahme 1.0.6
+=============================
+
+lintian ist in dieser Entwicklungsumgebung weder vorhanden noch
+installierbar (kein root, kein Netz); der Abnahmetest
+`test_lintian_sauber` ueberspringt hier. Beim Pruefer lief 1.0.5 ohne
+E:/W:; an den Steuerdaten, am Skriptsatz und an der Dateiliste des
+Pakets hat sich gegenueber 1.0.5 nichts geaendert – neue Dateien gibt
+es nicht, geaendert sind nur Inhalte (Handbuchseiten-Text und -Datum,
+changelog oben ergaenzt, Programm- und Katalogdateien).
+
+Ersatzpruefungen hier (alle gruen):
+
+- Steuerfelder einzeilig (Abnahmetest `test_steuerfelder_einzeilig`).
+- changelog.Debian.gz: Kopf `crosswalk (1.0.6-1) unstable;
+  urgency=medium`, Punkte `  * `, Schlusszeile mit Name/Adresse/
+  RFC-2822-Datum, enthaelt 1.0.5-1 (Abnahmetests
+  `test_changelog_debian_gz_*`).
+- Handbuchseiten mit `"Crosswalk 1.0.6"` in `.TH`, gzip-Header ohne
+  Namens-Flag und mit genullter MTIME (Abnahmetests
+  `test_handbuchseite_th_zeile`, `test_handbuchseiten_gzip_header`).
+- `md5sums`-Gegenprobe nach dem Bau: 59/59 OK
+  (siehe paket-info.txt / paket-inhalt.txt).
+
+Der lintian-Lauf ist beim Praxisnachweis nachzuholen; erwartet bleibt
+„ohne E:/W:".

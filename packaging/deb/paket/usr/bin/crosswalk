@@ -1,0 +1,7 @@
+#!/bin/sh
+# Starter des Debian-Pakets: Programmordner aus dem Paket, ausdrücklich
+# das System-Python (keine fremde Python-Umgebung des Anwenders).
+# Fehlerausgaben des Starts landen in last_start.log.
+export PYTHONPATH="/usr/lib/crosswalk${PYTHONPATH:+:$PYTHONPATH}"
+mkdir -p "$HOME/.local/share/crosswalk"
+exec /usr/bin/python3 -m crosswalk "$@" 2>>"$HOME/.local/share/crosswalk/last_start.log"

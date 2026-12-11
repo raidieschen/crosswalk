@@ -271,7 +271,8 @@ def test_wizard_builds_three_steps(gui_app):
 
 def test_wizard_shows_existing_backup_options(gui_app):
     """K1.2 (Abnahme): Assistent mit nicht-leerem Ziel zeigt die drei
-    Optionen; ‚Fortführen' plant die Übernahme identischer Dateien ein."""
+    Optionen; ‚Fortführen' merkt die Fortführung seit 1.0.5 nur vor –
+    die Konfiguration bleibt bis „Fertig" unangetastet."""
     from crosswalk.gui.wizard import SetupWizard
 
     app, engine = gui_app
@@ -296,18 +297,141 @@ def test_wizard_shows_existing_backup_options(gui_app):
         "Sicherung auf diesem Rechner fortführen",
         "Anderen Ordner wählen",
     ]
-    # „Fortführen" → Übernahme einplanen, Karte weg, weiter zu Schritt 2.
+    # „Fortführen" → nur vormerken (1.0.5), Karte weg, weiter zu 2.
     wizard._bestand_knoepfe[1].emit("clicked")
     _pump(600)  # Übergangsanimation abwarten
-    assert engine.config.get("adopt_existing_on_start") is True
+    assert not engine.config.get("adopt_existing_on_start")
+    assert wizard.einrichtung._fortfuehren is True
     assert wizard._bestand_karte is None
     from crosswalk.gui import compat
     if compat.HAS_NAVIGATION_VIEW:
         assert wizard.nav.get_visible_page() is wizard._seite2
     else:
         assert wizard.nav.get_visible_child() is wizard._seite2
-    engine.config.set("adopt_existing_on_start", False)
     wizard.destroy()
+
+
+def test_wizard_zaehlt_bestand_ohne_zu_speichern(gui_app, tmp_path):
+    """1.0.5 (A1/A2): „Weiter" mit befülltem Ziel zeigt während der
+    Suche eine laufende Zahl in der Statuszeile, und das Ziel bleibt
+    bis zur Entscheidung aus der Konfiguration heraus (nichts wird
+    vor „Fertig" geschrieben)."""
+    from crosswalk.gui.wizard import SetupWizard
+
+    app, engine = gui_app
+    app.do_activate()
+    _pump()
+    ziel = tmp_path / "bestand"
+    ziel.mkdir()
+    for i in range(250):
+        (ziel / f"datei-{i:03d}.txt").write_text("x", encoding="utf-8")
+    altes_ziel = engine.config.get("target")
+    alter_mount = engine.config.get("expected_mount", "")
+    engine.config.update({"target": "", "expected_mount": ""})
+    try:
+        wizard = SetupWizard(app, engine, on_finished=lambda: None)
+        wizard.present()
+        _pump()
+        wizard.ziel.edit_target.set_text(str(ziel))
+        _pump()
+        gemeldet = []
+        original = wizard._status_setzen
+
+        def aufzeichnen(lauf, text):
+            gemeldet.append(text)
+            return original(lauf, text)
+
+        wizard._status_setzen = aufzeichnen
+        wizard.knopf_weiter1.emit("clicked")
+        # Prüfung und Suche laufen in Hintergrund-Threads – abwarten,
+        # bis die Bestandskarte erscheint (großzügig bemessen).
+        for _ in range(200):
+            _pump(100)
+            if wizard._bestand_karte is not None:
+                break
+        assert wizard._bestand_karte is not None
+        # Während der Suche stand eine Zahl in der Statuszeile.
+        assert any("Datei" in t and any(z.isdigit() for z in t)
+                   for t in gemeldet)
+        # Noch ist nichts in der Konfiguration angekommen:
+        assert engine.config.get("target") == ""
+        # Entscheidung „Fortführen" – weiterhin nur vorgemerkt.
+        wizard._bestand_knoepfe[1].emit("clicked")
+        _pump(600)
+        assert engine.config.get("target") == ""
+        assert not engine.config.get("adopt_existing_on_start")
+        assert wizard.einrichtung._fortfuehren is True
+        wizard.destroy()
+    finally:
+        engine.config.update(
+            {"target": altes_ziel, "expected_mount": alter_mount})
+
+
+def test_wizard_abbrechen_auf_allen_seiten(gui_app, monkeypatch):
+    """1.0.6: Jede Seite hat „Abbrechen" (unauffällig); der Klick ruft
+    einrichtung.abbrechen() und beendet Crosswalk ganz (app.quit) –
+    ohne Rückfrage. Nach abgeschlossenem „Zurückholen" kommt erst der
+    Dialog; „Weiter einrichten" lässt alles offen, „Beenden" beendet."""
+    from crosswalk.gui import compat
+    from crosswalk.gui.wizard import SetupWizard
+
+    app, engine = gui_app
+    app.do_activate()
+    _pump()
+    wizard = SetupWizard(app, engine, on_finished=lambda: None)
+    wizard.present()
+    _pump()
+    # Drei Seiten → drei Abbrechen-Knöpfe, keiner hervorgehoben.
+    assert len(wizard._abbruch_knoepfe) == 3
+    for knopf in wizard._abbruch_knoepfe:
+        assert knopf.get_label() == "Abbrechen"
+        assert "suggested-action" not in knopf.get_css_classes()
+    beendet = []
+    abgebrochen = []
+    dialoge = []
+    monkeypatch.setattr(wizard.app_, "quit", lambda: beendet.append(1))
+    original = wizard.einrichtung.abbrechen
+    wizard.einrichtung.abbrechen = (
+        lambda: (abgebrochen.append(1), original())[1])
+    monkeypatch.setattr(
+        compat, "show_alert", lambda *a, **kw: dialoge.append((a, kw)))
+    wizard._abbruch_knoepfe[0].emit("clicked")
+    _pump()
+    assert abgebrochen == [1]
+    assert beendet == [1]
+    assert dialoge == []
+    wizard.destroy()
+
+    # Nach „Zurückholen": erst der Dialog.
+    wizard2 = SetupWizard(app, engine, on_finished=lambda: None)
+    wizard2.present()
+    _pump()
+    wizard2._zurueckgeholt = True
+    monkeypatch.setattr(wizard2.app_, "quit", lambda: beendet.append(2))
+    aufrufe = []
+
+    def dialog_weiter(*args, **_kw):
+        aufrufe.append(args)
+        args[4]("weiter")  # „Weiter einrichten" – Abbruch des Dialogs
+
+    monkeypatch.setattr(compat, "show_alert", dialog_weiter)
+    wizard2._abbruch_knoepfe[1].emit("clicked")
+    _pump()
+    assert len(aufrufe) == 1
+    assert aufrufe[0][1] == "Einrichtung abbrechen?"
+    assert ("zurückgeholten Dateien bleiben auf diesem Rechner"
+            in aufrufe[0][2])
+    assert [b[1] for b in aufrufe[0][3]] == ["Weiter einrichten", "Beenden"]
+    assert beendet == [1]  # nichts beendet, Assistent bleibt
+    # Dieselbe Rückfrage, diesmal „Beenden" gewählt:
+    def dialog_beenden(*args, **_kw):
+        args[4]("beenden")
+
+    monkeypatch.setattr(compat, "show_alert", dialog_beenden)
+    wizard2._abbruch_knoepfe[1].emit("clicked")
+    _pump()
+    assert beendet == [1, 2]
+    wizard2.destroy()
 
 
 def test_restore_wizard_flow(gui_app):

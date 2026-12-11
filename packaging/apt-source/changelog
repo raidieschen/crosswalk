@@ -1,0 +1,7 @@
+crosswalk-apt-source (1.0-1) stable; urgency=medium
+
+  * First release: installs the Crosswalk repository entry and the
+    public signing key, so the software store can offer, update and
+    remove Crosswalk.
+
+ -- Stefan Fehr <4680256+raidieschen@users.noreply.github.com>  Fri, 11 Dec 2026 12:00:00 +0100

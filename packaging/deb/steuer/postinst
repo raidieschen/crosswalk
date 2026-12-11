@@ -1,0 +1,16 @@
+#!/bin/sh
+# postinst des Debian-Pakets crosswalk.
+# Grundsatz: Paketskripte fassen keine Benutzerordner an und beenden
+# keine laufenden Programme.
+set -e
+
+case "$1" in
+    configure)
+        # Systemgrenze aus /usr/lib/sysctl.d/60-crosswalk-inotify.conf
+        # laden. Fehler (z. B. Container ohne sysctl) sind kein
+        # Installationshindernis – die App fragt dann wie bisher nach.
+        sysctl --system >/dev/null 2>&1 || true
+        ;;
+esac
+
+exit 0

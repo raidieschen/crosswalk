@@ -1,0 +1,106 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+..........................sss..................FssFFFF.................. [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+........................................................................ [ 70%]
+........................................................................ [ 81%]
+........................................................................ [ 91%]
+..............................................................           [100%]
+=================================== FAILURES ===================================
+____________________ test_apt_source_ausnahme_nur_fuer_itp _____________________
+
+quelle_inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/quelle-inhalt1')
+
+    def test_apt_source_ausnahme_nur_fuer_itp(quelle_inhalt):
+        """Genau eine begründete Ausnahme: das ITP-Verfahren des
+        Debian-Archivs (``Closes:`` im ersten Eintrag) gilt hier nicht."""
+        p = quelle_inhalt / OVERRIDE
+>       assert p.is_file(), f"{OVERRIDE} fehlt im Paket"
+E       AssertionError: usr/share/lintian/overrides/crosswalk-apt-source fehlt im Paket
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-kimi/pytest-0/quelle-inhalt1/usr/share/lintian/overrides/crosswalk-apt-source').is_file
+
+acceptance/test_abnahme_paketquelle_nachtrag.py:45: AssertionError
+____ test_handbuch_nennt_paketquelle[en-usr/share/man/man1/crosswalk.1.gz] _____
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt2'), sprache = 'en'
+rel = 'usr/share/man/man1/crosswalk.1.gz'
+
+    @pytest.mark.parametrize("sprache,rel", [("en", MAN_EN), ("de", MAN_DE)])
+    def test_handbuch_nennt_paketquelle(inhalt, sprache, rel):
+        roff = _entpackt(inhalt, rel)
+        text = _klartext(roff)
+        dateien = _klartext(_abschnitte(roff).get(DATEIEN[sprache], ""))
+>       assert "/etc/apt/sources.list.d/crosswalk.sources" in dateien, (
+            f"{sprache}: Quell-Eintrag fehlt unter {DATEIEN[sprache]}")
+E       AssertionError: en: Quell-Eintrag fehlt unter FILES
+E       assert '/etc/apt/sources.list.d/crosswalk.sources' in '~/.config/crosswalk/config.json\nYour settings: source folder, backup folder and the selection of what\nis included.\...er this\none.\n<backup folder>/.crosswalk/\nInside your backup folder: older versions of files and the recycle\nbin.\n'
+
+acceptance/test_abnahme_paketquelle_nachtrag.py:75: AssertionError
+___ test_handbuch_nennt_paketquelle[de-usr/share/man/de/man1/crosswalk.1.gz] ___
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt2'), sprache = 'de'
+rel = 'usr/share/man/de/man1/crosswalk.1.gz'
+
+    @pytest.mark.parametrize("sprache,rel", [("en", MAN_EN), ("de", MAN_DE)])
+    def test_handbuch_nennt_paketquelle(inhalt, sprache, rel):
+        roff = _entpackt(inhalt, rel)
+        text = _klartext(roff)
+        dateien = _klartext(_abschnitte(roff).get(DATEIEN[sprache], ""))
+>       assert "/etc/apt/sources.list.d/crosswalk.sources" in dateien, (
+            f"{sprache}: Quell-Eintrag fehlt unter {DATEIEN[sprache]}")
+E       AssertionError: de: Quell-Eintrag fehlt unter DATEIEN
+E       assert '/etc/apt/sources.list.d/crosswalk.sources' in '~/.config/crosswalk/config.json\nDeine Einstellungen: Quelle, Sicherungsordner und die Auswahl.\n~/.local/share/cross...hat\nVorrang.\n<Sicherungsordner>/.crosswalk/\nIm Sicherungsordner: ältere Fassungen der Dateien und der Papierkorb.\n'
+
+acceptance/test_abnahme_paketquelle_nachtrag.py:75: AssertionError
+__ test_handbuch_nennt_neustart[en-usr/share/man/man1/crosswalk.1.gz-restart] __
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt2'), sprache = 'en'
+rel = 'usr/share/man/man1/crosswalk.1.gz', muster = 'restart'
+
+    @pytest.mark.parametrize("sprache,rel,muster", [
+        ("en", MAN_EN, r"restart"),
+        ("de", MAN_DE, r"startet[^.]*\bneu\b|\bneu ?start"),
+    ])
+    def test_handbuch_nennt_neustart(inhalt, sprache, rel, muster):
+        text = _klartext(_entpackt(inhalt, rel))
+>       assert re.search(muster, text, re.IGNORECASE), (
+            f"{sprache}: Selbst-Neustart nach einem Update nicht beschrieben")
+E       AssertionError: en: Selbst-Neustart nach einem Update nicht beschrieben
+E       assert None
+E        +  where None = <function search at 0x7f716c9f0f40>('restart', '\nCROSSWALK 1 "2026-12-11" "Crosswalk 1.0.7" "General Commands Manual"\nNAME\ncrosswalk - real-time backup of your ho...tl.d (5)\nProject page: https://crosswalk.f43.de\nAUTHOR\nStefan Fehr <4680256+raidieschen@users.noreply.github.com>\n', re.IGNORECASE)
+E        +    where <function search at 0x7f716c9f0f40> = re.search
+E        +    and   re.IGNORECASE = re.IGNORECASE
+
+acceptance/test_abnahme_paketquelle_nachtrag.py:89: AssertionError
+_ test_handbuch_nennt_neustart[de-usr/share/man/de/man1/crosswalk.1.gz-startet[^.]*\\bneu\\b|\\bneu ?start] _
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt2'), sprache = 'de'
+rel = 'usr/share/man/de/man1/crosswalk.1.gz'
+muster = 'startet[^.]*\\bneu\\b|\\bneu ?start'
+
+    @pytest.mark.parametrize("sprache,rel,muster", [
+        ("en", MAN_EN, r"restart"),
+        ("de", MAN_DE, r"startet[^.]*\bneu\b|\bneu ?start"),
+    ])
+    def test_handbuch_nennt_neustart(inhalt, sprache, rel, muster):
+        text = _klartext(_entpackt(inhalt, rel))
+>       assert re.search(muster, text, re.IGNORECASE), (
+            f"{sprache}: Selbst-Neustart nach einem Update nicht beschrieben")
+E       AssertionError: de: Selbst-Neustart nach einem Update nicht beschrieben
+E       assert None
+E        +  where None = <function search at 0x7f716c9f0f40>('startet[^.]*\\bneu\\b|\\bneu ?start', '\nCROSSWALK 1 "2026-12-11" "Crosswalk 1.0.7" "Crosswalk Handbuch"\nBEZEICHNUNG\ncrosswalk - sichert deinen persönlich...ctl.d (5)\nProjektseite: https://crosswalk.f43.de\nAUTOR\nStefan Fehr <4680256+raidieschen@users.noreply.github.com>\n', re.IGNORECASE)
+E        +    where <function search at 0x7f716c9f0f40> = re.search
+E        +    and   re.IGNORECASE = re.IGNORECASE
+
+acceptance/test_abnahme_paketquelle_nachtrag.py:89: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_paketquelle_nachtrag.py::test_apt_source_ausnahme_nur_fuer_itp
+FAILED acceptance/test_abnahme_paketquelle_nachtrag.py::test_handbuch_nennt_paketquelle[en-usr/share/man/man1/crosswalk.1.gz]
+FAILED acceptance/test_abnahme_paketquelle_nachtrag.py::test_handbuch_nennt_paketquelle[de-usr/share/man/de/man1/crosswalk.1.gz]
+FAILED acceptance/test_abnahme_paketquelle_nachtrag.py::test_handbuch_nennt_neustart[en-usr/share/man/man1/crosswalk.1.gz-restart]
+FAILED acceptance/test_abnahme_paketquelle_nachtrag.py::test_handbuch_nennt_neustart[de-usr/share/man/de/man1/crosswalk.1.gz-startet[^.]*\\bneu\\b|\\bneu ?start]
+5 failed, 700 passed, 7 skipped in 689.76s (0:11:29)

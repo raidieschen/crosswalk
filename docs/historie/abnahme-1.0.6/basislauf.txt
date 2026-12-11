@@ -1,0 +1,244 @@
+FFFFFFFF.FFFF........................................................... [ 10%]
+...........................................................F............ [ 21%]
+........................................................................ [ 31%]
+................sss..................................................... [ 42%]
+........................................................................ [ 53%]
+........................................................................ [ 63%]
+........................................................................ [ 74%]
+........................................................................ [ 85%]
+........................................................................ [ 95%]
+............................                                             [100%]
+=================================== FAILURES ===================================
+_______________________ test_abbrechen_speichert_nichts ________________________
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abbrechen_speichert_nicht0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abbrechen_speichert_nicht0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abbrechen_speichert_nicht0/ziel'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0b868acc50>
+
+    def test_abbrechen_speichert_nichts(heim, monkeypatch):
+        tmp, home, ziel = heim
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_abbruch.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        from crosswalk import einrichtung
+        if not hasattr(einrichtung.Einrichtung, "abbrechen"):
+>           pytest.fail("Einrichtung.abbrechen fehlt")
+E           Failed: Einrichtung.abbrechen fehlt
+
+acceptance/test_abnahme_abbruch.py:91: Failed
+_______________________ test_abbrechen_nach_zurueckholen _______________________
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abbrechen_nach_zurueckhol0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abbrechen_nach_zurueckhol0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abbrechen_nach_zurueckhol0/ziel'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0b8651cce0>
+
+    def test_abbrechen_nach_zurueckholen(heim, monkeypatch):
+        tmp, home, ziel = heim
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_abbruch.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        from crosswalk import einrichtung
+        if not hasattr(einrichtung.Einrichtung, "abbrechen"):
+>           pytest.fail("Einrichtung.abbrechen fehlt")
+E           Failed: Einrichtung.abbrechen fehlt
+
+acceptance/test_abnahme_abbruch.py:91: Failed
+_____________________ test_abbruch_mit_laufender_sicherung _____________________
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abbruch_mit_laufender_sic0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abbruch_mit_laufender_sic0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abbruch_mit_laufender_sic0/ziel'))
+
+    def test_abbruch_mit_laufender_sicherung(heim):
+        """Zwischen Abbruch und Programmende wird nichts gesichert, danach
+        steht nichts in der Konfigurationsdatei."""
+        tmp, home, ziel = heim
+        (ziel / "Dokumente").mkdir()
+        (ziel / "Dokumente" / "brief.txt").write_text("alt-gut")
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_abbruch.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        from crosswalk import einrichtung
+        if not hasattr(einrichtung.Einrichtung, "abbrechen"):
+>           pytest.fail("Einrichtung.abbrechen fehlt")
+E           Failed: Einrichtung.abbrechen fehlt
+
+acceptance/test_abnahme_abbruch.py:91: Failed
+_______________________ test_abbrechen_auf_allen_seiten ________________________
+
+    def test_abbrechen_auf_allen_seiten():
+        """Alle drei Seiten entstehen über _seite – dort sitzt der Knopf."""
+        text = _text(WIZARD)
+        assert text.count("self._seite(") >= 3, "Nicht alle Seiten über _seite gebaut"
+        rumpf = _methode(text, "_seite")
+>       assert '_("Abbrechen")' in rumpf, "Knopf „Abbrechen“ fehlt im Seitenrumpf"
+E       AssertionError: Knopf „Abbrechen“ fehlt im Seitenrumpf
+E       assert '_("Abbrechen")' in 'def _seite(self, schritt: int, titel: str, untertitel: str,\n               knopf_text: str):\n        """Eine Naviga...rmat(schritt=schritt),\n            aussen,\n            mit_zurueck=schritt > 1)\n        return seite, inhalt, knopf'
+
+acceptance/test_abnahme_abbruch.py:175: AssertionError
+____________________________ test_escape_bricht_ab _____________________________
+
+    def test_escape_bricht_ab():
+        text = _text(WIZARD)
+>       assert "Escape" in text, "Escape-Taste nicht belegt"
+E       AssertionError: Escape-Taste nicht belegt
+E       assert 'Escape' in '# SPDX-License-Identifier: GPL-3.0-or-later\n# SPDX-FileCopyrightText: 2026 Stefan Fehr\n"""Einrichtungs-Assistent (e...self._presets_on))\n        self.close()\n        if self._on_finished is not None:\n            self._on_finished()\n'
+
+acceptance/test_abnahme_abbruch.py:181: AssertionError
+___________________ test_abbrechen_beendet_ohne_zu_speichern ___________________
+
+    def test_abbrechen_beendet_ohne_zu_speichern():
+        text = _text(WIZARD)
+>       _methode(text, "_abbrechen")
+
+acceptance/test_abnahme_abbruch.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '# SPDX-License-Identifier: GPL-3.0-or-later\n# SPDX-FileCopyrightText: 2026 Stefan Fehr\n"""Einrichtungs-Assistent (e...self._presets_on))\n        self.close()\n        if self._on_finished is not None:\n            self._on_finished()\n'
+name = '_abbrechen'
+
+    def _methode(text: str, name: str) -> str:
+        for knoten in ast.walk(ast.parse(text)):
+            if isinstance(knoten, ast.FunctionDef) and knoten.name == name:
+                return ast.get_source_segment(text, knoten) or ""
+>       pytest.fail(f"wizard.py: Methode {name} fehlt")
+E       Failed: wizard.py: Methode _abbrechen fehlt
+
+acceptance/test_abnahme_abbruch.py:167: Failed
+___________________ test_hinweis_netzlaufwerk_im_assistenten ___________________
+
+    def test_hinweis_netzlaufwerk_im_assistenten():
+        text = _text(PAGES)
+>       assert HINWEIS_ASSISTENT in text, (
+            "Im Assistenten gilt „Fertig“, nicht „Speichern“/„Erweitert“")
+E       AssertionError: Im Assistenten gilt „Fertig“, nicht „Speichern“/„Erweitert“
+E       assert 'ermittelt Crosswalk bei „Fertig“ selbst' in '# SPDX-License-Identifier: GPL-3.0-or-later\n# SPDX-FileCopyrightText: 2026 Stefan Fehr\n"""Die fünf Seiten des Cross...ow_.show_toast(_("Noch keine Logdatei vorhanden."))\n            return\n        open_path_async(self.window_, path)\n'
+
+acceptance/test_abnahme_abbruch.py:196: AssertionError
+_______________________ test_versionsnummer_ist_die_neue _______________________
+
+    def test_versionsnummer_ist_die_neue():
+>       assert crosswalk.__version__ == VERSION, (
+            f"__version__ ist {crosswalk.__version__}, erwartet {VERSION}")
+E       AssertionError: __version__ ist 1.0.5, erwartet 1.0.6
+E       assert '1.0.5' == '1.0.6'
+E         
+E         - 1.0.6
+E         ?     ^
+E         + 1.0.5
+E         ?     ^
+
+acceptance/test_abnahme_basis.py:40: AssertionError
+______________________ test_version_aus_der_kommandozeile ______________________
+
+    def test_version_aus_der_kommandozeile():
+        import subprocess
+        import sys
+        aus = subprocess.run(
+            [sys.executable, "-m", "crosswalk", "--version"],
+            cwd=WURZEL, capture_output=True, text=True, timeout=60,
+        )
+>       assert aus.stdout.strip() == f"Crosswalk {VERSION}", (
+            f"--version liefert „{aus.stdout.strip() or aus.stderr.strip()}“")
+E       AssertionError: --version liefert „Crosswalk 1.0.5“
+E       assert 'Crosswalk 1.0.5' == 'Crosswalk 1.0.6'
+E         
+E         - Crosswalk 1.0.6
+E         ?               ^
+E         + Crosswalk 1.0.5
+E         ?               ^
+
+acceptance/test_abnahme_basis.py:56: AssertionError
+________________________ test_changelog_ist_fortlaufend ________________________
+
+    def test_changelog_ist_fortlaufend():
+        """Jede Version genau einmal, neueste oben, streng absteigend –
+        und der Vorgänger steht direkt darunter (keine Lieferung ohne
+        eigenen Eintrag, keine Lücke, keine Nummer doppelt)."""
+        text = _text("CHANGELOG.md")
+        nummern = re.findall(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+        assert len(nummern) == len(set(nummern)), (
+            f"Versionsnummer mehrfach im CHANGELOG: {nummern}")
+        assert nummern == sorted(nummern, key=_v, reverse=True), (
+            f"CHANGELOG nicht absteigend sortiert: {nummern}")
+>       assert nummern[:2] == [VERSION, VORGAENGER], (
+            f"Erwartet {VERSION}, darunter {VORGAENGER} – vorhanden: {nummern[:2]}")
+E       AssertionError: Erwartet 1.0.6, darunter 1.0.5 – vorhanden: ['1.0.5', '1.0.4']
+E       assert ['1.0.5', '1.0.4'] == ['1.0.6', '1.0.5']
+E         
+E         At index 0 diff: '1.0.5' != '1.0.6'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:70: AssertionError
+______________________ test_abnahmeprotokoll_zur_version _______________________
+
+    def test_abnahmeprotokoll_zur_version():
+        docs = WURZEL / "docs"
+        aktuell = sorted(p.name for p in docs.glob("ABNAHMEPROTOKOLL-*.md"))
+>       assert aktuell == [f"ABNAHMEPROTOKOLL-{VERSION}.md"], (
+            f"In docs/ gehört genau das Protokoll zu {VERSION}, "
+            f"ältere nach docs/historie/ – vorhanden: {aktuell}")
+E       AssertionError: In docs/ gehört genau das Protokoll zu 1.0.6, ältere nach docs/historie/ – vorhanden: ['ABNAHMEPROTOKOLL-1.0.5.md']
+E       assert ['ABNAHMEPROTOKOLL-1.0.5.md'] == ['ABNAHMEPROTOKOLL-1.0.6.md']
+E         
+E         At index 0 diff: 'ABNAHMEPROTOKOLL-1.0.5.md' != 'ABNAHMEPROTOKOLL-1.0.6.md'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:77: AssertionError
+_________________ test_changelog_beginnt_mit_der_basisversion __________________
+
+    def test_changelog_beginnt_mit_der_basisversion():
+        text = _text("CHANGELOG.md")
+        erste = re.search(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+>       assert erste and erste.group(1) == VERSION, "Oberster CHANGELOG-Eintrag ist nicht " + VERSION
+E       AssertionError: Oberster CHANGELOG-Eintrag ist nicht 1.0.6
+E       assert (<re.Match object; span=(546, 554), match='## 1.0.5'> and '1.0.5' == '1.0.6'
+E         
+E         - 1.0.6
+E         ?     ^
+E         + 1.0.5
+E         ?     ^)
+
+acceptance/test_abnahme_basis.py:89: AssertionError
+____________ test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta _____________
+
+    def test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta():
+        # 1.0.1: Der Stand folgt der jeweiligen Version (test_abnahme_basis).
+        from test_abnahme_basis import VERSION
+        text = _text("README.md")
+        m = re.search(r"Aktueller Stand:\s*\*\*([^*]+)\*\*", text)
+        assert m, "README: Zeile „Aktueller Stand: **…**“ fehlt"
+>       assert m.group(1).strip() == VERSION, (
+            f"README: aktueller Stand ist „{m.group(1)}“, erwartet „{VERSION}“")
+E       AssertionError: README: aktueller Stand ist „1.0.5“, erwartet „1.0.6“
+E       assert '1.0.5' == '1.0.6'
+E         
+E         - 1.0.6
+E         ?     ^
+E         + 1.0.5
+E         ?     ^
+
+acceptance/test_abnahme_freigabe.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_abbruch.py::test_abbrechen_speichert_nichts - ...
+FAILED acceptance/test_abnahme_abbruch.py::test_abbrechen_nach_zurueckholen
+FAILED acceptance/test_abnahme_abbruch.py::test_abbruch_mit_laufender_sicherung
+FAILED acceptance/test_abnahme_abbruch.py::test_abbrechen_auf_allen_seiten - ...
+FAILED acceptance/test_abnahme_abbruch.py::test_escape_bricht_ab - AssertionE...
+FAILED acceptance/test_abnahme_abbruch.py::test_abbrechen_beendet_ohne_zu_speichern
+FAILED acceptance/test_abnahme_abbruch.py::test_hinweis_netzlaufwerk_im_assistenten
+FAILED acceptance/test_abnahme_basis.py::test_versionsnummer_ist_die_neue - A...
+FAILED acceptance/test_abnahme_basis.py::test_version_aus_der_kommandozeile
+FAILED acceptance/test_abnahme_basis.py::test_changelog_ist_fortlaufend - Ass...
+FAILED acceptance/test_abnahme_basis.py::test_abnahmeprotokoll_zur_version - ...
+FAILED acceptance/test_abnahme_basis.py::test_changelog_beginnt_mit_der_basisversion
+FAILED acceptance/test_abnahme_freigabe.py::test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta
+13 failed, 660 passed, 5 skipped in 681.63s (0:11:21)

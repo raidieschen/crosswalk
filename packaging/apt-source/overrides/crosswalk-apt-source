@@ -1,0 +1,2 @@
+# Das ITP-Verfahren (Closes: im ersten Eintrag) gilt nur für Pakete im Debian-Archiv.
+crosswalk-apt-source: initial-upload-closes-no-bugs [usr/share/doc/crosswalk-apt-source/changelog.Debian.gz:1]

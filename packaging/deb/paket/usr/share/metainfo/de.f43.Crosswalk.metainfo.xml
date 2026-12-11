@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.f43.Crosswalk</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Crosswalk</name>
+  <summary>Real-time backup of your home folder to a NAS</summary>
+  <summary xml:lang="de">Sicherung deines persönlichen Ordners auf das Netzlaufwerk in Echtzeit</summary>
+  <description>
+    <p>
+      Crosswalk watches your home folder and copies new and changed files
+      to your network storage (NAS) right away. Older versions of files
+      and a recycle bin protect you against mistakes. Made for families
+      with a Synology NAS: set up once, then it runs quietly in the
+      background.
+    </p>
+    <p xml:lang="de">
+      Crosswalk beobachtet deinen persönlichen Ordner und legt neue und
+      geänderte Dateien sofort auf dem Netzlaufwerk (NAS) ab. Ältere
+      Stände und ein Papierkorb schützen vor Missgeschicken. Gemacht für
+      Familien mit einem Synology-NAS: einmal einrichten, danach läuft es
+      leise im Hintergrund.
+    </p>
+  </description>
+  <launchable type="desktop-id">de.f43.Crosswalk.desktop</launchable>
+  <url type="homepage">https://crosswalk.f43.de</url>
+  <developer>
+    <name>Stefan Fehr</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.7" date="2026-12-11"/>
+    <release version="1.0.6" date="2026-12-11"/>
+    <release version="1.0.5" date="2026-12-10"/>
+    <release version="1.0.4" date="2026-12-01"/>
+  </releases>
+</component>

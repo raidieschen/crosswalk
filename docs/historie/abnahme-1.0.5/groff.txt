@@ -1,0 +1,27 @@
+groff – Stellungnahme 1.0.5
+===========================
+
+groff ist in dieser Entwicklungsumgebung weder vorhanden noch
+installierbar (kein root, kein Netz); die beiden Abnahmetests
+`test_handbuchseite_rendert_ohne_warnung[en|de]` ueberspringen hier.
+
+Ersatzpruefungen hier (alle gruen):
+
+- Aufbau gegen die Makro-Konvention geprueft: genau eine
+  `.TH`-Zeile mit Datum und „Crosswalk 1.0.5", saemtliche
+  Pflichtabschnitte als `.SH` in der verlangten Sprache
+  (Abnahmetests `test_handbuchseite_th_zeile`,
+  `test_handbuchseite_pflichtabschnitte`).
+- Saemtliche Programmoptionen aus `__main__.py` (plus `--help`) als
+  `.TP`-Eintraege (Abnahmetest `test_handbuchseite_optionen`).
+- Beschreibung mit mindestens 60 Woertern, FILES-Abschnitt mit den
+  fuenf Pflichtdateien (Abnahmetests
+  `test_handbuchseite_vernuenftiger_text`,
+  `test_handbuchseite_dateien`).
+- Kein „sync"-Teilwort, keine privaten Pfade/Namen
+  (Abnahmetests `test_handbuchseiten_ohne_sync`,
+  `test_handbuchseiten_ohne_private_angaben`).
+- gzip-Header der Paketdateien ohne Namens-Flag, MTIME genullt
+  (Abnahmetest `test_handbuchseiten_gzip_header`).
+
+Der groff-Lauf ist beim Praxisnachweis nachzuholen.

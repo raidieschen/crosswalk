@@ -1,0 +1,36 @@
+Bildschirmfotos des Einrichtungs-Assistenten (1.0.6)
+=====================================================
+
+Aufgenommen unter Xvfb (1440x900) mit laufendem Sitzungsbus, Sprache
+Deutsch, echte App + echter Assistent. Aufnahme des Bildschirminhalts
+mit ImageMagick `import -window root`.
+
+Dateien:
+
+1. assistent-seite1-abbrechen.png
+   Seite 1 („Schritt 1 von 3"): „Abbrechen" unten links gegenueber
+   „Weiter" unten rechts, unaufgefaellt (kein suggested-action).
+
+2. assistent-seite2-abbrechen.png
+   Seite 2 („Deine Ordner"): „Abbrechen" unten links; oben links der
+   Zurueck-Pfeil.
+
+3. assistent-seite3-abbrechen.png
+   Seite 3 („Programmdaten"): „Abbrechen" unten links gegenueber
+   „Fertig" unten rechts.
+
+4. assistent-abbrechen-dialog.png
+   Rueckfrage nach abgeschlossenem „Zurueckholen": Ueberschrift
+   „Einrichtung abbrechen?", Text „Die zurueckgeholten Dateien bleiben
+   auf diesem Rechner. Eingerichtet wird nichts; beim naechsten Start
+   fragt Crosswalk erneut.", Knoepfe „Weiter einrichten" und
+   „Beenden" (destruktiv, rot).
+
+Hinweis zur Platzierung des Dialogs auf Bild 4: Die Aufnahmeumgebung
+traegt libadwaita 1.2.2; dort nutzt `compat.show_alert` den
+MessageDialog-Fallback, der sich als eigenes Fenster oben links
+zeigt (wie alle bisherigen Hinweisdialoge in dieser Umgebung). Auf
+dem Zielsystem (Ubuntu 24.04, libadwaita 1.5) rendert derselbe
+Aufruf als Adw.AlertDialog zentriert ueber dem Assistenten. Das ist
+ein Umgebungsmerkmal, kein neues Verhalten von 1.0.6 – siehe
+Abnahmeprotokoll §5.

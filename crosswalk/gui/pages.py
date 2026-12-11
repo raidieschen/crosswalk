@@ -154,12 +154,14 @@ def open_path_async(window, path: Path, on_done=None,
 
 
 def find_doc(filename: str) -> Path | None:
-    """Sucht README.md/CHANGELOG.md – im Installations- und im Paketordner."""
+    """Sucht README.md/CHANGELOG.md – im Installations-, Quell- und
+    Paketordner (/usr/share/crosswalk, Debian-Paket ab 1.0.4)."""
     from ..config import DATA_DIR
 
     candidates = [
         DATA_DIR / filename,
         Path(__file__).resolve().parents[2] / filename,
+        Path("/usr/share/crosswalk") / filename,
     ]
     for candidate in candidates:
         if candidate.is_file():
@@ -898,6 +900,7 @@ class TargetSection:
         self._after_check = "test"
         self._on_saved = on_saved
         self._on_check_fertig = None
+        self._on_pruef_fertig = None
         cfg = engine.config
 
         group = Adw.PreferencesGroup(
@@ -929,7 +932,17 @@ class TargetSection:
         # Prüfpunkt eingetragen (wird automatisch ermittelt).
         self.mount_warning = Adw.ActionRow(
             title=_("Netzlaufwerk-Prüfung fehlt"),
+            # 1.0.6: Im Assistenten (kompakt) gibt es weder „Speichern"
+            # noch „Erweitert" – dort gilt „Fertig"; auf der
+            # Einstellungen-Seite stimmt der bisherige Text.
             subtitle=(
+                _("Der Sicherungsordner liegt auf einem eingehängten "
+                "Laufwerk. Crosswalk prüft normalerweise, ob das "
+                "Netzlaufwerk wirklich verbunden ist. Die nötige Angabe "
+                "ermittelt Crosswalk bei „Fertig“ selbst; ändern lässt "
+                "sie sich später in den Einstellungen unter "
+                "„Erweitert“.")
+                if kompakt else
                 _("Der Sicherungsordner liegt auf einem eingehängten "
                 "Laufwerk. Crosswalk prüft normalerweise, ob das "
                 "Netzlaufwerk wirklich verbunden ist – dazu fehlt noch "
@@ -992,6 +1005,17 @@ class TargetSection:
         self._on_check_fertig = on_fertig
         self._start_check("save")
 
+    def pruefen(self, on_fertig) -> None:
+        """Prüf-Modus für den Assistenten (1.0.5): prüft wie bisher im
+        Hintergrund, schreibt aber nichts – kein Eintrag in der
+        Konfiguration, kein Neustart der Überwachung, kein ``on_saved``.
+
+        ``on_fertig(ok, ziel, ermittelter_mount)`` wird im GUI-Thread
+        gerufen; bei Problemen (``ok`` falsch) steht der Klartext wie
+        bisher in der Ergebniszeile."""
+        self._on_pruef_fertig = on_fertig
+        self._start_check("pruefen")
+
     def _update_mount_warning(self, *_args) -> None:
         target = self.edit_target.get_text().strip()
         mount = (self.engine.config.get("expected_mount") or "").strip()
@@ -1041,6 +1065,8 @@ class TargetSection:
             self.btn_save.set_sensitive(True)
         stamp = datetime.now().strftime("%H:%M:%S")
         fertig, self._on_check_fertig = self._on_check_fertig, None
+        pruef_fertig, self._on_pruef_fertig = self._on_pruef_fertig, None
+        ziel_text = self.edit_target.get_text().strip()
         if problems:
             self.test_result.set_label("❌ " + "\n❌ ".join(problems))
             self.test_result.add_css_class("error")
@@ -1052,6 +1078,8 @@ class TargetSection:
                     [(compat.RESPONSE_CANCEL, _("OK"), "")],
                     lambda _r: None,
                 )
+            if pruef_fertig is not None:
+                pruef_fertig(False, ziel_text, detected_mount)
             if fertig is not None:
                 fertig(False)
             return
@@ -1060,6 +1088,12 @@ class TargetSection:
             .format(zeit=stamp)
         )
         self.test_result.add_css_class("success")
+        if self._after_check == "pruefen":
+            # 1.0.5: Nur prüfen – der Assistent merkt das Ziel selbst
+            # vor; gespeichert wird erst mit „Fertig“.
+            if pruef_fertig is not None:
+                pruef_fertig(True, ziel_text, detected_mount)
+            return
         if self._after_check != "save":
             if fertig is not None:
                 fertig(True)

@@ -1,0 +1,93 @@
+.\" Manual page Crosswalk(1) – English (Debian-Pflichtseite).
+.TH CROSSWALK 1 "2026-12-11" "Crosswalk 1.0.7" "General Commands Manual"
+.SH NAME
+crosswalk \- real-time backup of your home folder to a NAS
+.SH SYNOPSIS
+.B crosswalk
+[\fB--show\fR|\fB--hidden\fR|\fB--verbose\fR|\fB--version\fR|\fB--help\fR]
+.SH DESCRIPTION
+Crosswalk watches your home folder and copies new and changed files to
+your backup folder on the network drive (NAS) right away. It is a
+backup tool: everything travels in one direction only, from this
+computer to the network drive. Older versions of files are kept for a
+configurable number of days, and deleted files move to a recycle bin
+on the backup folder, so mistakes can be undone from the
+\[lq]Restore\[rq] tab. Crosswalk runs quietly in the background and
+shows a small indicator in the panel. When you start it for the first
+time, a setup wizard asks where to store the backup and what to
+include; nothing is written and nothing is copied until you confirm
+with \[lq]Finish\[rq] at the end. Every wizard page offers
+\[lq]Cancel\[rq] (or the Escape key): Crosswalk then quits without
+setting anything up and asks again at the next start. The network
+share must be mounted in
+the file manager; while it is missing, Crosswalk waits patiently and
+catches up as soon as the share is back.
+.SH OPTIONS
+.TP
+.B --show
+Open the main window directly (used by the menu entry).
+.TP
+.B --hidden
+Start in the background with only the panel indicator. This is the
+default; the autostart entry launches Crosswalk this way.
+.TP
+.B --verbose
+Write more detailed messages to the log file (for troubleshooting).
+.TP
+.B --version
+Print the version number and exit.
+.TP
+.B -h, --help
+Print a short summary of the options and exit.
+.SH EXIT STATUS
+.B 0
+on success, non-zero on fatal errors (for example when the graphical
+environment is missing).
+.SH FILES
+.TP
+.I ~/.config/crosswalk/config.json
+Your settings: source folder, backup folder and the selection of what
+is included.
+.TP
+.I ~/.local/share/crosswalk/
+Program data: \fBcrosswalk.log\fR (the log book shown in the app),
+\fBstate.db\fR (internal lists) and \fBlast_start.log\fR (start-up
+errors of the package starter).
+.TP
+.I ~/.config/autostart/de.f43.Crosswalk.desktop
+The autostart entry, written when you enable it in the settings.
+.TP
+.I /usr/lib/sysctl.d/60-crosswalk-inotify.conf
+Recommended system limits for file watching, applied at boot. A file
+with the same name in \fI/etc/sysctl.d/\fR takes precedence over this
+one.
+.TP
+.I /etc/apt/sources.list.d/crosswalk.sources
+The Crosswalk package repository, including its public key
+(\fI/etc/apt/keyrings/crosswalk.asc\fR), set up by the package
+\fBcrosswalk\-apt\-source\fR. With the repository in place, the
+software store offers Crosswalk, delivers updates and can remove the
+package again.
+.TP
+.I <backup folder>/.crosswalk/
+Inside your backup folder: older versions of files and the recycle
+bin.
+.SH NOTES
+Removing the package (software store or \fBapt remove crosswalk\fR)
+removes program and menu entry only. Your settings and, above all,
+your backup folder with its older versions and the recycle bin are
+always kept.
+.PP
+The package repository stays in place when crosswalk is removed;
+\fBsudo apt purge crosswalk\-apt\-source\fR removes it together with
+the key.
+.PP
+Updates arrive with the normal system updates. Afterwards a running
+Crosswalk restarts itself within a minute \[em] but not while a
+wizard or a dialog is open; then right after it is closed.
+.SH SEE ALSO
+.BR sysctl.d (5)
+.PP
+Project page: https://crosswalk.f43.de
+.SH AUTHOR
+Stefan Fehr <4680256+raidieschen@users.noreply.github.com>

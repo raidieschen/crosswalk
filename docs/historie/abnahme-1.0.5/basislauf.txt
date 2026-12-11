@@ -1,0 +1,813 @@
+F.FFFF.F................................................................ [ 10%]
+...................................FFFFFFFFFFFFFFFFFF................... [ 21%]
+........................................................................ [ 32%]
+FFFFFFFFFsssF........................................................... [ 43%]
+........................................................................ [ 53%]
+........................................................................ [ 64%]
+........................................................................ [ 75%]
+........................................................................ [ 86%]
+........................................................................ [ 96%]
+.....................                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_versionsnummer_ist_die_neue _______________________
+
+    def test_versionsnummer_ist_die_neue():
+>       assert crosswalk.__version__ == VERSION, (
+            f"__version__ ist {crosswalk.__version__}, erwartet {VERSION}")
+E       AssertionError: __version__ ist 1.0.4, erwartet 1.0.5
+E       assert '1.0.4' == '1.0.5'
+E         
+E         - 1.0.5
+E         ?     ^
+E         + 1.0.4
+E         ?     ^
+
+acceptance/test_abnahme_basis.py:40: AssertionError
+______________________ test_version_aus_der_kommandozeile ______________________
+
+    def test_version_aus_der_kommandozeile():
+        import subprocess
+        import sys
+        aus = subprocess.run(
+            [sys.executable, "-m", "crosswalk", "--version"],
+            cwd=WURZEL, capture_output=True, text=True, timeout=60,
+        )
+>       assert aus.stdout.strip() == f"Crosswalk {VERSION}", (
+            f"--version liefert „{aus.stdout.strip() or aus.stderr.strip()}“")
+E       AssertionError: --version liefert „Crosswalk 1.0.4“
+E       assert 'Crosswalk 1.0.4' == 'Crosswalk 1.0.5'
+E         
+E         - Crosswalk 1.0.5
+E         ?               ^
+E         + Crosswalk 1.0.4
+E         ?               ^
+
+acceptance/test_abnahme_basis.py:56: AssertionError
+________________________ test_changelog_ist_fortlaufend ________________________
+
+    def test_changelog_ist_fortlaufend():
+        """Jede Version genau einmal, neueste oben, streng absteigend –
+        und der Vorgänger steht direkt darunter (keine Lieferung ohne
+        eigenen Eintrag, keine Lücke, keine Nummer doppelt)."""
+        text = _text("CHANGELOG.md")
+        nummern = re.findall(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+        assert len(nummern) == len(set(nummern)), (
+            f"Versionsnummer mehrfach im CHANGELOG: {nummern}")
+        assert nummern == sorted(nummern, key=_v, reverse=True), (
+            f"CHANGELOG nicht absteigend sortiert: {nummern}")
+>       assert nummern[:2] == [VERSION, VORGAENGER], (
+            f"Erwartet {VERSION}, darunter {VORGAENGER} – vorhanden: {nummern[:2]}")
+E       AssertionError: Erwartet 1.0.5, darunter 1.0.4 – vorhanden: ['1.0.4', '1.0.3']
+E       assert ['1.0.4', '1.0.3'] == ['1.0.5', '1.0.4']
+E         
+E         At index 0 diff: '1.0.4' != '1.0.5'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:70: AssertionError
+______________________ test_abnahmeprotokoll_zur_version _______________________
+
+    def test_abnahmeprotokoll_zur_version():
+        docs = WURZEL / "docs"
+        aktuell = sorted(p.name for p in docs.glob("ABNAHMEPROTOKOLL-*.md"))
+>       assert aktuell == [f"ABNAHMEPROTOKOLL-{VERSION}.md"], (
+            f"In docs/ gehört genau das Protokoll zu {VERSION}, "
+            f"ältere nach docs/historie/ – vorhanden: {aktuell}")
+E       AssertionError: In docs/ gehört genau das Protokoll zu 1.0.5, ältere nach docs/historie/ – vorhanden: ['ABNAHMEPROTOKOLL-1.0.4.md']
+E       assert ['ABNAHMEPROTOKOLL-1.0.4.md'] == ['ABNAHMEPROTOKOLL-1.0.5.md']
+E         
+E         At index 0 diff: 'ABNAHMEPROTOKOLL-1.0.4.md' != 'ABNAHMEPROTOKOLL-1.0.5.md'
+E         Use -v to get more diff
+
+acceptance/test_abnahme_basis.py:77: AssertionError
+_________________ test_changelog_beginnt_mit_der_basisversion __________________
+
+    def test_changelog_beginnt_mit_der_basisversion():
+        text = _text("CHANGELOG.md")
+        erste = re.search(r"^##\s*\[?(\d+\.\d+\.\d+)", text, re.MULTILINE)
+>       assert erste and erste.group(1) == VERSION, "Oberster CHANGELOG-Eintrag ist nicht " + VERSION
+E       AssertionError: Oberster CHANGELOG-Eintrag ist nicht 1.0.5
+E       assert (<re.Match object; span=(546, 554), match='## 1.0.4'> and '1.0.4' == '1.0.5'
+E         
+E         - 1.0.5
+E         ?     ^
+E         + 1.0.4
+E         ?     ^)
+
+acceptance/test_abnahme_basis.py:89: AssertionError
+___________________ test_anwender_dokumentation_ist_aktuell ____________________
+
+    def test_anwender_dokumentation_ist_aktuell():
+        dateien = ["README.md", "docs/KONFIGURATION.md", "docs/ARCHITEKTUR.md"]
+        for rel in dateien:
+            text = _text(rel)
+>           assert VERSION in text or rel != "README.md", f"README nennt die Version {VERSION} nicht"
+E           AssertionError: README nennt die Version 1.0.5 nicht
+E           assert ('1.0.5' in '# Crosswalk\n\n**Deine Dateien aufs Netzlaufwerk – automatisch, mit älteren Ständen und Papierkorb.**\n\nCrosswalk is...**Stefan Fehr**, © 2026. Mit KI-Unterstützung entwickelt:\nUmsetzung Kimi (Moonshot AI), Prüfung Claude (Anthropic).\n' or 'README.md' != 'README.md')
+
+acceptance/test_abnahme_basis.py:104: AssertionError
+_____________________ test_modul_ist_ohne_gtk_importierbar _____________________
+
+    def test_modul_ist_ohne_gtk_importierbar():
+        code = ("import sys, crosswalk.einrichtung; "
+                "sys.exit(1 if any(m == 'gi' or m.startswith('gi.') "
+                "for m in sys.modules) else 0)")
+        erg = subprocess.run([sys.executable, "-c", code], cwd=WURZEL,
+                             capture_output=True, text=True)
+>       assert erg.returncode == 0, (
+            f"crosswalk.einrichtung lädt GTK/gi oder fehlt: {erg.stderr[-400:]}")
+E       AssertionError: crosswalk.einrichtung lädt GTK/gi oder fehlt: Traceback (most recent call last):
+E           File "<string>", line 1, in <module>
+E         ModuleNotFoundError: No module named 'crosswalk.einrichtung'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3', '-c', "import sys, crosswalk.einrichtung; sys.exit(1 if any(m == 'gi'...call last):\n  File "<string>", line 1, in <module>\nModuleNotFoundError: No module named \'crosswalk.einrichtung\'\n').returncode
+
+acceptance/test_abnahme_einrichtung.py:144: AssertionError
+_______________ test_bestand_zaehlt_dateien_groesse_und_juengste _______________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_bestand_zaehlt_dateien_gr0')
+
+    def test_bestand_zaehlt_dateien_groesse_und_juengste(tmp_path):
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+______________________ test_bestand_ohne_crosswalk_ordner ______________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_bestand_ohne_crosswalk_or0')
+
+    def test_bestand_ohne_crosswalk_ordner(tmp_path):
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+________________________ test_bestand_fehlender_ordner _________________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_bestand_fehlender_ordner0')
+
+    def test_bestand_fehlender_ordner(tmp_path):
+>       b = _einrichtung().bestand_zaehlen(tmp_path / "gibt-es-nicht")
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+_________________________ test_bestand_meldet_laufend __________________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_bestand_meldet_laufend0')
+
+    def test_bestand_meldet_laufend(tmp_path):
+        """Statt Minuten ohne Rückmeldung: laufende Zahl, nicht je Datei."""
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+______________________ test_bestand_laesst_sich_abbrechen ______________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_bestand_laesst_sich_abbre0')
+
+    def test_bestand_laesst_sich_abbrechen(tmp_path):
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+________________________ test_vormerken_aendert_nichts _________________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_vormerken_aendert_nichts0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_vormerken_aendert_nichts0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_vormerken_aendert_nichts0/ziel'))
+
+    def test_vormerken_aendert_nichts(heim):
+        tmp, home, ziel = heim
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+_________________ test_abschliessen_speichert_alles_auf_einmal _________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abschliessen_speichert_al0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abschliessen_speichert_al0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abschliessen_speichert_al0/ziel'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbadf5923c0>
+
+    def test_abschliessen_speichert_alles_auf_einmal(heim, monkeypatch):
+        tmp, home, ziel = heim
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+______________________ test_abschliessen_ohne_fortfuehren ______________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abschliessen_ohne_fortfue0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abschliessen_ohne_fortfue0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abschliessen_ohne_fortfue0/ziel'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbadf5929c0>
+
+    def test_abschliessen_ohne_fortfuehren(heim, monkeypatch):
+        tmp, home, ziel = heim
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+____________________ test_abschliessen_ohne_ziel_verweigert ____________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abschliessen_ohne_ziel_ve0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abschliessen_ohne_ziel_ve0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_abschliessen_ohne_ziel_ve0/ziel'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbadf591970>
+
+    def test_abschliessen_ohne_ziel_verweigert(heim, monkeypatch):
+        tmp, home, ziel = heim
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+________________ test_zurueckholen_haelt_an_und_schreibt_nichts ________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_zurueckholen_haelt_an_und0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_zurueckholen_haelt_an_und0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_zurueckholen_haelt_an_und0/ziel'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbadf5904d0>
+
+    def test_zurueckholen_haelt_an_und_schreibt_nichts(heim, monkeypatch):
+        tmp, home, ziel = heim
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:278: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+____________________ test_vor_fertig_wird_nichts_gesichert _____________________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_vor_fertig_wird_nichts_ge0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_vor_fertig_wird_nichts_ge0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_vor_fertig_wird_nichts_ge0/ziel'))
+
+    def test_vor_fertig_wird_nichts_gesichert(heim):
+        """Befund 1: Bis „Fertig“ bleibt das Ziel unberührt; danach gilt
+        die Auswahl aus Schritt 2 von Anfang an (abgeschalteter Ordner
+        kommt nie an)."""
+        tmp, home, ziel = heim
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+_____________ test_zurueckholen_ueberschreibt_die_sicherung_nicht ______________
+
+    def _einrichtung():
+        try:
+>           from crosswalk import einrichtung
+E           ImportError: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:70: ImportError
+
+During handling of the above exception, another exception occurred:
+
+heim = (PosixPath('/tmp/pytest-of-kimi/pytest-0/test_zurueckholen_ueberschreib0'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_zurueckholen_ueberschreib0/home'), PosixPath('/tmp/pytest-of-kimi/pytest-0/test_zurueckholen_ueberschreib0/ziel'))
+
+    def test_zurueckholen_ueberschreibt_die_sicherung_nicht(heim):
+        """Befund 1: Liegt eine Sicherung vor, legt Crosswalk vor dem
+        Zurückholen nichts vom neuen Rechner darüber (keine neue Fassung)."""
+        tmp, home, ziel = heim
+        (ziel / "Dokumente").mkdir()
+        (ziel / "Dokumente" / "brief.txt").write_text("alt-gut")
+>       e = _einrichtung()
+            ^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_einrichtung.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _einrichtung():
+        try:
+            from crosswalk import einrichtung
+        except ImportError as exc:  # pragma: no cover - Befund in 1.0.4
+>           pytest.fail(f"crosswalk/einrichtung.py fehlt: {exc}")
+E           Failed: crosswalk/einrichtung.py fehlt: cannot import name 'einrichtung' from 'crosswalk' (/tmp/base-104/crosswalk/__init__.py)
+
+acceptance/test_abnahme_einrichtung.py:72: Failed
+_____________________ test_assistent_schreibt_nicht_selbst _____________________
+
+    def test_assistent_schreibt_nicht_selbst():
+        """Gespeichert und gestartet wird nur über Einrichtung.abschliessen."""
+        text = _wizard()
+        verboten = {
+            "pruefen_speichern": "Schritt 1 speichert nicht mehr",
+            "reload_config": "Start nur über einrichtung.abschliessen",
+            ".save(": "Speichern nur über einrichtung.abschliessen",
+            "config.set(": "Konfiguration nur über einrichtung",
+            "config.update(": "Konfiguration nur über einrichtung",
+            "stat_set(": "setup_ts setzt einrichtung.abschliessen",
+        }
+        funde = [f"{k}: {v}" for k, v in verboten.items() if k in text]
+>       assert not funde, "wizard.py:\n" + "\n".join(funde)
+E       AssertionError: wizard.py:
+E         pruefen_speichern: Schritt 1 speichert nicht mehr
+E         reload_config: Start nur über einrichtung.abschliessen
+E         .save(: Speichern nur über einrichtung.abschliessen
+E         config.set(: Konfiguration nur über einrichtung
+E         stat_set(: setup_ts setzt einrichtung.abschliessen
+E       assert not ['pruefen_speichern: Schritt 1 speichert nicht mehr', 'reload_config: Start nur über einrichtung.abschliessen', '.save...abschliessen', 'config.set(: Konfiguration nur über einrichtung', 'stat_set(: setup_ts setzt einrichtung.abschliessen']
+
+acceptance/test_abnahme_einrichtung.py:377: AssertionError
+_______________________ test_assistent_nutzt_einrichtung _______________________
+
+    def test_assistent_nutzt_einrichtung():
+        text = _wizard()
+>       assert re.search(r"from \.\.einrichtung import|from crosswalk\.einrichtung import"
+                         r"|import crosswalk\.einrichtung", text), (
+            "wizard.py nutzt crosswalk.einrichtung nicht")
+E       AssertionError: wizard.py nutzt crosswalk.einrichtung nicht
+E       assert None
+E        +  where None = <function search at 0x7fbae0fc8f40>('from \\.\\.einrichtung import|from crosswalk\\.einrichtung import|import crosswalk\\.einrichtung', '# SPDX-License-Identifier: GPL-3.0-or-later\n# SPDX-FileCopyrightText: 2026 Stefan Fehr\n"""Einrichtungs-Assistent (e...ne.reload_config()\n        self.close()\n        if self._on_finished is not None:\n            self._on_finished()\n')
+E        +    where <function search at 0x7fbae0fc8f40> = re.search
+
+acceptance/test_abnahme_einrichtung.py:382: AssertionError
+________________ test_zurueckholen_haelt_vor_dem_assistenten_an ________________
+
+    def test_zurueckholen_haelt_vor_dem_assistenten_an():
+        rumpf = _methode(_wizard(), "_bestand_zurueckholen")
+        a = rumpf.find("zurueckholen_vorbereiten(")
+        b = rumpf.find("RestoreWizard(")
+>       assert a != -1 and b != -1 and a < b, (
+            "Erst Sicherung anhalten und Ziel bereitstellen, dann den "
+            "Wiederherstellungs-Assistenten öffnen")
+E       AssertionError: Erst Sicherung anhalten und Ziel bereitstellen, dann den Wiederherstellungs-Assistenten öffnen
+E       assert (-1 != -1)
+
+acceptance/test_abnahme_einrichtung.py:396: AssertionError
+_________________________ test_assistent_zeigt_status __________________________
+
+    def test_assistent_zeigt_status():
+        """Kein Eindruck von Stillstand: Suche und Abschluss sagen, was läuft."""
+        text = _wizard()
+>       assert re.search(r"Suche vorhandene Sicherung …[^\"]*\{anzahl\}", text), (
+            "Laufende Zahl bei der Suche („Suche vorhandene Sicherung … "
+            "({anzahl} Dateien)“) fehlt")
+E       AssertionError: Laufende Zahl bei der Suche („Suche vorhandene Sicherung … ({anzahl} Dateien)“) fehlt
+E       assert None
+E        +  where None = <function search at 0x7fbae0fc8f40>('Suche vorhandene Sicherung …[^\\"]*\\{anzahl\\}', '# SPDX-License-Identifier: GPL-3.0-or-later\n# SPDX-FileCopyrightText: 2026 Stefan Fehr\n"""Einrichtungs-Assistent (e...ne.reload_config()\n        self.close()\n        if self._on_finished is not None:\n            self._on_finished()\n')
+E        +    where <function search at 0x7fbae0fc8f40> = re.search
+
+acceptance/test_abnahme_einrichtung.py:404: AssertionError
+____________ test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta _____________
+
+    def test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta():
+        # 1.0.1: Der Stand folgt der jeweiligen Version (test_abnahme_basis).
+        from test_abnahme_basis import VERSION
+        text = _text("README.md")
+        m = re.search(r"Aktueller Stand:\s*\*\*([^*]+)\*\*", text)
+        assert m, "README: Zeile „Aktueller Stand: **…**“ fehlt"
+>       assert m.group(1).strip() == VERSION, (
+            f"README: aktueller Stand ist „{m.group(1)}“, erwartet „{VERSION}“")
+E       AssertionError: README: aktueller Stand ist „1.0.4“, erwartet „1.0.5“
+E       assert '1.0.4' == '1.0.5'
+E         
+E         - 1.0.5
+E         ?     ^
+E         + 1.0.4
+E         ?     ^
+
+acceptance/test_abnahme_freigabe.py:58: AssertionError
+_________________________ test_steuerfelder_einzeilig __________________________
+
+steuer = PosixPath('/tmp/pytest-of-kimi/pytest-0/steuerdaten1')
+
+    def test_steuerfelder_einzeilig(steuer):
+        """E: multiline-field Depends – nur Description darf Folgezeilen haben."""
+        feld = None
+        falsch = []
+        for zeile in (steuer / "control").read_text(encoding="utf-8").splitlines():
+            if zeile[:1] in (" ", "\t"):
+                if feld != "Description":
+                    falsch.append(feld)
+            else:
+                feld = zeile.split(":", 1)[0]
+>       assert not falsch, f"Mehrzeilige Felder: {sorted(set(falsch))}"
+E       AssertionError: Mehrzeilige Felder: ['Depends']
+E       assert not ['Depends']
+
+acceptance/test_abnahme_paketpflege.py:105: AssertionError
+________________________ test_debian_changelog_im_paket ________________________
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1')
+liste = [('drwxr-xr-x', 'root/root', ''), ('drwxr-xr-x', 'root/root', 'usr/'), ('drwxr-xr-x', 'root/root', 'usr/bin/'), ('-rwx... 'usr/bin/crosswalk'), ('drwxr-xr-x', 'root/root', 'usr/lib/'), ('drwxr-xr-x', 'root/root', 'usr/lib/crosswalk/'), ...]
+
+    def test_debian_changelog_im_paket(inhalt, liste):
+        pfade = {p for _, _, p in liste}
+>       assert CHANGELOG in pfade, f"{CHANGELOG} fehlt (lintian: no-changelog)"
+E       AssertionError: usr/share/doc/crosswalk/changelog.Debian.gz fehlt (lintian: no-changelog)
+E       assert 'usr/share/doc/crosswalk/changelog.Debian.gz' in {'', 'usr/', 'usr/bin/', 'usr/bin/crosswalk', 'usr/lib/', 'usr/lib/crosswalk/', ...}
+
+acceptance/test_abnahme_paketpflege.py:111: AssertionError
+_________________________ test_debian_changelog_format _________________________
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1')
+
+    def test_debian_changelog_format(inhalt):
+>       text = _entpackt(inhalt, CHANGELOG)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_paketpflege.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1')
+rel = 'usr/share/doc/crosswalk/changelog.Debian.gz'
+
+    def _entpackt(inhalt: Path, rel: str) -> str:
+        p = inhalt / rel
+>       assert p.is_file(), f"{rel} fehlt im Paket"
+E       AssertionError: usr/share/doc/crosswalk/changelog.Debian.gz fehlt im Paket
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1/usr/share/doc/crosswalk/changelog.Debian.gz').is_file
+
+acceptance/test_abnahme_paketpflege.py:58: AssertionError
+_________________________ test_handbuchseiten_im_paket _________________________
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1')
+liste = [('drwxr-xr-x', 'root/root', ''), ('drwxr-xr-x', 'root/root', 'usr/'), ('drwxr-xr-x', 'root/root', 'usr/bin/'), ('-rwx... 'usr/bin/crosswalk'), ('drwxr-xr-x', 'root/root', 'usr/lib/'), ('drwxr-xr-x', 'root/root', 'usr/lib/crosswalk/'), ...]
+
+    def test_handbuchseiten_im_paket(inhalt, liste):
+        pfade = {p for _, _, p in liste}
+        for rel, quelle in ((MAN_EN, QUELLE_MAN / "crosswalk.1"),
+                            (MAN_DE, QUELLE_MAN / "crosswalk.de.1")):
+>           assert rel in pfade, f"{rel} fehlt (lintian: no-manual-page)"
+E           AssertionError: usr/share/man/man1/crosswalk.1.gz fehlt (lintian: no-manual-page)
+E           assert 'usr/share/man/man1/crosswalk.1.gz' in {'', 'usr/', 'usr/bin/', 'usr/bin/crosswalk', 'usr/lib/', 'usr/lib/crosswalk/', ...}
+
+acceptance/test_abnahme_paketpflege.py:141: AssertionError
+_______ test_handbuchseite_aufbau[en-usr/share/man/man1/crosswalk.1.gz] ________
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1'), sprache = 'en'
+rel = 'usr/share/man/man1/crosswalk.1.gz'
+
+    @pytest.mark.parametrize("sprache,rel", [("en", MAN_EN), ("de", MAN_DE)])
+    def test_handbuchseite_aufbau(inhalt, sprache, rel):
+>       roff = _entpackt(inhalt, rel)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_paketpflege.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1')
+rel = 'usr/share/man/man1/crosswalk.1.gz'
+
+    def _entpackt(inhalt: Path, rel: str) -> str:
+        p = inhalt / rel
+>       assert p.is_file(), f"{rel} fehlt im Paket"
+E       AssertionError: usr/share/man/man1/crosswalk.1.gz fehlt im Paket
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1/usr/share/man/man1/crosswalk.1.gz').is_file
+
+acceptance/test_abnahme_paketpflege.py:58: AssertionError
+______ test_handbuchseite_aufbau[de-usr/share/man/de/man1/crosswalk.1.gz] ______
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1'), sprache = 'de'
+rel = 'usr/share/man/de/man1/crosswalk.1.gz'
+
+    @pytest.mark.parametrize("sprache,rel", [("en", MAN_EN), ("de", MAN_DE)])
+    def test_handbuchseite_aufbau(inhalt, sprache, rel):
+>       roff = _entpackt(inhalt, rel)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_paketpflege.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1')
+rel = 'usr/share/man/de/man1/crosswalk.1.gz'
+
+    def _entpackt(inhalt: Path, rel: str) -> str:
+        p = inhalt / rel
+>       assert p.is_file(), f"{rel} fehlt im Paket"
+E       AssertionError: usr/share/man/de/man1/crosswalk.1.gz fehlt im Paket
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1/usr/share/man/de/man1/crosswalk.1.gz').is_file
+
+acceptance/test_abnahme_paketpflege.py:58: AssertionError
+_ test_handbuchseite_vernuenftiger_text[en-usr/share/man/man1/crosswalk.1.gz] __
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1'), sprache = 'en'
+rel = 'usr/share/man/man1/crosswalk.1.gz'
+
+    @pytest.mark.parametrize("sprache,rel", [("en", MAN_EN), ("de", MAN_DE)])
+    def test_handbuchseite_vernuenftiger_text(inhalt, sprache, rel):
+>       teile = _abschnitte(_entpackt(inhalt, rel))
+                            ^^^^^^^^^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_paketpflege.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1')
+rel = 'usr/share/man/man1/crosswalk.1.gz'
+
+    def _entpackt(inhalt: Path, rel: str) -> str:
+        p = inhalt / rel
+>       assert p.is_file(), f"{rel} fehlt im Paket"
+E       AssertionError: usr/share/man/man1/crosswalk.1.gz fehlt im Paket
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1/usr/share/man/man1/crosswalk.1.gz').is_file
+
+acceptance/test_abnahme_paketpflege.py:58: AssertionError
+_ test_handbuchseite_vernuenftiger_text[de-usr/share/man/de/man1/crosswalk.1.gz] _
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1'), sprache = 'de'
+rel = 'usr/share/man/de/man1/crosswalk.1.gz'
+
+    @pytest.mark.parametrize("sprache,rel", [("en", MAN_EN), ("de", MAN_DE)])
+    def test_handbuchseite_vernuenftiger_text(inhalt, sprache, rel):
+>       teile = _abschnitte(_entpackt(inhalt, rel))
+                            ^^^^^^^^^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_paketpflege.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+inhalt = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1')
+rel = 'usr/share/man/de/man1/crosswalk.1.gz'
+
+    def _entpackt(inhalt: Path, rel: str) -> str:
+        p = inhalt / rel
+>       assert p.is_file(), f"{rel} fehlt im Paket"
+E       AssertionError: usr/share/man/de/man1/crosswalk.1.gz fehlt im Paket
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/tmp/pytest-of-kimi/pytest-0/paketinhalt1/usr/share/man/de/man1/crosswalk.1.gz').is_file
+
+acceptance/test_abnahme_paketpflege.py:58: AssertionError
+___________________ test_handbuchseiten_ohne_private_angaben ___________________
+
+    def test_handbuchseiten_ohne_private_angaben():
+        from test_abnahme_veroeffentlichung import _treffer
+        muster = re.compile(r"172\.30\.|192\.168\.|/home/[a-z]", re.IGNORECASE)
+        for quelle in sorted(QUELLE_MAN.glob("*")) + [QUELLE_CHANGELOG]:
+>           text = quelle.read_text(encoding="utf-8")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+acceptance/test_abnahme_paketpflege.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/base-104/packaging/deb/changelog'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/base-104/packaging/deb/changelog'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+____________________ test_readme_erklaert_die_store_warnung ____________________
+
+    def test_readme_erklaert_die_store_warnung():
+        """Der Software-Store warnt bei jedem .deb ohne Paketquelle (bis 1.0.6
+        die eigene Paketquelle kommt). Das README sagt, was zu tun ist."""
+        text = (WURZEL / "README.md").read_text(encoding="utf-8")
+        abschnitt = text.split("## Installation", 1)[1].split("\n## ", 1)[0]
+>       assert re.search(r"[Ww]arn", abschnitt), "README erklärt die Warnung des Software-Stores nicht"
+E       AssertionError: README erklärt die Warnung des Software-Stores nicht
+E       assert None
+E        +  where None = <function search at 0x7fbae0fc8f40>('[Ww]arn', '\n\n### Als Paket (empfohlen)\n\n1. Die Datei **`crosswalk_1.0.4-1_all.deb`** herunterladen und\n   per Doppelklick ö... Rechner und Konto einmal\n> `bash install.sh` ausführen – fertig. Das Paket (oben) gilt dagegen\n> für alle Konten.\n')
+E        +    where <function search at 0x7fbae0fc8f40> = re.search
+
+acceptance/test_abnahme_paketpflege.py:221: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_basis.py::test_versionsnummer_ist_die_neue - A...
+FAILED acceptance/test_abnahme_basis.py::test_version_aus_der_kommandozeile
+FAILED acceptance/test_abnahme_basis.py::test_changelog_ist_fortlaufend - Ass...
+FAILED acceptance/test_abnahme_basis.py::test_abnahmeprotokoll_zur_version - ...
+FAILED acceptance/test_abnahme_basis.py::test_changelog_beginnt_mit_der_basisversion
+FAILED acceptance/test_abnahme_basis.py::test_anwender_dokumentation_ist_aktuell
+FAILED acceptance/test_abnahme_einrichtung.py::test_modul_ist_ohne_gtk_importierbar
+FAILED acceptance/test_abnahme_einrichtung.py::test_bestand_zaehlt_dateien_groesse_und_juengste
+FAILED acceptance/test_abnahme_einrichtung.py::test_bestand_ohne_crosswalk_ordner
+FAILED acceptance/test_abnahme_einrichtung.py::test_bestand_fehlender_ordner
+FAILED acceptance/test_abnahme_einrichtung.py::test_bestand_meldet_laufend - ...
+FAILED acceptance/test_abnahme_einrichtung.py::test_bestand_laesst_sich_abbrechen
+FAILED acceptance/test_abnahme_einrichtung.py::test_vormerken_aendert_nichts
+FAILED acceptance/test_abnahme_einrichtung.py::test_abschliessen_speichert_alles_auf_einmal
+FAILED acceptance/test_abnahme_einrichtung.py::test_abschliessen_ohne_fortfuehren
+FAILED acceptance/test_abnahme_einrichtung.py::test_abschliessen_ohne_ziel_verweigert
+FAILED acceptance/test_abnahme_einrichtung.py::test_zurueckholen_haelt_an_und_schreibt_nichts
+FAILED acceptance/test_abnahme_einrichtung.py::test_vor_fertig_wird_nichts_gesichert
+FAILED acceptance/test_abnahme_einrichtung.py::test_zurueckholen_ueberschreibt_die_sicherung_nicht
+FAILED acceptance/test_abnahme_einrichtung.py::test_assistent_schreibt_nicht_selbst
+FAILED acceptance/test_abnahme_einrichtung.py::test_assistent_nutzt_einrichtung
+FAILED acceptance/test_abnahme_einrichtung.py::test_zurueckholen_haelt_vor_dem_assistenten_an
+FAILED acceptance/test_abnahme_einrichtung.py::test_assistent_zeigt_status - ...
+FAILED acceptance/test_abnahme_freigabe.py::test_readme_nennt_1_0_0_als_aktuellen_stand_ohne_beta
+FAILED acceptance/test_abnahme_paketpflege.py::test_steuerfelder_einzeilig - ...
+FAILED acceptance/test_abnahme_paketpflege.py::test_debian_changelog_im_paket
+FAILED acceptance/test_abnahme_paketpflege.py::test_debian_changelog_format
+FAILED acceptance/test_abnahme_paketpflege.py::test_handbuchseiten_im_paket
+FAILED acceptance/test_abnahme_paketpflege.py::test_handbuchseite_aufbau[en-usr/share/man/man1/crosswalk.1.gz]
+FAILED acceptance/test_abnahme_paketpflege.py::test_handbuchseite_aufbau[de-usr/share/man/de/man1/crosswalk.1.gz]
+FAILED acceptance/test_abnahme_paketpflege.py::test_handbuchseite_vernuenftiger_text[en-usr/share/man/man1/crosswalk.1.gz]
+FAILED acceptance/test_abnahme_paketpflege.py::test_handbuchseite_vernuenftiger_text[de-usr/share/man/de/man1/crosswalk.1.gz]
+FAILED acceptance/test_abnahme_paketpflege.py::test_handbuchseiten_ohne_private_angaben
+FAILED acceptance/test_abnahme_paketpflege.py::test_readme_erklaert_die_store_warnung
+34 failed, 632 passed, 5 skipped in 671.46s (0:11:11)

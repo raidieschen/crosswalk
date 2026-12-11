@@ -11,6 +11,6 @@ wird gesichert": Sichtbare Ordner ja, versteckte Programmdaten nur als
 ausdrücklich angekreuzte Bausteine (z. B. Thunderbird, Brave).
 """
 
-__version__ = "1.0.3"
+__version__ = "1.0.7"
 APP_ID = "crosswalk"
 APP_NAME = "Crosswalk"

@@ -1,0 +1,1 @@
+879c81e6e5bfacd39009a061b61afd5bea926d735ed57699e7cb8047da84b28d  dist/crosswalk_1.0.6-1_all.deb

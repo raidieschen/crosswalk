@@ -9,6 +9,19 @@ APP_DIR="$HOME/.local/share/crosswalk"
 BIN_DIR="$HOME/.local/bin"
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# 1.0.4: Neben einem installierten Debian-Paket nichts tun – beide
+# Installationen würden sich sonst gegenseitig überschreiben. Wer vom
+# Paket auf den Quelltext (oder umgekehrt) wechseln will, entfernt den
+# anderen Stand vorher. Fehlt dpkg-query (fremde Distribution), läuft
+# die Installation wie bisher weiter.
+if command -v dpkg-query >/dev/null 2>&1 && \
+   [ "$(dpkg-query -W -f='${Status}' crosswalk 2>/dev/null || true)" = "install ok installed" ]; then
+    echo "FEHLER: Crosswalk ist bereits als Paket installiert." >&2
+    echo "        Entferne das Paket zuerst (Software-Store oder" >&2
+    echo "        sudo apt remove crosswalk), dann rufe install.sh erneut auf." >&2
+    exit 1
+fi
+
 echo "==> Crosswalk wird installiert …"
 
 # 0.3.7 (Umzug der Kennung): Eine laufende Instanz beenden, BEVOR der

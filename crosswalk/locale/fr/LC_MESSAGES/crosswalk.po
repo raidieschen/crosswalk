@@ -1081,10 +1081,6 @@ msgstr "Poursuivre la sauvegarde sur cet ordinateur"
 msgid "Sicherung wird eingelesen …"
 msgstr "Lecture de la sauvegarde …"
 
-msgid "Sicherung wird fortgeführt – vorhandene Daten bleiben erhalten."
-msgstr ""
-"La sauvegarde est poursuivie – les données existantes sont conservées."
-
 msgid "Sicherung wird gelesen …"
 msgstr "Lecture de la sauvegarde …"
 
@@ -1100,9 +1096,6 @@ msgid ""
 msgstr ""
 "Dossier de sauvegarde enregistré – la première vérification est en cours. "
 "Avec beaucoup de fichiers, cela peut durer."
-
-msgid "Sicherungsordner gespeichert."
-msgstr "Dossier de sauvegarde enregistré."
 
 msgid "Sicherungsordner nicht erreichbar"
 msgstr "Dossier de sauvegarde inaccessible"
@@ -1838,6 +1831,9 @@ msgstr ""
 "Sauvegarde existante reprise : %d fichiers identiques connus, tout le reste "
 "sur la cible reste intact."
 
+msgid "Crosswalk wurde auf Version %s aktualisiert – starte neu."
+msgstr "Crosswalk a été mis à jour vers la version %s – redémarrage."
+
 msgid "Crosswalk wurde beim letzten Mal nicht ordnungsgemäß beendet (%s)."
 msgstr "Crosswalk n'a pas été fermé correctement la dernière fois (%s)."
 
@@ -2195,3 +2191,38 @@ msgstr ""
 "Liste d'exclusion de la version 1.5.x détectée et remplacée par la liste "
 "standard améliorée (l'historique de projet .git et les dossiers nommés « "
 "Cache » sont à nouveau sauvegardés)."
+
+msgid "Suche vorhandene Sicherung …"
+msgstr "Recherche d'une sauvegarde existante …"
+
+msgid "Richte Sicherung ein …"
+msgstr "Configuration de la sauvegarde …"
+
+msgid "Suche vorhandene Sicherung … ({anzahl} Datei)"
+msgid_plural "Suche vorhandene Sicherung … ({anzahl} Dateien)"
+msgstr[0] "Recherche d'une sauvegarde existante … ({anzahl} fichier)"
+msgstr[1] "Recherche d'une sauvegarde existante … ({anzahl} fichiers)"
+
+msgid "Einrichtung abbrechen?"
+msgstr "Annuler la configuration ?"
+
+msgid ""
+"Die zurückgeholten Dateien bleiben auf diesem Rechner. Eingerichtet wird "
+"nichts; beim nächsten Start fragt Crosswalk erneut."
+msgstr ""
+"Les fichiers restaurés restent sur cet ordinateur. Rien ne sera configuré ; "
+"Crosswalk posera la question à nouveau au prochain démarrage."
+
+msgid "Weiter einrichten"
+msgstr "Continuer la configuration"
+
+msgid ""
+"Der Sicherungsordner liegt auf einem eingehängten Laufwerk. Crosswalk prüft "
+"normalerweise, ob das Netzlaufwerk wirklich verbunden ist. Die nötige Angabe"
+" ermittelt Crosswalk bei „Fertig“ selbst; ändern lässt sie sich später in "
+"den Einstellungen unter „Erweitert“."
+msgstr ""
+"Le dossier de sauvegarde se trouve sur un lecteur monté. Crosswalk vérifie "
+"normalement que le lecteur réseau est vraiment connecté. Crosswalk détermine"
+" lui-même l’indication nécessaire quand vous cliquez sur « Terminé » ; vous "
+"pourrez la modifier plus tard dans les paramètres sous « Avancé »."

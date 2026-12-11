@@ -1,0 +1,67 @@
+== Release ==
+Origin: Crosswalk
+Label: Crosswalk
+Suite: stable
+Codename: stable
+Date: Fri, 11 Dec 2026 13:03:44 GMT
+Architectures: amd64 arm64
+Components: main
+Description: Crosswalk package repository
+MD5Sum:
+ b633bfe8e5f70e08d1a38df3696e6136             1650 main/binary-amd64/Packages
+ 703d08fc321be76397de370b4afdbdf2              871 main/binary-amd64/Packages.gz
+ b633bfe8e5f70e08d1a38df3696e6136             1650 main/binary-arm64/Packages
+ 703d08fc321be76397de370b4afdbdf2              871 main/binary-arm64/Packages.gz
+ f25e016f9ea473276ceca24c6cab43fa             1635 main/dep11/Components-amd64.yml
+ fbaa4d20083cc3e62279ead9f8be6263              792 main/dep11/Components-amd64.yml.gz
+ f25e016f9ea473276ceca24c6cab43fa             1635 main/dep11/Components-arm64.yml
+ fbaa4d20083cc3e62279ead9f8be6263              792 main/dep11/Components-arm64.yml.gz
+ c09ebbd5049564d5323a71110ffd3d1c            30720 main/dep11/icons-128x128.tar
+ c4c8aba815f16c7396e55a4f02c53c60            21599 main/dep11/icons-128x128.tar.gz
+ 9515ceb0a9cd4e873f881b618bec43a5            71680 main/dep11/icons-128x128@2.tar
+ b67780d6cb897ac39f142b6d7680db38            69917 main/dep11/icons-128x128@2.tar.gz
+ 98d901cceab8ffda8400892e94652317            10240 main/dep11/icons-64x64.tar
+ 9c780a8cfa53722b6ecbfd5f6b2f906c             7310 main/dep11/icons-64x64.tar.gz
+ c09ebbd5049564d5323a71110ffd3d1c            30720 main/dep11/icons-64x64@2.tar
+ c4c8aba815f16c7396e55a4f02c53c60            21599 main/dep11/icons-64x64@2.tar.gz
+SHA256:
+ 3153f855982953831d4dfb557c3130c4ceb5f5d3427a4b6f483a9fc1888bc568             1650 main/binary-amd64/Packages
+ e77019177a8e7c69ee7f801b276eac2444cc2ceef104b92e1017f275874038cc              871 main/binary-amd64/Packages.gz
+ 3153f855982953831d4dfb557c3130c4ceb5f5d3427a4b6f483a9fc1888bc568             1650 main/binary-arm64/Packages
+ e77019177a8e7c69ee7f801b276eac2444cc2ceef104b92e1017f275874038cc              871 main/binary-arm64/Packages.gz
+ eac865c4c756fda1224d21c323a5d85c32a9a95409f6a4905f4ed012aba68203             1635 main/dep11/Components-amd64.yml
+ 59b93d29f4daf3826f63b0c53ce5fc2a930d9c1fcd6267b168f72bb28ca12368              792 main/dep11/Components-amd64.yml.gz
+ eac865c4c756fda1224d21c323a5d85c32a9a95409f6a4905f4ed012aba68203             1635 main/dep11/Components-arm64.yml
+ 59b93d29f4daf3826f63b0c53ce5fc2a930d9c1fcd6267b168f72bb28ca12368              792 main/dep11/Components-arm64.yml.gz
+ 979fbb5e0fa0574c94242897444acec19eadaf3ef5462c620a692ba31f80a8bd            30720 main/dep11/icons-128x128.tar
+ ba76df190b63101a2b9050f1169e7dde956de58543d85932941068803e02c868            21599 main/dep11/icons-128x128.tar.gz
+ 962bdee2c230fc6e96a5dccc2c322bb4b74174f655e0653060a7b3b3e1a96576            71680 main/dep11/icons-128x128@2.tar
+ 0550e8d73fed232b3d53f686bf3864712c4d46e2a3be9d3249888f1e92204239            69917 main/dep11/icons-128x128@2.tar.gz
+ 8f19912cd2f4b5af880dcaa6eb4220ac1d8d0e44fc88fbdd5651f93df0c26956            10240 main/dep11/icons-64x64.tar
+ 5b6da7427246cca33fb748a6f583efd5fb2675f5f52b1641fa2a971e4f34b093             7310 main/dep11/icons-64x64.tar.gz
+ 979fbb5e0fa0574c94242897444acec19eadaf3ef5462c620a692ba31f80a8bd            30720 main/dep11/icons-64x64@2.tar
+ ba76df190b63101a2b9050f1169e7dde956de58543d85932941068803e02c868            21599 main/dep11/icons-64x64@2.tar.gz
+
+== Dateiliste ==
+/tmp/apt-probe-n1/dists/stable/Release
+/tmp/apt-probe-n1/dists/stable/main/binary-amd64/Packages
+/tmp/apt-probe-n1/dists/stable/main/binary-amd64/Packages.gz
+/tmp/apt-probe-n1/dists/stable/main/binary-arm64/Packages
+/tmp/apt-probe-n1/dists/stable/main/binary-arm64/Packages.gz
+/tmp/apt-probe-n1/dists/stable/main/dep11/Components-amd64.yml
+/tmp/apt-probe-n1/dists/stable/main/dep11/Components-amd64.yml.gz
+/tmp/apt-probe-n1/dists/stable/main/dep11/Components-arm64.yml
+/tmp/apt-probe-n1/dists/stable/main/dep11/Components-arm64.yml.gz
+/tmp/apt-probe-n1/dists/stable/main/dep11/icons-128x128.tar
+/tmp/apt-probe-n1/dists/stable/main/dep11/icons-128x128.tar.gz
+/tmp/apt-probe-n1/dists/stable/main/dep11/icons-128x128@2.tar
+/tmp/apt-probe-n1/dists/stable/main/dep11/icons-128x128@2.tar.gz
+/tmp/apt-probe-n1/dists/stable/main/dep11/icons-64x64.tar
+/tmp/apt-probe-n1/dists/stable/main/dep11/icons-64x64.tar.gz
+/tmp/apt-probe-n1/dists/stable/main/dep11/icons-64x64@2.tar
+/tmp/apt-probe-n1/dists/stable/main/dep11/icons-64x64@2.tar.gz
+/tmp/apt-probe-n1/pool/main/c/crosswalk/crosswalk-apt-source_1.0-1_all.deb
+/tmp/apt-probe-n1/pool/main/c/crosswalk/crosswalk_1.0.7-1_all.deb
+
+== apt-probe.tar.gz sha256 ==
+b27fbe4b87ae87b0111cf0d7e3d16b76975f6e423d34c7eeca4f05fa9d7c226e  /tmp/apt-probe-n1.tar.gz

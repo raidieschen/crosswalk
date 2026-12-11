@@ -18,6 +18,10 @@ AUTOSTART_DIR = Path.home() / ".config" / "autostart"
 DESKTOP_FILE = AUTOSTART_DIR / "de.f43.Crosswalk.desktop"
 DESKTOP_FILE_ALT = AUTOSTART_DIR / "crosswalk.desktop"
 
+# 1.0.4: Starter des Debian-Pakets. Läuft Crosswalk aus dem Paket,
+# verweist der Autostart-Eintrag auf diesen festen Pfad.
+PAKET_PROGRAMM = "/usr/bin/crosswalk"
+
 DESKTOP_ENTRY = """[Desktop Entry]
 Type=Application
 Name=Crosswalk
@@ -26,15 +30,24 @@ Comment[en]=Backs up your files on the network drive
 Comment[fr]=Sauvegarde vos fichiers sur le lecteur réseau
 Comment[es]=Guarda tus archivos en la unidad de red
 Exec={exec_line}
-Icon=de.f43.Crosswalk
+{tryexec_line}Icon=de.f43.Crosswalk
 Terminal=false
 X-GNOME-Autostart-enabled=true
 X-GNOME-Autostart-Delay=3
 """
 
 
+def laeuft_aus_paket() -> bool:
+    """True, wenn diese Instanz aus dem installierten Debian-Paket läuft
+    (Programmordner /usr/lib/crosswalk statt Quell- oder Heimordner)."""
+    return str(Path(__file__).resolve()).startswith("/usr/lib/crosswalk/")
+
+
 def _exec_line() -> str:
-    """Startbefehl: bevorzugt den installierten Wrapper, sonst python -m."""
+    """Startbefehl: im Paket der feste Starter, sonst bevorzugt den
+    installierten Wrapper, zuletzt python -m."""
+    if laeuft_aus_paket():
+        return f"{PAKET_PROGRAMM} --hidden"
     wrapper = Path.home() / ".local" / "bin" / "crosswalk"
     if wrapper.exists():
         return f"{wrapper} --hidden"
@@ -48,7 +61,13 @@ def is_enabled() -> bool:
 def enable() -> None:
     AUTOSTART_DIR.mkdir(parents=True, exist_ok=True)
     DESKTOP_FILE.write_text(
-        DESKTOP_ENTRY.format(exec_line=_exec_line()), encoding="utf-8"
+        DESKTOP_ENTRY.format(
+            exec_line=_exec_line(),
+            tryexec_line=(
+                f"TryExec={PAKET_PROGRAMM}\n" if laeuft_aus_paket() else ""
+            ),
+        ),
+        encoding="utf-8",
     )
     os.chmod(DESKTOP_FILE, 0o755)
     # Altbestand entfernen – sonst startet Crosswalk nach dem Update

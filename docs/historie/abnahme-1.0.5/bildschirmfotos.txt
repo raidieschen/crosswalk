@@ -1,0 +1,33 @@
+Bildschirmfotos des Einrichtungs-Assistenten (1.0.5)
+=====================================================
+
+Aufgenommen unter Xvfb (1440x900) mit laufendem Sitzungsbus, Sprache
+Deutsch, echte App + echter Assistent gegen ein befuelltes Ziel
+(60.000 Dateien). Aufnahme des Bildschirminhalts mit ImageMagick
+`import -window root`.
+
+Dateien:
+
+1. assistent-schritt1.png
+   Schritt 1 von 3 im Ausgangszustand: Sicherungsordner-Eingabe mit
+   „Durchsuchen …", „Weiter" unten rechts an.
+
+2. assistent-suche-laeuft.png
+   Nach „Weiter": Pruefung ist durch („Alles erreichbar und
+   beschreibbar"), die Statuszeile zeigt mit Drehrad die laufende
+   Suche: „Suche vorhandene Sicherung … (3.000 Dateien)" – die Zahl
+   waechst waehrend des Zaehlens (1.0.5/A1: kein Stillstand mehr ohne
+   Rueckmeldung). Der „Weiter"-Knopf ist aus (Beschriftung „Prüfe …").
+
+3. assistent-bestandskarte.png
+   Gefundener Bestand: Karte „Es liegt bereits eine Sicherung vor"
+   (60.000 Dateien, 2,4 MB, zuletzt geaendert am 10.12.2026) mit den
+   drei Wegen „Daten auf diesen Rechner zurückholen" (Fokus),
+   „Sicherung auf diesem Rechner fortführen", „Anderen Ordner wählen".
+   „Weiter" bleibt aus, bis entschieden ist.
+
+Bei der ersten Aufnahme von Bild 3 fiel auf, dass die Knopfreihe bei
+Standard-Fensterhoehe unter dem sichtbaren Ausschnitt lag (GTK4 rollt
+bei programmatischem Fokus nicht selbst nach). Nachgebessert in
+wizard.py (_bestand_anzeigen rollt die Reihe nach dem Einblenden in
+den sichtbaren Ausschnitt); Einzelheiten im Abnahmeprotokoll §5.

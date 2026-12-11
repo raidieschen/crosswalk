@@ -1,0 +1,28 @@
+lintian – Stellungnahme 1.0.5
+=============================
+
+lintian ist in dieser Entwicklungsumgebung weder vorhanden noch
+installierbar (kein root, kein Netz); der entsprechende Abnahmetest
+`test_lintian_sauber` ueberspringt hier. Erwartung beim Pruefer:
+keine E:/W:-Meldungen; bewusst stehen bleiben duerfen
+`I: extra-license-file`,
+`I: package-contains-documentation-outside-usr-share-doc`,
+`P: image-file-in-usr-lib`, `P: repeated-path-segment`.
+
+Ersatzpruefungen hier (alle gruen):
+
+- Steuerdatei: alle Felder einzeilig, nur `Description` mit
+  Fortsetzungszeilen (Abnahmetest `test_steuerfelder_einzeilig`).
+- Pflichtfelder, Architektur `all`, Sektion, Prioritaet wie bisher
+  (Abnahmepaket `test_abnahme_paket.py`, 26 Laeufe gruen).
+- `md5sums` ueber saemtliche Nutzdaten, Gegenprobe `md5sum -c`
+  (59/59 OK, siehe paket-info.txt / paket-inhalt.txt).
+- Dateirechte: Ordner 0755, Dateien 0644, Starter 0755, Eigentuemer
+  root/root (Abnahmetests zu Rechten und Eigentum).
+- `changelog.Debian.gz` und Handbuchseiten mit `gzip -9n` (FLG ohne
+  Namens-Bit, MTIME genullt) und 0644 im Paket (Abnahmetests
+  `test_changelog_debian_gz_*`, `test_handbuchseiten_gzip_header`).
+- Keine Dateien ausserhalb der erlaubten Wurzeln (Abnahmetest
+  `test_nur_erlaubte_wurzeln`, um die zwei Handbuchseiten erweitert).
+
+Der lintian-Lauf ist beim Praxisnachweis nachzuholen.

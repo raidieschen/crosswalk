@@ -1,0 +1,22 @@
+Probeinstallation (Auftrag 1.0.4, Abschnitt 6.5)
+
+Ein Ubuntu-24.04-Container oder eine VM steht in der Entwicklungs-
+umgebung NICHT zur Verfügung (kein root, kein docker/podman, kein
+Netz). `apt install ./crosswalk_1.0.4-1_all.deb`, `dpkg -L crosswalk`
+und `apt remove crosswalk` können hier daher nicht ausgeführt werden;
+das holt der Praxisnachweis (Abschnitt 8) nach.
+
+Ersatzweise geprüft und grün:
+1. Paket entpackt (dpkg-deb -x / -e): Dateiliste, Rechte und Besitzer
+   wie gefordert (paket-inhalt.txt).
+2. md5sums stimmen (md5sum -c: 55 Dateien, alle OK).
+3. Starter-Funktionsprobe: der Starter aus dem Paket, auf den
+   entpackten Programmordner umgebogen, mit leerem HOME und
+   /usr/bin/python3 aufgerufen:
+       $ ./crosswalk-probe --version
+       Crosswalk 1.0.4        (Rückgabewert 0, last_start.log leer)
+   Derselbe Nachweis läuft automatisiert in
+   acceptance/test_abnahme_paket.py::test_starter_startet_das_paket.
+4. Paketskripte: nur postinst (configure -> sysctl --system || true),
+   kein Zugriff auf Benutzerordner, kein Beenden von Programmen
+   (test_paketskripte).

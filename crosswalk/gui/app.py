@@ -25,8 +25,9 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Gtk
 
 from ..i18n import _
-from .. import APP_NAME, __version__
+from .. import APP_NAME, __version__, aktualisierung
 from ..anzeige import problemdateien_text
+from ..autostart import laeuft_aus_paket
 from ..engine import EngineState, SyncEngine
 from .pages import STATE_COLORS
 from .window import CrosswalkWindow
@@ -62,13 +63,40 @@ class CrosswalkApp(Adw.Application):
         self.window: CrosswalkWindow | None = None
         self._tray_proc: subprocess.Popen | None = None
         self._tray_failed = False
+        # 1.0.7: gemerkter Neustart-Befehl nach einem Paket-Update
+        self._neustart_befehl: list[str] | None = None
 
     # ------------------------------------------------------------ Lebenszyklus
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
         self.apply_theme(self.engine.config.get("theme", "system"))
         self._register_actions()
+        # 1.0.7: Nur aus dem Paket heraus auf Updates prüfen – Quelltext-
+        # und Heimordner-Installationen starten wir nicht selbst neu.
+        if laeuft_aus_paket():
+            GLib.timeout_add_seconds(
+                aktualisierung.PRUEF_TAKT, self._update_pruefen)
         # Theme-Wechsel des Systems folgt automatisch (StyleManager).
+
+    def _update_pruefen(self) -> bool:
+        """Regelmäßige Prüfung: Wurde das Paket aktualisiert, merken wir
+        den Neustart-Befehl und beenden die App – der eigentliche Neustart
+        folgt in run_app erst nach dem sauberen Ende der Sicherung."""
+        installiert = aktualisierung.installierte_version()
+        if not aktualisierung.neustart_noetig(__version__, installiert):
+            return True  # weiter prüfen
+        # Offene Assistenten/Dialoge (alles außer dem Hauptfenster)
+        # abwarten – nicht mitten in einem Dialog neu starten.
+        for fenster in self.get_windows():
+            if fenster is not self.window and fenster.is_visible():
+                return True  # weiter prüfen
+        self._neustart_befehl = aktualisierung.neustart_befehl(
+            self.window is not None and self.window.is_visible())
+        log.info(
+            _("Crosswalk wurde auf Version %s aktualisiert – starte neu."),
+            installiert)
+        self.quit()
+        return False  # Prüfung endet hier
 
     def do_activate(self) -> None:
         if self.window is None:
@@ -279,7 +307,13 @@ def run_app(engine: SyncEngine, ring_handler, start_hidden: bool) -> int:
     app = CrosswalkApp(engine, ring_handler, start_hidden)
     engine.start()
     try:
-        return app.run(sys.argv[:1])  # eigene argparse-Flags nicht an GTK
+        ergebnis = app.run(sys.argv[:1])  # eigene argparse-Flags nicht an GTK
     finally:
         # engine.stop() ist idempotent (Threads sind None, wenn nie gestartet)
         engine.stop()
+    # 1.0.7: Selbst-Neustart nach einem Paket-Update – bewusst erst hier,
+    # nach dem sauberen Ende der Sicherung. os.execv ersetzt den Prozess
+    # und kehrt nicht zurück.
+    if app._neustart_befehl is not None:
+        aktualisierung.neustart_ausfuehren(app._neustart_befehl)
+    return ergebnis

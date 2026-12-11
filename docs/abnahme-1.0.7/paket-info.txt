@@ -1,0 +1,46 @@
+== sha256 ==
+fceac7039099c26cc74d14d96fc379966804f6ebebbfe99ad7600aed6d5c88bf  crosswalk-apt-source_1.0-1_all.deb
+2aa2c92e549147d586fe64c2b8a6d324386967450838a15200112f38cd76ecf4  crosswalk_1.0.7-1_all.deb
+
+== dpkg-deb -I crosswalk ==
+ new Debian package, version 2.0.
+ size 923252 bytes: control archive=2732 bytes.
+     723 bytes,    14 lines      control              
+    4841 bytes,    61 lines      md5sums              
+     464 bytes,    16 lines   *  postinst             #!/bin/sh
+ Package: crosswalk
+ Version: 1.0.7-1
+ Architecture: all
+ Maintainer: Stefan Fehr <4680256+raidieschen@users.noreply.github.com>
+ Section: utils
+ Priority: optional
+ Homepage: https://crosswalk.f43.de
+ Depends: python3 (>= 3.12), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, gir1.2-ayatanaappindicator3-0.1, adwaita-icon-theme, python3-watchdog, dconf-cli
+ Recommends: pkexec, crosswalk-apt-source
+ Description: Real-time backup of your home folder to a NAS
+  Crosswalk watches your home folder and copies new and changed files to
+  your network storage (NAS) right away. Older versions of files and a
+  recycle bin protect you against mistakes. Made for families with a
+  Synology NAS: set up once, then it runs quietly in the background.
+
+== dpkg-deb -I crosswalk-apt-source ==
+ new Debian package, version 2.0.
+ size 2780 bytes: control archive=828 bytes.
+      74 bytes,     2 lines      conffiles            
+     549 bytes,    15 lines      control              
+     391 bytes,     5 lines      md5sums              
+ Package: crosswalk-apt-source
+ Version: 1.0-1
+ Architecture: all
+ Maintainer: Stefan Fehr <4680256+raidieschen@users.noreply.github.com>
+ Section: admin
+ Priority: optional
+ Homepage: https://crosswalk.f43.de
+ Description: APT source for Crosswalk updates
+  Adds the Crosswalk package repository and its public signing key, so
+  the software store can offer Crosswalk, deliver updates and remove the
+  package again cleanly.
+  .
+  The repository and the key stay installed when the package is removed;
+  both go away with:
+    sudo apt purge crosswalk-apt-source

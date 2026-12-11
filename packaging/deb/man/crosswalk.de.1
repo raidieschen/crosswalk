@@ -1,0 +1,92 @@
+.\" Handbuchseite Crosswalk(1) – Deutsch.
+.TH CROSSWALK 1 "2026-12-11" "Crosswalk 1.0.7" "Crosswalk Handbuch"
+.SH BEZEICHNUNG
+crosswalk \- sichert deinen persönlichen Ordner in Echtzeit auf ein NAS
+.SH ÜBERSICHT
+.B crosswalk
+[\fB--show\fR|\fB--hidden\fR|\fB--verbose\fR|\fB--version\fR|\fB--help\fR]
+.SH BESCHREIBUNG
+Crosswalk wacht über deinen persönlichen Ordner und legt neue und
+geänderte Dateien sofort im Sicherungsordner auf dem Netzlaufwerk
+(NAS) ab. Es ist ein Backup-Werkzeug: Alles läuft in eine Richtung,
+vom Rechner aufs Netzlaufwerk. Ältere Fassungen deiner Dateien bleiben
+für die eingestellte Zahl von Tagen erhalten, und gelöschte Dateien
+wandern in einen Papierkorb im Sicherungsordner – im Reiter
+„Wiederherstellung“ holst du beides zurück. Crosswalk arbeitet leise
+im Hintergrund und zeigt ein kleines Leistensymbol. Beim ersten Start
+fragt dich ein Assistent, wohin gesichert wird und was dabei sein
+soll; geschrieben oder kopiert wird erst, wenn du am Ende mit „Fertig“
+bestätigst. Auf jeder Seite des Assistenten gibt es „Abbrechen“ (oder
+die Escape-Taste): Crosswalk endet dann, ohne etwas einzurichten, und
+fragt beim nächsten Start erneut. Die Freigabe muss im Dateimanager
+eingehängt sein; solange
+sie fehlt, wartet Crosswalk und holt alles nach, sobald sie wieder da
+ist.
+.SH OPTIONEN
+.TP
+.B --show
+Öffnet das Fenster direkt (so startet der Menüeintrag).
+.TP
+.B --hidden
+Startet im Hintergrund nur mit dem Leistensymbol. Das ist der
+Standard; so startet auch der Autostart.
+.TP
+.B --verbose
+Schreibt ausführlichere Meldungen ins Protokoll (zur Fehlersuche).
+.TP
+.B --version
+Zeigt die Versionsnummer und endet.
+.TP
+.B -h, --help
+Zeigt eine kurze Übersicht der Optionen und endet.
+.SH RÜCKGABEWERT
+.B 0
+bei Erfolg, sonst ein Wert ungleich null (etwa wenn die grafische
+Oberfläche fehlt).
+.SH DATEIEN
+.TP
+.I ~/.config/crosswalk/config.json
+Deine Einstellungen: Quelle, Sicherungsordner und die Auswahl.
+.TP
+.I ~/.local/share/crosswalk/
+Programmdaten: \fBcrosswalk.log\fR (das Protokoll aus der Anwendung),
+\fBstate.db\fR (interne Listen) und \fBlast_start.log\fR
+(Startfehler des Paket-Starters).
+.TP
+.I ~/.config/autostart/de.f43.Crosswalk.desktop
+Der Autostart-Eintrag, angelegt über die Einstellungen.
+.TP
+.I /usr/lib/sysctl.d/60-crosswalk-inotify.conf
+Empfohlene Systemgrenzen für die Dateiüberwachung, wirksam ab dem
+nächsten Start. Eine gleichnamige Datei in \fI/etc/sysctl.d/\fR hat
+Vorrang.
+.TP
+.I /etc/apt/sources.list.d/crosswalk.sources
+Die Crosswalk-Paketquelle samt öffentlichem Schlüssel
+(\fI/etc/apt/keyrings/crosswalk.asc\fR), eingerichtet vom Paket
+\fBcrosswalk\-apt\-source\fR. Mit der Paketquelle zeigt der
+Software-Store Crosswalk an, liefert Aktualisierungen und kann das
+Paket auch wieder entfernen.
+.TP
+.I <Sicherungsordner>/.crosswalk/
+Im Sicherungsordner: ältere Fassungen der Dateien und der Papierkorb.
+.SH ANMERKUNGEN
+Das Entfernen des Pakets (Software-Store oder \fBapt remove
+crosswalk\fR) nimmt nur Programm und Menüeintrag weg. Deine
+Einstellungen und vor allem dein Sicherungsordner mit den älteren
+Fassungen und dem Papierkorb bleiben immer erhalten.
+.PP
+Beim Entfernen von crosswalk bleibt auch die Paketquelle erhalten;
+\fBsudo apt purge crosswalk\-apt\-source\fR entfernt sie samt
+Schlüssel.
+.PP
+Aktualisierungen kommen mit den normalen Systemaktualisierungen.
+Danach startet sich ein laufendes Crosswalk innerhalb einer Minute
+selbst neu \[em] nicht, solange ein Assistent oder Dialog offen ist;
+dann gleich danach.
+.SH SIEHE AUCH
+.BR sysctl.d (5)
+.PP
+Projektseite: https://crosswalk.f43.de
+.SH AUTOR
+Stefan Fehr <4680256+raidieschen@users.noreply.github.com>

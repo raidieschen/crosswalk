@@ -1,0 +1,17 @@
+lintian-Nachweis zu crosswalk_1.0.4-1_all.deb (Auftrag 1.0.4, Abschnitt 6.4)
+
+lintian ist in der Entwicklungsumgebung NICHT verfügbar und nicht
+installierbar (kein root, kein Netz; `which lintian` ohne Treffer).
+Damit entfällt der vollständige lintian-Lauf; er ist beim Prüfer bzw.
+beim Praxisnachweis nachzuholen.
+
+Ersatzweise geprüft und grün:
+- dpkg-deb -I / -c ohne Fehler (paket-info.txt, paket-inhalt.txt)
+- md5sums vollständig und stimmig (md5sum -c gegen das entpackte
+  Paket: 55 Dateien, alle OK)
+- Rechte/Besitzer: root/root, Ordner 0755, Dateien 0644, Starter und
+  postinst 0755 (acceptance/test_abnahme_paket.py::test_rechte_und_besitzer)
+- DEBIAN/control mit allen Pflichtfeldern, Depends/Recommends gemäß
+  Auftrag 2.3 (test_pflichtfelder, test_abhaengigkeiten)
+- DEP-5-copyright (test_copyright), postinst mit set -e und ohne
+  Zugriff auf Benutzerordner oder laufende Programme (test_paketskripte)

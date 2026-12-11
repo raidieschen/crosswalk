@@ -1,0 +1,1 @@
+3925ccfc8ac78e4aecc760ada8702c79593d6a897e0b235550316cc9bc9e4246  dist/crosswalk_1.0.5-1_all.deb

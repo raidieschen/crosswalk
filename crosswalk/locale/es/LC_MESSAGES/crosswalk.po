@@ -1076,9 +1076,6 @@ msgstr "Continuar la copia de seguridad en este ordenador"
 msgid "Sicherung wird eingelesen …"
 msgstr "Leyendo la copia de seguridad …"
 
-msgid "Sicherung wird fortgeführt – vorhandene Daten bleiben erhalten."
-msgstr "La copia de seguridad continúa – los datos existentes se conservan."
-
 msgid "Sicherung wird gelesen …"
 msgstr "Leyendo la copia de seguridad …"
 
@@ -1094,9 +1091,6 @@ msgid ""
 msgstr ""
 "Carpeta de la copia de seguridad guardada – la primera comprobación está en "
 "marcha. Con muchos archivos puede tardar."
-
-msgid "Sicherungsordner gespeichert."
-msgstr "Carpeta de la copia de seguridad guardada."
 
 msgid "Sicherungsordner nicht erreichbar"
 msgstr "Carpeta de la copia de seguridad inaccesible"
@@ -1824,6 +1818,9 @@ msgstr ""
 "Copia existente adoptada: %d archivos idénticos conocidos, todo lo demás en "
 "el destino queda intacto."
 
+msgid "Crosswalk wurde auf Version %s aktualisiert – starte neu."
+msgstr "Crosswalk se actualizó a la versión %s – reiniciando."
+
 msgid "Crosswalk wurde beim letzten Mal nicht ordnungsgemäß beendet (%s)."
 msgstr "Crosswalk no se cerró correctamente la última vez (%s)."
 
@@ -2178,3 +2175,38 @@ msgstr ""
 "Lista de exclusión de la versión 1.5.x detectada y sustituida por la lista "
 "estándar mejorada (el historial de proyecto .git y las carpetas llamadas "
 "«Cache» vuelven a copiarse)."
+
+msgid "Suche vorhandene Sicherung …"
+msgstr "Buscando una copia de seguridad existente …"
+
+msgid "Richte Sicherung ein …"
+msgstr "Configurando la copia de seguridad …"
+
+msgid "Suche vorhandene Sicherung … ({anzahl} Datei)"
+msgid_plural "Suche vorhandene Sicherung … ({anzahl} Dateien)"
+msgstr[0] "Buscando una copia de seguridad existente … ({anzahl} archivo)"
+msgstr[1] "Buscando una copia de seguridad existente … ({anzahl} archivos)"
+
+msgid "Einrichtung abbrechen?"
+msgstr "¿Cancelar la configuración?"
+
+msgid ""
+"Die zurückgeholten Dateien bleiben auf diesem Rechner. Eingerichtet wird "
+"nichts; beim nächsten Start fragt Crosswalk erneut."
+msgstr ""
+"Los archivos restaurados permanecen en este equipo. No se configurará nada; "
+"Crosswalk volverá a preguntar en el próximo inicio."
+
+msgid "Weiter einrichten"
+msgstr "Seguir con la configuración"
+
+msgid ""
+"Der Sicherungsordner liegt auf einem eingehängten Laufwerk. Crosswalk prüft "
+"normalerweise, ob das Netzlaufwerk wirklich verbunden ist. Die nötige Angabe"
+" ermittelt Crosswalk bei „Fertig“ selbst; ändern lässt sie sich später in "
+"den Einstellungen unter „Erweitert“."
+msgstr ""
+"La carpeta de la copia de seguridad está en una unidad montada. Crosswalk "
+"comprueba normalmente que la unidad de red esté realmente conectada. "
+"Crosswalk determina el dato necesario por sí mismo al pulsar «Listo»; se "
+"puede cambiar más tarde en los ajustes, en «Avanzado»."

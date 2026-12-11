@@ -1048,9 +1048,6 @@ msgstr "Continue the backup on this computer"
 msgid "Sicherung wird eingelesen …"
 msgstr "Backup is being read in …"
 
-msgid "Sicherung wird fortgeführt – vorhandene Daten bleiben erhalten."
-msgstr "Backup is being continued – existing data is kept."
-
 msgid "Sicherung wird gelesen …"
 msgstr "Backup is being read …"
 
@@ -1066,9 +1063,6 @@ msgid ""
 msgstr ""
 "Backup folder saved – the first check is running. With many files this can "
 "take a while."
-
-msgid "Sicherungsordner gespeichert."
-msgstr "Backup folder saved."
 
 msgid "Sicherungsordner nicht erreichbar"
 msgstr "Backup folder not reachable"
@@ -1781,6 +1775,9 @@ msgstr ""
 "Existing backup adopted: %d identical files known, everything else at the "
 "target stays untouched."
 
+msgid "Crosswalk wurde auf Version %s aktualisiert – starte neu."
+msgstr "Crosswalk was updated to version %s – restarting."
+
 msgid "Crosswalk wurde beim letzten Mal nicht ordnungsgemäß beendet (%s)."
 msgstr "Crosswalk was not shut down properly last time (%s)."
 
@@ -2127,3 +2124,38 @@ msgstr ""
 "Exclusion list from version 1.5.x detected and replaced by the improved "
 "default list (project history .git and folders named “Cache” are backed up "
 "again now)."
+
+msgid "Suche vorhandene Sicherung …"
+msgstr "Searching for an existing backup …"
+
+msgid "Richte Sicherung ein …"
+msgstr "Setting up the backup …"
+
+msgid "Suche vorhandene Sicherung … ({anzahl} Datei)"
+msgid_plural "Suche vorhandene Sicherung … ({anzahl} Dateien)"
+msgstr[0] "Searching for an existing backup … ({anzahl} file)"
+msgstr[1] "Searching for an existing backup … ({anzahl} files)"
+
+msgid "Einrichtung abbrechen?"
+msgstr "Cancel setup?"
+
+msgid ""
+"Die zurückgeholten Dateien bleiben auf diesem Rechner. Eingerichtet wird "
+"nichts; beim nächsten Start fragt Crosswalk erneut."
+msgstr ""
+"The restored files stay on this computer. Nothing will be set up; Crosswalk "
+"will ask again at the next start."
+
+msgid "Weiter einrichten"
+msgstr "Continue setup"
+
+msgid ""
+"Der Sicherungsordner liegt auf einem eingehängten Laufwerk. Crosswalk prüft "
+"normalerweise, ob das Netzlaufwerk wirklich verbunden ist. Die nötige Angabe"
+" ermittelt Crosswalk bei „Fertig“ selbst; ändern lässt sie sich später in "
+"den Einstellungen unter „Erweitert“."
+msgstr ""
+"The backup folder is on a mounted drive. Crosswalk normally checks that the "
+"network drive is really connected. Crosswalk determines the required entry "
+"itself when you click “Done”; you can change it later in the settings under "
+"“Advanced”."

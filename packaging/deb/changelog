@@ -1,0 +1,49 @@
+crosswalk (1.0.7-1) unstable; urgency=medium
+
+  * Own APT repository at https://crosswalk.f43.de/apt: the new
+    crosswalk-apt-source package installs the source entry and the
+    public key, so the software store can offer, update and remove
+    Crosswalk (AppStream DEP-11 catalog with the Package mapping).
+    packaging/apt/paketquelle.py builds and signs the repository.
+  * Self-restart after a package update: the package ships the program
+    version in /usr/lib/crosswalk/VERSION; an instance running from the
+    package checks every minute and re-executes itself after an update
+    once no wizard or dialog is open and the backup has stopped
+    cleanly.
+  * Recommends: crosswalk-apt-source.
+
+ -- Stefan Fehr <4680256+raidieschen@users.noreply.github.com>  Fri, 11 Dec 2026 18:00:00 +0100
+
+crosswalk (1.0.6-1) unstable; urgency=medium
+
+  * Setup wizard: "Cancel" button on every page (bottom left); Escape
+    works the same. Cancelling writes nothing, keeps a paused backup
+    paused until the program ends, and asks again at the next start.
+  * After a completed restore during setup, cancelling asks once what
+    happens to the restored files.
+  * The network-drive check hint in the wizard now says "Finish"
+    instead of "Save"/"Advanced".
+
+ -- Stefan Fehr <4680256+raidieschen@users.noreply.github.com>  Fri, 11 Dec 2026 03:30:00 +0100
+
+crosswalk (1.0.5-1) unstable; urgency=medium
+
+  * Setup wizard: collect all choices first, write the configuration and
+    start the backup only on "Finish" (no backup runs after step 1).
+  * Show a progress line with a live counter while looking for an
+    existing backup, and bring the choice card into view.
+  * Keep the backup paused while restoring during setup.
+  * control: single-line Depends (lintian E: multiline-field).
+  * Add changelog.Debian.gz (lintian E: no-changelog).
+  * Add manual pages crosswalk.1 and crosswalk.de.1
+    (lintian W: no-manual-page).
+
+ -- Stefan Fehr <4680256+raidieschen@users.noreply.github.com>  Thu, 10 Dec 2026 18:00:00 +0100
+
+crosswalk (1.0.4-1) unstable; urgency=medium
+
+  * First Debian package: program in /usr/lib/crosswalk, starter
+    /usr/bin/crosswalk, menu entry, icons, AppStream metadata and the
+    inotify sysctl drop-in.
+
+ -- Stefan Fehr <4680256+raidieschen@users.noreply.github.com>  Tue, 01 Dec 2026 21:00:00 +0100

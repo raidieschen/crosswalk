@@ -9,10 +9,17 @@ Zurück-Pfeil in der Kopfleiste, Schrittanzeige „Schritt n von 3",
 unten rechts der primäre Knopf der Seite:
 
 1. Sicherungsordner auf dem Netzlaufwerk eintragen – „Weiter" prüft
-   die Verbindung und speichert; bei Problemen bleibt der Assistent
-   auf der Seite und erklärt in Klartext, was nicht passt.
+   die Verbindung (mit Statuszeile und Spinner); bei Problemen bleibt
+   der Assistent auf der Seite und erklärt in Klartext, was nicht
+   passt. Liegt im Ziel bereits eine Sicherung, zählt eine Suche mit
+   laufender Zahl den Bestand und bietet drei Wege an.
 2. Deine Ordner: Was du im Dateimanager siehst – alles angeschaltet.
 3. Programmdaten: erkannte Bausteine mit Schaltern und Erklärung.
+
+1.0.5: Gesammelt wird in allen Schritten nur – gespeichert und
+gestartet wird ausschließlich über :class:`einrichtung.Einrichtung`
+bei „Fertig" (Befund A1–A3: vorher lief die Sicherung schon nach
+Schritt 1 mit der Standardauswahl an).
 """
 from __future__ import annotations
 
@@ -28,6 +35,7 @@ from gi.repository import Adw, GLib, Gtk
 from ..i18n import _, ngettext
 from .. import presets as _presets
 from ..anzeige import systemgrenze_angebot
+from ..einrichtung import Einrichtung, bestand_zaehlen
 from ..engine import SyncEngine
 from ..selection import SelectionModel
 from . import compat
@@ -43,11 +51,22 @@ class SetupWizard(Adw.Window):
         self.engine = engine
         self._on_finished = on_finished
         self._aufbau = False
+        # 1.0.5: sammelt alle Angaben, führt erst bei „Fertig" aus
+        self.einrichtung = Einrichtung(engine)
+        # Laufnummer: Ergebnisse überholter Prüfungen/Suchen (Ordner
+        # zwischenzeitlich geändert) werden verworfen
+        self._lauf = 0
+        self._suche_abbruch: threading.Event | None = None
         # Auswahl-Zwischenstand (wird erst am Ende gespeichert)
         self._excluded: set[str] = set(
             engine.config.get("excluded_toplevel", []))
         self._presets_on: set[str] = set(
             engine.config.get("presets_enabled", []))
+        # 1.0.6: „Abbrechen" auf jeder Seite (Liste fürs Sperren,
+        # solange „Fertig" läuft); merkt, ob bereits zurückgeholt
+        # wurde – nur dann gibt es vor dem Beenden eine Rückfrage.
+        self._abbruch_knoepfe: list[Gtk.Button] = []
+        self._zurueckgeholt = False
 
         self.set_default_size(720, 560)
         self.set_modal(True)
@@ -57,6 +76,14 @@ class SetupWizard(Adw.Window):
         self.nav = compat.NavigationView()
         self.toast_overlay.set_child(self.nav)
         self.set_content(self.toast_overlay)
+
+        # Escape wirkt wie „Abbrechen" (1.0.6).
+        kuerzel = Gtk.ShortcutController()
+        kuerzel.add_shortcut(Gtk.Shortcut(
+            trigger=Gtk.ShortcutTrigger.parse_string("Escape"),
+            action=Gtk.CallbackAction.new(self._escape),
+        ))
+        self.add_controller(kuerzel)
 
         self._build_step1()
         self._build_step2()
@@ -96,10 +123,20 @@ class SetupWizard(Adw.Window):
         aussen = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         aussen.append(scroll)
         fuss = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        fuss.set_halign(Gtk.Align.END)
         fuss.set_margin_top(6)
         fuss.set_margin_bottom(16)
+        fuss.set_margin_start(20)
         fuss.set_margin_end(20)
+        # 1.0.6: „Abbrechen" sitzt auf jeder Seite unten links,
+        # bewusst unauffällig (kein suggested-action).
+        abbruch = Gtk.Button(label=_("Abbrechen"))
+        abbruch.add_css_class("pill")
+        abbruch.connect("clicked", self._abbrechen)
+        fuss.append(abbruch)
+        self._abbruch_knoepfe.append(abbruch)
+        mitte = Gtk.Box()
+        mitte.set_hexpand(True)
+        fuss.append(mitte)
         knopf = Gtk.Button(label=knopf_text)
         knopf.add_css_class("suggested-action")
         knopf.add_css_class("pill")
@@ -111,6 +148,67 @@ class SetupWizard(Adw.Window):
             aussen,
             mit_zurueck=schritt > 1)
         return seite, inhalt, knopf
+
+    # ------------------------------------------------------- Abbrechen
+    def _escape(self, *_args) -> bool:
+        """Escape-Taste: wirkt wie der Knopf „Abbrechen" (1.0.6) –
+        außer er ist gerade gesperrt („Fertig" läuft schon)."""
+        if self._abbruch_knoepfe and self._abbruch_knoepfe[0].get_sensitive():
+            self._abbrechen()
+        return True
+
+    def _abbrechen(self, *_args) -> None:
+        """„Abbrechen" auf jeder Seite: ohne Rückfrage beenden –
+        verloren gehen nur die Eingaben im Assistenten. Ausnahme: Es
+        wurde schon zurückgeholt – dann liegt erklärungsbedürftig
+        etwas auf dem Rechner, also erst fragen (1.0.6)."""
+        if self._zurueckgeholt:
+            self._abbruch_nach_zurueckholen_fragen()
+            return
+        self._beenden_ohne_einrichtung()
+
+    def _abbruch_nach_zurueckholen_fragen(self) -> None:
+        """Rückfrage nach abgeschlossenem „Zurückholen" (1.0.6)."""
+        def antwort(antwort_id: str) -> None:
+            if antwort_id == "beenden":
+                self._beenden_ohne_einrichtung()
+
+        compat.show_alert(
+            self,
+            _("Einrichtung abbrechen?"),
+            _("Die zurückgeholten Dateien bleiben auf diesem Rechner. "
+            "Eingerichtet wird nichts; beim nächsten Start fragt "
+            "Crosswalk erneut."),
+            [
+                ("weiter", _("Weiter einrichten"), ""),
+                ("beenden", _("Beenden"), "destructive"),
+            ],
+            antwort,
+            default="weiter",
+            cancel="weiter",
+        )
+
+    def _beenden_ohne_einrichtung(self) -> None:
+        """Ende ohne Einrichtung: laufende Suche abbrechen (spätere
+        Ergebnisse gehen über die Laufnummer ins Leere), Vormerkungen
+        zurücknehmen – ohne zu speichern oder etwas zu starten –,
+        Fenster zu, Crosswalk ganz beenden (wie „Beenden" in der
+        Leiste). Beim nächsten Start kommt der Assistent wieder, das
+        Ziel fehlt ja in der Konfiguration (1.0.6)."""
+        self._lauf += 1
+        if self._suche_abbruch is not None:
+            self._suche_abbruch.set()
+            self._suche_abbruch = None
+        self.einrichtung.abbrechen()
+        self.close()
+        self.app_.quit()
+
+    def _abbruch_sperren(self) -> None:
+        """Sperrt „Abbrechen", solange der Abschluss läuft (1.0.6):
+        Zwischen Systemgrenze-Prüfung und `abschliessen()` darf kein
+        Abbruch mehr dazwischenfahren."""
+        for knopf in self._abbruch_knoepfe:
+            knopf.set_sensitive(False)
 
     def _weiter_zu(self, schritt: int) -> None:
         seiten = {1: self._seite1, 2: self._seite2, 3: self._seite3}
@@ -138,64 +236,124 @@ class SetupWizard(Adw.Window):
         self._step1_inhalt = inhalt
         self.knopf_weiter1 = knopf
         self._bestand_karte: Adw.PreferencesGroup | None = None
-        self.ziel = TargetSection(
-            self.engine, self, on_saved=self._ziel_gespeichert,
-            kompakt=True)
+        self.ziel = TargetSection(self.engine, self, kompakt=True)
         for gruppe in self.ziel.groups:
             inhalt.append(gruppe)
+        # Statuszeile mit Spinner (1.0.5/A1): Prüfung und Suche sagen
+        # sichtbar, was gerade läuft – kein Eindruck von Stillstand.
+        status = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        status.set_margin_top(4)
+        self._status_spinner = Gtk.Spinner()
+        self._status_label = Gtk.Label(label="", xalign=0.0)
+        self._status_label.add_css_class("dim-label")
+        status.append(self._status_spinner)
+        status.append(self._status_label)
+        status.set_visible(False)
+        self._status_box = status
+        inhalt.append(status)
+        self.ziel.edit_target.connect("changed", self._ziel_geaendert)
         knopf.connect("clicked", self._weiter1_geklickt)
 
+    # -------------------------------------------------- Statuszeile
+    def _status_anzeigen(self, text: str) -> None:
+        self._status_label.set_label(text)
+        self._status_box.set_visible(True)
+        self._status_spinner.start()
+
+    def _status_setzen(self, lauf: int, text: str) -> bool:
+        if lauf != self._lauf:
+            return False  # Meldung eines überholten Laufs
+        self._status_label.set_label(text)
+        return False
+
+    def _status_verbergen(self) -> None:
+        self._status_spinner.stop()
+        self._status_box.set_visible(False)
+
     def _weiter1_geklickt(self, _btn) -> None:
-        """„Weiter" auf Seite 1: Verbindung prüfen, speichern – erst
-        dann blättern. Bei Problemen bleibt der Assistent stehen und
+        """„Weiter" auf Seite 1: Verbindung prüfen (ohne zu speichern,
+        1.0.5), dann nach einer vorhandenen Sicherung suchen – erst
+        danach blättern. Bei Problemen bleibt der Assistent stehen und
         erklärt in Klartext, was nicht passt (Ergebniszeile)."""
         self.knopf_weiter1.set_sensitive(False)
         self.knopf_weiter1.set_label(_("Prüfe …"))
+        self._bestand_karte_entfernen()
+        self._status_anzeigen(_("Prüfe Verbindung …"))
+        self._lauf += 1
+        lauf = self._lauf
 
-        def fertig(ok: bool) -> None:
-            self.knopf_weiter1.set_sensitive(True)
-            self.knopf_weiter1.set_label(_("Weiter"))
-            # Bei ok=False steht der Klartext bereits in der
-            # Ergebniszeile der TargetSection – Seite bleibt.
-            # Bei ok=True hat _ziel_gespeichert die Bestandsprüfung
-            # gestartet; sie blättert selbst weiter.
+        def fertig(ok: bool, ziel: str, mount: str) -> None:
+            if lauf != self._lauf:
+                return  # überholte Prüfung – Ordner wurde geändert
+            if not ok:
+                # Klartext steht bereits in der Ergebniszeile der
+                # TargetSection – Seite bleibt.
+                self._status_verbergen()
+                self.knopf_weiter1.set_sensitive(True)
+                self.knopf_weiter1.set_label(_("Weiter"))
+                return
+            self.einrichtung.ziel_vormerken(ziel, mount)
+            self._bestand_suchen(lauf, ziel)
 
-        self.ziel.pruefen_speichern(fertig)
+        self.ziel.pruefen(fertig)
 
-    def _ziel_gespeichert(self) -> None:
-        self.show_toast(_("Sicherungsordner gespeichert."))
-        self._bestand_pruefen()
+    def _ziel_geaendert(self, *_args) -> None:
+        """Ordner im Eingabefeld geändert: laufende Suche abbrechen,
+        Vormerkung und Karte verwerfen, „Weiter" wieder anbieten.
+        Ergebnisse des überholten Laufs gehen über die Laufnummer ins
+        Leere."""
+        self._lauf += 1
+        if self._suche_abbruch is not None:
+            self._suche_abbruch.set()
+            self._suche_abbruch = None
+        self.einrichtung.ziel_verwerfen()
+        self._bestand_karte_entfernen()
+        self._status_verbergen()
+        self.knopf_weiter1.set_sensitive(True)
+        self.knopf_weiter1.set_label(_("Weiter"))
 
     # ------------------------------------------------ K1.2: Bestand?
-    def _bestand_pruefen(self) -> None:
-        """Liegt im gewählten Sicherungsordner bereits eine Sicherung?"""
-        import os
+    def _bestand_suchen(self, lauf: int, ziel: str) -> None:
+        """Liegt im gewählten Sicherungsordner bereits eine Sicherung?
+        Zählt im Hintergrund mit laufender Zahl in der Statuszeile
+        (1.0.5/A1 – früher minutenlang ohne jede Rückmeldung)."""
+        self._status_anzeigen(_("Suche vorhandene Sicherung …"))
+        abbruch = threading.Event()
+        self._suche_abbruch = abbruch
 
-        ziel = Path(self.engine.config.get("target") or "")
-        if self._bestand_karte is not None:
-            self._step1_inhalt.remove(self._bestand_karte)
-            self._bestand_karte = None
+        def melden(n: int) -> None:
+            text = ngettext(
+                "Suche vorhandene Sicherung … ({anzahl} Datei)",
+                "Suche vorhandene Sicherung … ({anzahl} Dateien)",
+                n).format(anzahl=fmt_count(n))
+            GLib.idle_add(self._status_setzen, lauf, text)
 
         def work() -> None:
-            anzahl = 0
-            groesse = 0
-            neueste = 0.0
-            try:
-                for root, dirs, files in os.walk(ziel):
-                    dirs[:] = [d for d in dirs if d != ".crosswalk"]
-                    for name in files:
-                        try:
-                            st = os.stat(os.path.join(root, name))
-                        except OSError:
-                            continue
-                        anzahl += 1
-                        groesse += st.st_size
-                        neueste = max(neueste, st.st_mtime)
-            except OSError:
-                pass
-            GLib.idle_add(self._bestand_anzeigen, anzahl, groesse, neueste)
+            bestand = bestand_zaehlen(
+                ziel, fortschritt=melden, abbruch=abbruch)
+            GLib.idle_add(self._bestand_fertig, lauf, bestand)
 
         threading.Thread(target=work, daemon=True).start()
+
+    def _bestand_fertig(self, lauf: int, bestand) -> bool:
+        if lauf != self._lauf:
+            return False  # überholte Suche – Ordner wurde geändert
+        self._suche_abbruch = None
+        self._status_verbergen()
+        self.knopf_weiter1.set_label(_("Weiter"))
+        if bestand.abgebrochen:
+            self.knopf_weiter1.set_sensitive(True)
+            return False
+        if bestand.anzahl == 0:
+            # Leerer Ordner – ganz normal weiter zu Schritt 2.
+            self.knopf_weiter1.set_sensitive(True)
+            self._weiter_zu(2)
+            return False
+        # Karte mit den drei Wegen – bis zur Entscheidung bleibt
+        # „Weiter" aus.
+        self._bestand_anzeigen(
+            bestand.anzahl, bestand.groesse, bestand.neueste)
+        return False
 
     def _bestand_anzeigen(self, anzahl: int, groesse: int,
                           neueste: float) -> bool:
@@ -255,6 +413,24 @@ class SetupWizard(Adw.Window):
         # Die Knöpfe gehören zur Karte – beim Umbau gemeinsam entfernen.
         karte._crosswalk_knoepfe = knoepfe  # noqa: SLF001
         self._bestand_knoepfe = [zurueck, weiter, anderer]
+        # Die Entscheidung muss sichtbar werden: Fokus auf den ersten
+        # Knopf und die Knopfreihe in den sichtbaren Ausschnitt holen –
+        # GTK4 rollt bei rein programmatischem Fokus nicht von allein
+        # nach (1.0.5/A1).
+        zurueck.grab_focus()
+
+        def _sichtbar_scrollen() -> bool:
+            eltern = knoepfe.get_parent()
+            while (eltern is not None
+                   and not isinstance(eltern, Gtk.ScrolledWindow)):
+                eltern = eltern.get_parent()
+            if eltern is not None:
+                einstellung = eltern.get_vadjustment()
+                einstellung.set_value(
+                    einstellung.get_upper() - einstellung.get_page_size())
+            return False
+
+        GLib.idle_add(_sichtbar_scrollen)
         return False
 
     def _bestand_karte_entfernen(self) -> None:
@@ -266,30 +442,35 @@ class SetupWizard(Adw.Window):
             self._bestand_karte = None
 
     def _bestand_fortfuehren(self, _btn) -> None:
-        """Bestehende Sicherung weiterführen (K1.2): identische Dateien
-        werden beim ersten Abgleich in die Übertragungsliste aufgenommen,
-        alles andere bleibt unangetastet."""
-        self.engine.config.set("adopt_existing_on_start", True)
-        self.engine.config.save()
+        """Bestehende Sicherung weiterführen (K1.2): vormerken – die
+        Übernahme identischer Dateien in die Übertragungsliste wird
+        erst mit „Fertig" wirksam, alles andere bleibt unangetastet."""
+        self.einrichtung.fortfuehren_vormerken()
         self._bestand_karte_entfernen()
-        self.show_toast(
-            _("Sicherung wird fortgeführt – vorhandene Daten bleiben "
-            "erhalten."))
         self._weiter_zu(2)
 
     def _bestand_anderer_ordner(self, _btn) -> None:
+        self.einrichtung.ziel_verwerfen()
         self._bestand_karte_entfernen()
+        self.knopf_weiter1.set_sensitive(True)
         self.ziel.edit_target.grab_focus()
 
     def _bestand_zurueckholen(self, _btn) -> None:
-        """Wiederherstellungs-Assistent (K2.4) über der Einrichtung."""
+        """Wiederherstellungs-Assistent (K2.4) über der Einrichtung.
+        Vorher hält die Sicherung an und das Ziel steht im Speicher
+        bereit (1.0.5/A3 – sonst legte die laufende Sicherung frische
+        Programmdaten über die gesicherten)."""
         from .restore_wizard import RestoreWizard
+
+        self.einrichtung.zurueckholen_vorbereiten()
 
         def fertig() -> None:
             # Nach dem Zurückholen sind Quelle und Sicherung identisch –
-            # Übernahme einplanen und normal weiter.
-            self.engine.config.set("adopt_existing_on_start", True)
-            self.engine.config.save()
+            # Übernahme vormerken und normal weiter. 1.0.6: merken, dass
+            # Dateien auf diesem Rechner liegen – „Abbrechen" fragt dann
+            # vor dem Beenden einmal nach.
+            self._zurueckgeholt = True
+            self.einrichtung.fortfuehren_vormerken()
             self._bestand_karte_entfernen()
             self._weiter_zu(2)
 
@@ -421,6 +602,7 @@ class SetupWizard(Adw.Window):
         # ist möglich, dann gelten 0b/0c.
         self.knopf_fertig.set_sensitive(False)
         self.knopf_fertig.set_label(_("Prüfe Systemeinstellung …"))
+        self._abbruch_sperren()
         sel = self._home_selection()
 
         def work() -> None:
@@ -488,16 +670,13 @@ class SetupWizard(Adw.Window):
         )
 
     def _abschliessen(self) -> None:
-        cfg = self.engine.config
-        cfg.set("excluded_toplevel", sorted(self._excluded))
-        cfg.set("presets_enabled", sorted(self._presets_on))
-        cfg.save()
-        # Zeitpunkt der Einrichtung merken – steuert u. a. den
-        # entschärften Notbremse-Dialog in den ersten 24 Stunden (K1.3).
-        import time as _time
-
-        self.engine.state_db.stat_set("setup_ts", str(_time.time()))
-        self.engine.reload_config()
+        # 1.0.5: Erst hier wird gespeichert und die Sicherung gestartet
+        # – alles in einem Zug über die Einrichtung.
+        self.knopf_fertig.set_sensitive(False)
+        self.knopf_fertig.set_label(_("Richte Sicherung ein …"))
+        self._abbruch_sperren()
+        self.einrichtung.abschliessen(
+            sorted(self._excluded), sorted(self._presets_on))
         self.close()
         if self._on_finished is not None:
             self._on_finished()

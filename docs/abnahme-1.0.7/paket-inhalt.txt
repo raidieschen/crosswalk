@@ -1,0 +1,26 @@
+== dpkg-deb -c crosswalk (Auszug) ==
+-rw-r--r-- root/root         6 2026-12-11 21:03 ./usr/lib/crosswalk/VERSION
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./usr/share/man/de/
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./usr/share/man/de/man1/
+-rw-r--r-- root/root      1867 2026-12-11 21:03 ./usr/share/man/de/man1/crosswalk.1.gz
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./usr/share/man/man1/
+-rw-r--r-- root/root      1795 2026-12-11 21:03 ./usr/share/man/man1/crosswalk.1.gz
+(vollständig: 105 Einträge)
+
+== dpkg-deb -c crosswalk-apt-source ==
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./etc/
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./etc/apt/
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./etc/apt/keyrings/
+-rw-r--r-- root/root       449 2026-12-11 18:55 ./etc/apt/keyrings/crosswalk.asc
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./etc/apt/sources.list.d/
+-rw-r--r-- root/root       148 2026-12-11 16:15 ./etc/apt/sources.list.d/crosswalk.sources
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./usr/
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./usr/share/
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./usr/share/doc/
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./usr/share/doc/crosswalk-apt-source/
+-rw-r--r-- root/root       244 2026-12-11 21:03 ./usr/share/doc/crosswalk-apt-source/changelog.Debian.gz
+-rw-r--r-- root/root       828 2026-12-11 16:15 ./usr/share/doc/crosswalk-apt-source/copyright
+drwxr-xr-x root/root         0 2026-12-11 21:03 ./usr/share/lintian/
+drwxr-xr-x root/root         0 2026-12-11 20:50 ./usr/share/lintian/overrides/
+-rw-r--r-- root/root       198 2026-12-11 20:50 ./usr/share/lintian/overrides/crosswalk-apt-source

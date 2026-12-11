@@ -9,6 +9,80 @@ steht in `docs/historie/CHANGELOG-vor-0.2.2.md`. Crosswalk ist ein
 **Backup-Werkzeug**: Es sichert einseitig vom Rechner auf das
 Netzlaufwerk und gleicht nichts in zwei Richtungen ab.
 
+## 1.0.7 – Eigene Paketquelle, Selbst-Neustart
+
+Paketversion **1.0.7-1**; neu daneben **`crosswalk-apt-source_1.0-1_all.deb`**.
+
+- **Eigene Paketquelle** (`https://crosswalk.f43.de/apt`): Das neue
+  Paket `crosswalk-apt-source` trägt Quell-Eintrag und öffentlichen
+  Schlüssel ein. Damit kann der Software-Store Crosswalk anzeigen,
+  aktualisieren und sauber deinstallieren (bisher blieb ein per
+  Doppelklick installiertes Paket nach einem Store-Neustart
+  „verwaist"). `packaging/apt/paketquelle.py` baut und signiert die
+  Quelle samt AppStream-Katalog (DEP-11) und Symbolen – wiederholbar
+  und ohne Netz. Signiert wird nur bei Stefan; im Quelltext liegt nur
+  der öffentliche Schlüssel.
+- **Selbst-Neustart nach einem Paket-Update:** Das Paket legt die
+  Programmversion in `/usr/lib/crosswalk/VERSION` ab. Eine aus dem
+  Paket laufende Instanz prüft einmal pro Minute und ersetzt sich
+  nach einem Update selbst – offene Assistenten und Dialoge wartet
+  sie ab, die Sicherung wird vorher sauber beendet. Bis dahin lief
+  nach einem Update bis zur nächsten Anmeldung noch die alte Instanz.
+- **Doku:** Neu `docs/PAKETQUELLE.md` (Schlüssel erzeugen, Quelle
+  bauen und signieren, hochladen); README beschreibt den neuen
+  Installationsweg über die Paketquelle.
+
+## 1.0.6 – Einrichtung abbrechen
+
+Paketversion **1.0.6-1**.
+
+- **„Abbrechen" auf jeder Seite des Einrichtungs-Assistenten** (unten
+  links), Escape wirkt genauso: Crosswalk endet, ohne etwas zu
+  speichern oder zu starten, und fragt beim nächsten Start erneut.
+  Eine angehaltene Sicherung bleibt bis zum Programmende angehalten.
+- **Einmalige Rückfrage** vor dem Beenden, wenn im Assistenten schon
+  Dateien zurückgeholt wurden (sie bleiben auf dem Rechner).
+- **Hinweistext korrigiert:** Die „Netzlaufwerk-Prüfung fehlt"-Zeile
+  im Assistenten nennt jetzt „Fertig" statt „Speichern"/„Erweitert";
+  auf der Einstellungen-Seite bleibt der bisherige Text.
+- Handbuchseiten (`man crosswalk`) auf 1.0.6; die eigene Paketquelle
+  kommt mit 1.0.7.
+
+## 1.0.5 – Einrichtung erst am Ende, Paketpflege
+
+Der Einrichtungs-Assistent sammelt jetzt nur noch und richtet erst mit
+„Fertig" ein: Vorher wird weder gespeichert noch gesichert – die
+Sicherung läuft nicht mehr schon nach Schritt 1 mit der
+Standardauswahl an, und ein in Schritt 2 abgeschalteter Ordner kommt
+nie im Ziel an. Beim „Zurückholen" hält die Sicherung vorher an, das
+Ziel steht nur im Speicher. Die Suche nach einer vorhandenen Sicherung
+zeigt eine laufende Zahl (vorher: minutenlang ohne Rückmeldung), und
+die Karte mit den drei Wegen erscheint sichtbar im Bild. Bricht man
+ab, ist nichts eingerichtet und der Assistent kommt beim nächsten
+Start wieder. Paket `1.0.5-1`: `Depends` jetzt einzeilig, dazu neu das
+Debian-Änderungsprotokoll und Handbuchseiten auf Englisch und Deutsch
+(`man crosswalk`) – die drei lintian-Befunde von `1.0.4-1` sind damit
+geschlossen. Am Sicherungsverhalten selbst ändert sich nichts.
+
+## 1.0.4 – Debian-Paket
+
+Crosswalk gibt es jetzt als Debian-Paket **`crosswalk_1.0.4-1_all.deb`**:
+Doppelklick, im Software-Store „Installieren" – fertig. Das Paket
+bringt Programm (`/usr/lib/crosswalk`), Starter (`/usr/bin/crosswalk`),
+Menüeintrag, Symbole, AppStream-Daten und die Systemgrenze für die
+Echtzeit-Überwachung (`/usr/lib/sysctl.d/60-crosswalk-inotify.conf`)
+mit; die Hilfe findet README und Änderungsprotokoll auch im Paket
+(`/usr/share/crosswalk`). Bau aus dem Quelltext:
+`bash packaging/deb/build.sh` (nur Bash, Coreutils und `dpkg-deb`).
+Autostart aus dem Paket heraus verweist auf `/usr/bin/crosswalk`
+(mit `TryExec`, damit nach dem Entfernen des Pakets kein Fehlstart
+passiert). Keine automatische Ablösung: Wer mit `install.sh`
+installiert hat, entfernt das vor dem Paket mit `uninstall.sh`;
+`install.sh` verweigert sich neben einem installierten Paket.
+Bekannte Grenze: Nach einem Paket-Update läuft bis zur nächsten
+Anmeldung noch die vorherige Instanz. Am Sicherungsverhalten selbst
+ändert sich nichts.
+
 ## 1.0.3 – Protokoll in der eingestellten Sprache
 
 Das Protokoll erscheint in der eingestellten Sprache (Deutsch,

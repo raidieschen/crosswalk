@@ -1,0 +1,23 @@
+groff – Stellungnahme 1.0.6
+===========================
+
+groff ist in dieser Entwicklungsumgebung weder vorhanden noch
+installierbar (kein root, kein Netz); die Abnahmetests
+`test_handbuchseite_rendert_ohne_warnung[en|de]` ueberspringen hier.
+Beim Pruefer renderte 1.0.5 ohne Warnung; an den Handbuchseiten haben
+sich gegenueber 1.0.5 nur Datum/Versionszeile in `.TH` und je ein
+Satz zum Abbrechen/Cancel in der Beschreibung geaendert – gleiche
+Makros (.SH/.TP), keine neuen Konstrukte.
+
+Ersatzpruefungen hier (alle gruen):
+
+- `.TH` mit Datum und „Crosswalk 1.0.6" in beiden Sprachen
+  (Abnahmetest `test_handbuchseite_th_zeile`, vergleicht gegen
+  `__version__`).
+- Pflichtabschnitte, Optionen, >=60 Woerter, FILES-Pflichtdateien,
+  kein „sync"-Teilwort, keine privaten Angaben (Abnahmetests
+  `test_handbuchseite_*`).
+- gzip-Header ohne Namens-Flag, MTIME genullt (Abnahmetest
+  `test_handbuchseiten_gzip_header`).
+
+Der groff-Lauf ist beim Praxisnachweis nachzuholen.
