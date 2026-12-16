@@ -2226,3 +2226,12 @@ msgstr ""
 "normalement que le lecteur réseau est vraiment connecté. Crosswalk détermine"
 " lui-même l’indication nécessaire quand vous cliquez sur « Terminé » ; vous "
 "pourrez la modifier plus tard dans les paramètres sous « Avancé »."
+
+msgid "Autostart eingerichtet – Crosswalk startet ab jetzt bei jeder Anmeldung."
+msgstr "Démarrage automatique configuré – Crosswalk démarre désormais à chaque connexion."
+
+msgid "Autostart konnte nicht eingerichtet werden: %s"
+msgstr "Le démarrage automatique n’a pas pu être configuré: %s"
+
+msgid "Autostart konnte nicht entfernt werden: %s"
+msgstr "L’entrée de démarrage automatique n’a pas pu être supprimée: %s"

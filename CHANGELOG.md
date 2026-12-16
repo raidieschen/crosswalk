@@ -9,6 +9,31 @@ steht in `docs/historie/CHANGELOG-vor-0.2.2.md`. Crosswalk ist ein
 **Backup-Werkzeug**: Es sichert einseitig vom Rechner auf das
 Netzlaufwerk und gleicht nichts in zwei Richtungen ab.
 
+## 1.0.8 – Ein Paket, Autostart ab der Einrichtung
+
+Paketversion **1.0.8-1**; es gibt nur noch dieses eine Paket.
+
+- **Ein Paket:** `crosswalk` trägt Quell-Eintrag
+  (`/etc/apt/sources.list.d/crosswalk.sources`) und öffentlichen
+  Schlüssel (`/etc/apt/keyrings/crosswalk.asc`) jetzt selbst ein –
+  `crosswalk-apt-source` entfällt ersatzlos. Beide Dateien sind
+  conffiles: `remove` behält sie (der Store findet Crosswalk weiter),
+  `purge` entfernt sie. Die lintian-Regel gegen selbst eingetragene
+  Paketquellen gilt für Pakete im Debian-Archiv; für dieses
+  Drittanbieter-Paket steht genau eine begründete Ausnahme.
+- **Autostart ab der Einrichtung:** Nach einer Paket-Installation legte
+  bisher niemand den Autostart-Eintrag an – nach dem nächsten Neustart
+  lief keine Sicherung, ohne jeden Hinweis. Jetzt richtet „Fertig" im
+  Assistenten den Eintrag ein, und jeder Start aus dem Paket holt es
+  nach (z. B. beim Umstieg von `install.sh`). Genau einmal: Wer den
+  Autostart in den Einstellungen abschaltet, behält ihn abgeschaltet
+  (Merker in der Zustandsdatenbank dieses Rechners, nicht in den
+  Einstellungen).
+- **Schalter ohne Fehlmeldung:** `autostart.enable()`/`disable()`
+  liefern jetzt einen Rückgabewert – der Schalter „Automatisch mit dem
+  Notebook starten" meldete bisher bei jedem erfolgreichen Schalten
+  irrtümlich einen Fehler.
+
 ## 1.0.7 – Eigene Paketquelle, Selbst-Neustart
 
 Paketversion **1.0.7-1**; neu daneben **`crosswalk-apt-source_1.0-1_all.deb`**.

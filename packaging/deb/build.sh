@@ -80,7 +80,7 @@ Section: utils
 Priority: optional
 Homepage: https://crosswalk.f43.de
 Depends: python3 (>= 3.12), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, gir1.2-ayatanaappindicator3-0.1, adwaita-icon-theme, python3-watchdog, dconf-cli
-Recommends: pkexec, crosswalk-apt-source
+Recommends: pkexec
 Description: Real-time backup of your home folder to a NAS
  Crosswalk watches your home folder and copies new and changed files to
  your network storage (NAS) right away. Older versions of files and a
@@ -88,6 +88,10 @@ Description: Real-time backup of your home folder to a NAS
  Synology NAS: set up once, then it runs quietly in the background.
 EOF
 cp -a "$HIER/steuer/postinst" "$P/DEBIAN/postinst"
+# Quell-Eintrag und Schlüssel sind conffiles: remove behält sie (der
+# Store findet Crosswalk weiter), purge entfernt sie (1.0.8).
+printf '%s\n' /etc/apt/sources.list.d/crosswalk.sources \
+    /etc/apt/keyrings/crosswalk.asc > "$P/DEBIAN/conffiles"
 
 # 6. md5sums über alle Nutzdaten (DEBIAN selbst gehört nicht hinein).
 (

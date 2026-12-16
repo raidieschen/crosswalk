@@ -2159,3 +2159,12 @@ msgstr ""
 "network drive is really connected. Crosswalk determines the required entry "
 "itself when you click “Done”; you can change it later in the settings under "
 "“Advanced”."
+
+msgid "Autostart eingerichtet – Crosswalk startet ab jetzt bei jeder Anmeldung."
+msgstr "Autostart set up – Crosswalk now starts at every login."
+
+msgid "Autostart konnte nicht eingerichtet werden: %s"
+msgstr "Could not set up autostart: %s"
+
+msgid "Autostart konnte nicht entfernt werden: %s"
+msgstr "Could not remove the autostart entry: %s"

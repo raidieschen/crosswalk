@@ -1,0 +1,97 @@
+== Paket in dieser Probe ==
+6fd0211f0113fcb56ffe2116c1fd1681acb6f11e892a7107905f2b6eca6a15d4  apt-probe/pool/main/c/crosswalk/crosswalk_1.0.8-1_all.deb
+
+== Release ==
+Origin: Crosswalk
+Label: Crosswalk
+Suite: stable
+Codename: stable
+Date: Wed, 16 Dec 2026 10:03:55 GMT
+Architectures: amd64 arm64
+Components: main
+Description: Crosswalk package repository
+MD5Sum:
+ 6a48787978cc648ef0c5c823e9ff5f31              886 main/binary-amd64/Packages
+ 2b9a7b39b1f6e01af28fc76668bfe85f              593 main/binary-amd64/Packages.gz
+ 6a48787978cc648ef0c5c823e9ff5f31              886 main/binary-arm64/Packages
+ 2b9a7b39b1f6e01af28fc76668bfe85f              593 main/binary-arm64/Packages.gz
+ 798bd949bf778ca9462bcf6708c47b8e             1749 main/dep11/Components-amd64.yml
+ 8566677b2bf20f04fc663ebdf8c3deba              813 main/dep11/Components-amd64.yml.gz
+ 798bd949bf778ca9462bcf6708c47b8e             1749 main/dep11/Components-arm64.yml
+ 8566677b2bf20f04fc663ebdf8c3deba              813 main/dep11/Components-arm64.yml.gz
+ c09ebbd5049564d5323a71110ffd3d1c            30720 main/dep11/icons-128x128.tar
+ c4c8aba815f16c7396e55a4f02c53c60            21599 main/dep11/icons-128x128.tar.gz
+ 9515ceb0a9cd4e873f881b618bec43a5            71680 main/dep11/icons-128x128@2.tar
+ b67780d6cb897ac39f142b6d7680db38            69917 main/dep11/icons-128x128@2.tar.gz
+ 98d901cceab8ffda8400892e94652317            10240 main/dep11/icons-64x64.tar
+ 9c780a8cfa53722b6ecbfd5f6b2f906c             7310 main/dep11/icons-64x64.tar.gz
+ c09ebbd5049564d5323a71110ffd3d1c            30720 main/dep11/icons-64x64@2.tar
+ c4c8aba815f16c7396e55a4f02c53c60            21599 main/dep11/icons-64x64@2.tar.gz
+SHA256:
+ e5427b26a3a4808cfaf2645efbe6cd6f1587dea0a5778db386190727984b9758              886 main/binary-amd64/Packages
+ bf323d821f02b1497c920e1e45e8d4bc2061020d758abb3a52b247a173dcf426              593 main/binary-amd64/Packages.gz
+ e5427b26a3a4808cfaf2645efbe6cd6f1587dea0a5778db386190727984b9758              886 main/binary-arm64/Packages
+ bf323d821f02b1497c920e1e45e8d4bc2061020d758abb3a52b247a173dcf426              593 main/binary-arm64/Packages.gz
+ 5cb9179748d79bbb3804653ea24ac0f7f5df95b47f71f65ec45507a7a59a312d             1749 main/dep11/Components-amd64.yml
+ f83a433a524feed4f3a3cea2a521b17259cd3a3497837c9a487557cbc6348307              813 main/dep11/Components-amd64.yml.gz
+ 5cb9179748d79bbb3804653ea24ac0f7f5df95b47f71f65ec45507a7a59a312d             1749 main/dep11/Components-arm64.yml
+ f83a433a524feed4f3a3cea2a521b17259cd3a3497837c9a487557cbc6348307              813 main/dep11/Components-arm64.yml.gz
+ 979fbb5e0fa0574c94242897444acec19eadaf3ef5462c620a692ba31f80a8bd            30720 main/dep11/icons-128x128.tar
+ ba76df190b63101a2b9050f1169e7dde956de58543d85932941068803e02c868            21599 main/dep11/icons-128x128.tar.gz
+ 962bdee2c230fc6e96a5dccc2c322bb4b74174f655e0653060a7b3b3e1a96576            71680 main/dep11/icons-128x128@2.tar
+ 0550e8d73fed232b3d53f686bf3864712c4d46e2a3be9d3249888f1e92204239            69917 main/dep11/icons-128x128@2.tar.gz
+ 8f19912cd2f4b5af880dcaa6eb4220ac1d8d0e44fc88fbdd5651f93df0c26956            10240 main/dep11/icons-64x64.tar
+ 5b6da7427246cca33fb748a6f583efd5fb2675f5f52b1641fa2a971e4f34b093             7310 main/dep11/icons-64x64.tar.gz
+ 979fbb5e0fa0574c94242897444acec19eadaf3ef5462c620a692ba31f80a8bd            30720 main/dep11/icons-64x64@2.tar
+ ba76df190b63101a2b9050f1169e7dde956de58543d85932941068803e02c868            21599 main/dep11/icons-64x64@2.tar.gz
+
+== Katalog (Kopf und Symbole) ==
+---
+File: DEP-11
+Version: '0.16'
+Origin: crosswalk
+---
+  cached:
+    - name: crosswalk_de.f43.Crosswalk.png
+      width: 64
+      height: 64
+    - name: crosswalk_de.f43.Crosswalk.png
+      width: 128
+      height: 128
+    - name: crosswalk_de.f43.Crosswalk.png
+      width: 64
+      height: 64
+      scale: 2
+    - name: crosswalk_de.f43.Crosswalk.png
+      width: 128
+      height: 128
+      scale: 2
+ContentRating:
+
+== Packages (amd64) ==
+Package: crosswalk
+Version: 1.0.8-1
+Filename: pool/main/c/crosswalk/crosswalk_1.0.8-1_all.deb
+
+== Dateiliste ==
+/tmp/probebuild-108/apt-probe/dists/stable/Release
+/tmp/probebuild-108/apt-probe/dists/stable/main/binary-amd64/Packages
+/tmp/probebuild-108/apt-probe/dists/stable/main/binary-amd64/Packages.gz
+/tmp/probebuild-108/apt-probe/dists/stable/main/binary-arm64/Packages
+/tmp/probebuild-108/apt-probe/dists/stable/main/binary-arm64/Packages.gz
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/Components-amd64.yml
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/Components-amd64.yml.gz
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/Components-arm64.yml
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/Components-arm64.yml.gz
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/icons-128x128.tar
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/icons-128x128.tar.gz
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/icons-128x128@2.tar
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/icons-128x128@2.tar.gz
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/icons-64x64.tar
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/icons-64x64.tar.gz
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/icons-64x64@2.tar
+/tmp/probebuild-108/apt-probe/dists/stable/main/dep11/icons-64x64@2.tar.gz
+/tmp/probebuild-108/apt-probe/pool/main/c/crosswalk/crosswalk_1.0.8-1_all.deb
+
+== apt-probe.tar.gz sha256 ==
+a5f2573d8b07e840532746bd2a93ded5f348b5b985cede42410d16de195c24fc  /tmp/apt-probe-108.tar.gz

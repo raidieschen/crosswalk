@@ -7,9 +7,9 @@ Aufruf:
     python3 packaging/apt/paketquelle.py --pakete ORDNER --ziel ORDNER
                                          [--schluessel FINGERABDRUCK]
 
-- ``--pakete``: Ordner mit den .deb-Paketen. Erlaubt sind nur
-  ``crosswalk`` und ``crosswalk-apt-source`` – jedes fremde Paket
-  bricht mit Fehler ab.
+- ``--pakete``: Ordner mit den .deb-Paketen. Erlaubt ist nur
+  ``crosswalk`` (seit 1.0.8 trägt das Programm Paketquellen-Eintrag
+  und Schlüssel selbst ein) – jedes fremde Paket bricht mit Fehler ab.
 - ``--ziel``: Wurzel der Paketquelle. Es entstehen ``pool/main/c/crosswalk/``
   mit den Paketen sowie ``dists/stable/`` mit Packages-Dateien
   (binary-amd64, binary-arm64), DEP-11-Katalog und Symbolen und der
@@ -40,7 +40,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ERLAUBTE_PAKETE = ("crosswalk", "crosswalk-apt-source")
+ERLAUBTE_PAKETE = ("crosswalk",)
 KENNUNG = "de.f43.Crosswalk"
 ARCHS = ("amd64", "arm64")
 POOL_PFAD = "pool/main/c/crosswalk"
@@ -105,7 +105,7 @@ def _plain(wert: str) -> str:
 # ------------------------------------------------------------ Pakete
 def _pakete_lesen(ordner: Path) -> list[tuple[Path, dict[str, str], str]]:
     """Liest alle .deb im Ordner. Fremde Pakete → Abbruch (die Quelle
-    enthält ausschließlich crosswalk und crosswalk-apt-source)."""
+    enthält ausschließlich crosswalk)."""
     pakete = []
     for deb in sorted(ordner.glob("*.deb")):
         roh = _steuersatz(deb)
@@ -210,6 +210,10 @@ def _katalog_text(metainfo: Path, desktop: Path) -> str:
             kategorien = [t for t in zeile.partition("=")[2].split(";") if t]
 
     z: list[str] = []
+    # Führender Dokumentanfang: Ohne „---" erkennt AppStream die Datei
+    # nicht als DEP-11-Katalog („No origin found") und entpackt das
+    # Symbolarchiv nie – der Store zeigt dann kein Symbol.
+    z.append("---")
     z.append("File: DEP-11")
     z.append("Version: '0.16'")
     z.append("Origin: crosswalk")
@@ -246,10 +250,14 @@ def _katalog_text(metainfo: Path, desktop: Path) -> str:
     for breite, dichte in ((64, 1), (128, 1), (64, 2), (128, 2)):
         z.append(f"    - name: {SYMBOLNAME}")
         z.append(f"      width: {breite}")
+        # Ohne height verwirft appstreamcli das Symbol beim Laden.
+        z.append(f"      height: {breite}")
         if dichte != 1:
             z.append(f"      scale: {dichte}")
+    # Schema als Schlüssel, leere Map als Wert (DEP-11) – „type:" würde
+    # als Schema „type" gelesen und die Altersfreigabe wäre unbekannt.
     z.append("ContentRating:")
-    z.append(f"  type: {_plain(bewertung)}")
+    z.append(f"  {bewertung}: {{}}")
     z.append("Releases:")
     for version, datum in staende:
         z.append(f"  - version: '{version}'")

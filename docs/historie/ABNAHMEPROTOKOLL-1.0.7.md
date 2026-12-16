@@ -160,3 +160,90 @@ neuen Läufe ersetzt.
 ## N1.4 Einwände
 
 Keine.
+
+---
+
+# Nachtrag 2 (16.12.2026) – Symbol im Software-Store
+
+Auftrag: `Crosswalk-Auftrag-1.0.7-Nachtrag2.md` +
+`acceptance-1.0.7-n2.zip` (Archiv-SHA256
+`bf4bcb9ca100549562f7b2e145650b9c15d749e141360ec8cb17fc303b4efa45`,
+vor Beginn verifiziert; `acceptance/` vollständig ersetzt,
+`SHA256SUMS` 33/33 OK; einzig neu: `test_abnahme_paketquelle_symbole.py`).
+**Keine neuen Pakete, keine neue Version:** Die veröffentlichten
+Pakete bleiben unverändert (`crosswalk_1.0.7-1_all.deb` SHA-256
+`2aa2c92e549147d586fe64c2b8a6d324386967450838a15200112f38cd76ecf4`,
+`crosswalk-apt-source_1.0-1_all.deb` SHA-256
+`fceac7039099c26cc74d14d96fc379966804f6ebebbfe99ad7600aed6d5c88bf`);
+`__version__`, `REVISION`, `apt-source/VERSION`, Changelogs, Metainfo,
+README und Handbuchseiten unverändert.
+
+Vorbemerkung: Der Arbeitsbaum stand zu Beginn dieses Nachtrags
+fälschlich auf einem Vor-1.0.7-Stand und wurde aus dem hash-geprüften
+n1-Archiv (SHA-256 `b53c79b84403503e328c04f28afb5a251ae41e75f999528210208fb50e28d7b8`,
+entspricht dem veröffentlichten GitHub-Stand) vollständig
+wiederhergestellt, bevor irgendetwas geändert wurde.
+
+## N2.1 Umsetzung
+
+| Soll | Änderung | Dateien |
+|---|---|---|
+| Dokumentanfang (2.1, 1.) | `Components-*.yml` beginnt mit `---` (Kommentar im Skript: Ohne ihn erkennt AppStream den Katalog nicht als DEP-11 – „No origin found" – und entpackt das Symbolarchiv nie); `Origin: crosswalk` bleibt ohne Anführungszeichen, das Komponenten-Dokument ist unverändert | `packaging/apt/paketquelle.py` |
+| Symbol-Höhe (2.1, 2.) | Jeder `cached:`-Eintrag erhält `height` gleich `width` (Reihenfolge name, width, height, scale); ohne `height` verwirft appstreamcli das Symbol | `packaging/apt/paketquelle.py` |
+| Altersfreigabe (2.1, 3.) | `ContentRating:` jetzt `oars-1.1: {}` (Schema als Schlüssel, leere Map als Wert). Korrektur meiner Abweichung aus 1.0.7: Der Auftrag 1.0.7 (§4.3) gab `oars-1.1: {}` vor, ich lieferte `type: oars-1.1`; der damalige Abnahmetest prüfte das Schema nicht | `packaging/apt/paketquelle.py` |
+| Doku: nie neu bauen (2.2, 1.) | Abschnitt „Pro Version: Pakete bauen": bereits veröffentlichte Pakete **nie neu bauen** (zweiter Bau derselben Version → andere Datei/Prüfsumme durch Zeitstempel; apt lehnt die Quelle dann ab). Ändert sich nur der Katalog, kommen die veröffentlichten `.deb`-Dateien unverändert in `--pakete`. Hier direkt belegt: Der Nachbau von `crosswalk-apt-source_1.0-1_all.deb` aus dem unveränderten Baum ergab SHA-256 `1479da2ddafa956a41865005f471582e8ad697c69f47b03a1a006f738fc5542d` ≠ veröffentlicht `fceac703…88bf` | `docs/PAKETQUELLE.md` |
+| Doku: Gegenprobe Symbol (2.2, 2.) | Abschnitt „Hochladen": Nach `apt update` muss `ls /var/lib/swcatalog/icons/crosswalk/64x64/` die Datei `crosswalk_de.f43.Crosswalk.png` zeigen; fehlt sie, erklärt `sudo appstreamcli refresh-cache --force`, warum AppStream den Katalog verwirft | `docs/PAKETQUELLE.md` |
+
+Sonst nichts (Auftrag §2.3). Skript-Diff: `diff-paketquelle.txt`.
+
+## N2.2 Testergebnisse (alles neu erzeugt)
+
+| Lauf | Ergebnis |
+|---|---|
+| Basislauf (veröffentlichter Stand + N2-Abnahme, kombiniert `pytest acceptance/ tests/`) | **5 failed, 705 passed, 9 skipped** – exakt die Erwartung für diese Umgebung (5 rot: 2 × Dokumentanfang, Symbolhöhe, Altersfreigabe, Doku-Fallen; die 2 appstreamcli-Läufe überspringen hier; beim Prüfer mit appstreamcli 7 rot, 1 übersprungen) – `basislauf.txt` |
+| Abnahmepaket (`pytest acceptance/`) | **442 grün, 7 übersprungen** (449 Läufe; groff ×2, lintian ×3, appstreamcli ×2) – `volllauf.txt` |
+| Projekttests (`pytest tests/`) | **268 grün, 2 übersprungen** – `projekttests.txt` |
+| GUI-Rauchtest | entfällt (Auftrag §3.2: Programm unverändert) |
+| Extrahiertes Archiv (Zip erneut gelaufen) | **442 grün, 7 übersprungen** – `archiv-lauf.txt` |
+
+Zwischenstand belegt: Vor dem hier dokumentierten Volllauf lief die
+kombinierte Suite (`acceptance/ tests/`) bereits einmal mit
+**710 grün, 9 übersprungen, 0 rot** durch; der Volllauf im Protokoll
+folgt der bisherigen Dateiform (Abnahmepaket allein).
+
+Beobachtung zur Umgebung: Ein Zwischenlauf zeigte 1 rot
+(`test_keine_privaten_angaben`, UnicodeDecodeError) – Ursache war ein
+durch meinen eigenen Katalog-Sichtcheck entstandenes
+`packaging/apt/__pycache__/` (Bytecode), kein Produktfehler; nach
+Bereinigung lief alles grün. Die Übersprungenen hier (9: groff ×2,
+lintian ×3, GUI-Module ×2, appstreamcli ×2) sind reine
+Werkzeug-/Umgebungslücken; die Gesamtzahl liegt um die seit 1.0.6
+dokumentierte Differenz (+1) über der Prüfer-Referenz
+(717 grün + 1 übersprungen).
+
+## N2.3 Probe (keine Pakete)
+
+- Es werden **keine** `.deb`-Dateien geliefert; die veröffentlichten
+  Pakete (Hashes oben) bleiben die einzig gültigen.
+- `apt-probe.tar.gz` (unsigniert, nur zur Ansicht), SHA-256
+  `95be7f46757695870e98e842dce22c95f01100907b78e9f787e550a96d1ab107`
+  – `apt-probe.txt` (Release, Katalog-Kopf, Dateiliste).
+- Beobachtung zur Probe: Der Pool enthält das veröffentlichte
+  crosswalk-Paket (hash-geprüft) und einen **Nachbau** von
+  crosswalk-apt-source aus dem unveränderten Baum (SHA-256
+  `1479da2d…5542d`, s. o.). Der Nachbau weicht nur in Zeitstempeln vom
+  veröffentlichten Paket ab – Inhalt identisch (gleiche Dateimenge,
+  Größen und Steuerdaten wie im Nachweis `paket-inhalt.txt`/
+  `paket-info.txt` aus Nachtrag 1) – und belegt nebenbei die neue
+  Doku-Regel. crosswalk.f43.de ist aus dieser Umgebung per TLS nicht
+  erreichbar, das veröffentlichte apt-source-Paket liegt hier nicht
+  vor; die echte Quelle baut Stefan nach §5 des Auftrags aus den
+  veröffentlichten Paketen.
+- appstreamcli fehlt hier; `test_appstream_versteht_katalog` und
+  `test_store_bekommt_symbol` (der eigentliche Entpack-Nachweis im
+  Mount-Namensraum) laufen beim Prüfer (Referenzlösung:
+  717 grün + 1 übersprungen).
+
+## N2.4 Einwände
+
+Keine.

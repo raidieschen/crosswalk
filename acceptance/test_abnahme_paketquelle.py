@@ -1,4 +1,5 @@
-"""Abnahmetests Crosswalk 1.0.7 – eigene Paketquelle – gestellt vom Prüfer.
+"""Abnahmetests Crosswalk – eigene Paketquelle (1.0.7, ein Paket seit
+1.0.8) – gestellt vom Prüfer.
 
 Diese Datei darf vom Entwickler NICHT verändert werden (Arbeitsauftrag
 „Entwicklungsprozess“, Abschnitt 4). Hält der Entwickler einen Test für
@@ -10,13 +11,15 @@ der Store kann die Metainfo-Datei keinem Paket zuordnen („nothing
 adopted“). Die Zuordnung liefert erst der AppStream-Katalog einer
 Paketquelle (Feld ``Package``).
 
-Festlegungen (Stefan, 10./11.12.2026):
-- Paketquelle unter ``https://crosswalk.f43.de/apt``.
-- Quell-Eintrag und Schlüssel kommen in ein eigenes Paket
-  ``crosswalk-apt-source`` (Debian-Regel: nur Pakete „*-apt-source“ dürfen
-  Paketquellen eintragen; lintian „package-installs-apt-sources“).
+Festlegungen (Stefan):
+- Paketquelle unter ``https://crosswalk.f43.de/apt`` (10.12.2026).
 - Signiert wird nur bei Stefan; der private Schlüssel verlässt seinen
   Rechner nie. Im Quelltext liegt nur der öffentliche Schlüssel.
+- 15.12.2026: **Ein Paket.** ``crosswalk`` trägt Quell-Eintrag und
+  Schlüssel selbst ein; ``crosswalk-apt-source`` entfällt ersatzlos (es
+  war nur auf Stefans Notebook installiert). Die Debian-Regel „nur
+  *-apt-source-Pakete tragen Paketquellen ein“ gilt für Pakete im
+  Debian-Archiv; hier steht dafür genau eine begründete lintian-Ausnahme.
 
 Werkzeuge: ``dpkg-deb`` und ``dpkg`` (Pflicht); ``gpg``, ``gpgv``,
 ``apt-get`` (Ende-zu-Ende-Test, sonst übersprungen); ``yaml`` (PyYAML,
@@ -43,14 +46,14 @@ import crosswalk
 
 WURZEL = Path(__file__).resolve().parent.parent
 APT = WURZEL / "packaging" / "apt"
-QUELLE = WURZEL / "packaging" / "apt-source"
+VORLAGE = WURZEL / "packaging" / "deb" / "paket"
 SKRIPT = APT / "paketquelle.py"
 BAU_PROGRAMM = WURZEL / "packaging" / "deb" / "build.sh"
-BAU_QUELLE = QUELLE / "build.sh"
 KENNUNG = "de.f43.Crosswalk"
 URL = "https://crosswalk.f43.de/apt"
 SCHLUESSEL_PFAD = "/etc/apt/keyrings/crosswalk.asc"
 QUELL_PFAD = "/etc/apt/sources.list.d/crosswalk.sources"
+FINGERABDRUCK = APT / "FINGERPRINT"
 ARCHS = ("amd64", "arm64")
 SYMBOLE = {"64x64": 64, "128x128": 128, "64x64@2": 128, "128x128@2": 256}
 SYMBOLNAME = f"crosswalk_{KENNUNG}.png"
@@ -80,18 +83,13 @@ def _bauen(skript: Path, ziel: Path) -> Path:
 
 @pytest.fixture(scope="module")
 def pakete(tmp_path_factory) -> dict[str, Path]:
-    if not BAU_QUELLE.is_file():
-        pytest.fail("packaging/apt-source/build.sh fehlt")
-    ziel = tmp_path_factory.mktemp("pakete")
-    return {"crosswalk": _bauen(BAU_PROGRAMM, ziel),
-            "crosswalk-apt-source": _bauen(BAU_QUELLE, ziel)}
+    return {"crosswalk": _bauen(BAU_PROGRAMM, tmp_path_factory.mktemp("pakete"))}
 
 
 @pytest.fixture(scope="module")
-def quelle_inhalt(pakete, tmp_path_factory) -> Path:
-    ziel = tmp_path_factory.mktemp("quelle-inhalt")
-    subprocess.run([_dpkg_deb(), "-R", str(pakete["crosswalk-apt-source"]),
-                    str(ziel)], check=True)
+def paket_inhalt(pakete, tmp_path_factory) -> Path:
+    ziel = tmp_path_factory.mktemp("paket-inhalt")
+    subprocess.run([_dpkg_deb(), "-R", str(pakete["crosswalk"]), str(ziel)], check=True)
     return ziel
 
 
@@ -150,39 +148,27 @@ def _katalog(repo: Path, arch: str = "amd64") -> str:
     ).decode("utf-8")
 
 
-# ========================================================= crosswalk-apt-source
-def test_apt_source_bau_und_name(pakete):
-    deb = pakete["crosswalk-apt-source"]
-    version = (QUELLE / "VERSION").read_text().strip()
-    assert re.fullmatch(r"[0-9][0-9.]*-[0-9]+", version), (
-        f"packaging/apt-source/VERSION „{version}“ – Form <Version>-<Revision>")
-    assert deb.name == f"crosswalk-apt-source_{version}_all.deb"
-    assert _feld(deb, "Package").endswith("-apt-source"), (
-        "Nur Pakete „*-apt-source“ dürfen Paketquellen eintragen")
-    assert _feld(deb, "Architecture") == "all"
-    assert _feld(deb, "Version") == version
-    assert "@users.noreply.github.com" in _feld(deb, "Maintainer")
-    assert len(_feld(deb, "Description").splitlines()) >= 2
+# ============================================== Ein Paket mit Paketquelle
+def test_ein_paket_traegt_die_quelle_ein(paket_inhalt):
+    for pfad in (QUELL_PFAD, SCHLUESSEL_PFAD):
+        p = paket_inhalt / pfad.lstrip("/")
+        assert p.is_file(), f"{pfad} fehlt im Paket crosswalk"
+        assert p.stat().st_mode & 0o777 == 0o644, f"{pfad}: Rechte"
+    im_apt = sorted("/" + p.relative_to(paket_inhalt).as_posix()
+                    for p in (paket_inhalt / "etc").rglob("*") if p.is_file())
+    assert im_apt == sorted([QUELL_PFAD, SCHLUESSEL_PFAD]), f"Unter /etc sonst nichts: {im_apt}"
 
 
-def test_apt_source_inhalt(quelle_inhalt):
-    dateien = sorted(str(p.relative_to(quelle_inhalt)) for p in quelle_inhalt.rglob("*")
-                     if p.is_file() and "DEBIAN" not in p.parts)
-    pflicht = {
-        QUELL_PFAD.lstrip("/"), SCHLUESSEL_PFAD.lstrip("/"),
-        "usr/share/doc/crosswalk-apt-source/copyright",
-        "usr/share/doc/crosswalk-apt-source/changelog.Debian.gz",
-    }
-    erlaubt = pflicht | {"usr/share/lintian/overrides/crosswalk-apt-source"}
-    assert pflicht <= set(dateien), f"Es fehlt: {sorted(pflicht - set(dateien))}"
-    assert set(dateien) <= erlaubt, f"Fremde Dateien: {sorted(set(dateien) - erlaubt)}"
-    conffiles = (quelle_inhalt / "DEBIAN" / "conffiles").read_text().split()
-    assert sorted(conffiles) == sorted([QUELL_PFAD, SCHLUESSEL_PFAD]), (
-        f"conffiles: {conffiles} – beide /etc-Dateien, sonst nichts")
+def test_quelle_bleibt_bis_purge(paket_inhalt):
+    """Beide Dateien sind conffiles: ``remove`` behält sie, ``purge``
+    entfernt sie."""
+    datei = paket_inhalt / "DEBIAN" / "conffiles"
+    assert datei.is_file(), "DEBIAN/conffiles fehlt"
+    assert sorted(datei.read_text().split()) == sorted([QUELL_PFAD, SCHLUESSEL_PFAD])
 
 
-def test_apt_source_eintrag(quelle_inhalt):
-    text = (quelle_inhalt / QUELL_PFAD.lstrip("/")).read_text(encoding="utf-8")
+def test_quell_eintrag(paket_inhalt):
+    text = (paket_inhalt / QUELL_PFAD.lstrip("/")).read_text(encoding="utf-8")
     f = _deb822(text)
     assert f.get("Types") == "deb"
     assert f.get("URIs") == URL, f"URIs {f.get('URIs')}"
@@ -190,6 +176,20 @@ def test_apt_source_eintrag(quelle_inhalt):
     assert f.get("Components") == "main"
     assert f.get("Signed-By") == SCHLUESSEL_PFAD, "Signed-By auf den mitgelieferten Schlüssel"
     assert sorted(f.get("Architectures", "").split()) == sorted(ARCHS)
+
+
+def test_kein_rest_vom_quellpaket(pakete):
+    """``crosswalk-apt-source`` ist weg – im Paket, im Bau, in der Doku.
+    Änderungsprotokolle und ``docs/historie/`` dürfen es nennen."""
+    assert not (WURZEL / "packaging" / "apt-source").exists(), (
+        "packaging/apt-source/ gehört entfernt")
+    for feld in ("Depends", "Recommends", "Suggests", "Conflicts", "Replaces", "Provides"):
+        assert "apt-source" not in _feld(pakete["crosswalk"], feld), f"{feld} nennt apt-source"
+    dateien = [WURZEL / "README.md", WURZEL / "docs" / "PAKETQUELLE.md", SKRIPT, BAU_PROGRAMM,
+               *(WURZEL / "packaging" / "deb" / "man").glob("*")]
+    reste = [str(p.relative_to(WURZEL)) for p in dateien
+             if re.search(r"crosswalk\\?-apt\\?-source", p.read_text(encoding="utf-8"))]
+    assert not reste, f"crosswalk-apt-source steht noch in: {reste}"
 
 
 def _pakete_im_armor(text: str) -> list[int]:
@@ -220,16 +220,16 @@ def _pakete_im_armor(text: str) -> list[int]:
     return typen
 
 
-def test_schluessel_nur_oeffentlich(quelle_inhalt):
-    quelle = QUELLE / "crosswalk-archive-keyring.asc"
+def test_schluessel_nur_oeffentlich(paket_inhalt):
+    quelle = VORLAGE / SCHLUESSEL_PFAD.lstrip("/")
     text = quelle.read_text(encoding="ascii")
     assert text.startswith("-----BEGIN PGP PUBLIC KEY BLOCK-----")
     assert "PRIVATE" not in text
     typen = _pakete_im_armor(text)
     assert 6 in typen, "Kein öffentlicher Schlüssel (Pakettyp 6)"
     assert not {5, 7} & set(typen), "GEHEIMER SCHLÜSSEL im Quelltext!"
-    assert (quelle_inhalt / SCHLUESSEL_PFAD.lstrip("/")).read_bytes() == quelle.read_bytes()
-    fpr = (QUELLE / "FINGERPRINT").read_text().strip()
+    assert (paket_inhalt / SCHLUESSEL_PFAD.lstrip("/")).read_bytes() == quelle.read_bytes()
+    fpr = FINGERABDRUCK.read_text().strip()
     assert re.fullmatch(r"[0-9A-F]{40}", fpr), "FINGERPRINT: 40 Hex-Zeichen, groß"
     gpg = shutil.which("gpg")
     if gpg:
@@ -239,12 +239,9 @@ def test_schluessel_nur_oeffentlich(quelle_inhalt):
         assert fprs and fprs[0] == fpr, f"FINGERPRINT passt nicht zum Schlüssel: {fprs[:1]}"
 
 
-def test_programm_traegt_keine_quelle_ein(pakete, tmp_path):
-    inhalt = subprocess.run([_dpkg_deb(), "-c", str(pakete["crosswalk"])],
-                            capture_output=True, text=True, check=True).stdout
-    assert "./etc/apt" not in inhalt, "crosswalk selbst trägt keine Paketquelle ein"
-    empfohlen = _feld(pakete["crosswalk"], "Recommends")
-    assert "crosswalk-apt-source" in empfohlen, "crosswalk empfiehlt crosswalk-apt-source"
+def test_schluessel_ist_der_bisherige():
+    """Der Umzug der Datei ändert den Schlüssel nicht."""
+    assert FINGERABDRUCK.read_text().strip() == "DE11A553A9293C3B8166C8D116D7FFCAA2150334"
 
 
 # =============================================================== Paketquelle
@@ -289,7 +286,7 @@ def test_packages(repo, pakete):
         text = (_dists(repo) / f"main/binary-{arch}/Packages").read_text(encoding="utf-8")
         eintraege = [_deb822(b) for b in text.strip().split("\n\n")]
         namen = sorted(e["Package"] for e in eintraege)
-        assert namen == ["crosswalk", "crosswalk-apt-source"], f"{arch}: {namen}"
+        assert namen == ["crosswalk"], f"{arch}: {namen}"
         for e in eintraege:
             deb = repo / e["Filename"]
             daten = deb.read_bytes()
@@ -378,7 +375,7 @@ def test_skript_ohne_passwort():
 def test_keine_privaten_angaben():
     from test_abnahme_veroeffentlichung import _treffer
     muster = re.compile(r"172\.30\.|192\.168\.|/home/[a-z]|/mnt/", re.IGNORECASE)
-    for ordner in (APT, QUELLE):
+    for ordner in (APT, VORLAGE / "etc"):
         for p in ordner.rglob("*"):
             if p.is_file() and p.suffix != ".asc":
                 text = p.read_text(encoding="utf-8")
@@ -443,7 +440,7 @@ def test_signiert_und_apt_liest_alles(pakete, tmp_path):
         (wurzel / unter).mkdir(parents=True)
     (wurzel / "var/lib/dpkg/status").touch()
     (wurzel / "etc/apt/sources.list").touch()
-    quelle = (QUELLE / "crosswalk.sources").read_text(encoding="utf-8")
+    quelle = (VORLAGE / QUELL_PFAD.lstrip("/")).read_text(encoding="utf-8")
     quelle = quelle.replace(URL, f"file://{repo}").replace(SCHLUESSEL_PFAD, str(schluessel))
     (wurzel / "etc/apt/sources.list.d/crosswalk.sources").write_text(quelle)
     (wurzel / "etc/apt/apt.conf.d/50appstream").write_text(APPSTREAM_APT)
@@ -468,11 +465,10 @@ def test_signiert_und_apt_liest_alles(pakete, tmp_path):
     assert any(n.endswith("dep11_Components-amd64.yml.gz") for n in listen), (
         f"apt hat den Katalog nicht geladen: {listen}")
     assert any("icons-64x64" in n for n in listen), f"apt hat die Symbole nicht geladen: {listen}"
-    r = subprocess.run(["apt-cache", "policy", "crosswalk", "crosswalk-apt-source"],
+    r = subprocess.run(["apt-cache", "policy", "crosswalk"],
                        env=aenv, capture_output=True, text=True)
     kandidaten = re.findall(r"Candidate: (\S+)", r.stdout)
-    assert kandidaten == [f"{crosswalk.__version__}-1",
-                          (QUELLE / "VERSION").read_text().strip()], r.stdout
+    assert kandidaten == [f"{crosswalk.__version__}-1"], r.stdout
 
 
 # ==================================================================== Doku
@@ -480,13 +476,12 @@ def test_ablauf_fuer_stefan():
     p = WURZEL / "docs" / "PAKETQUELLE.md"
     assert p.is_file(), "docs/PAKETQUELLE.md fehlt (Ablauf: Schlüssel, Bauen, Signieren, Hochladen)"
     text = p.read_text(encoding="utf-8")
-    for begriff in ("paketquelle.py", "--schluessel", "crosswalk-apt-source", URL,
+    for begriff in ("paketquelle.py", "--schluessel", URL,
                     "Content-Encoding", "gpg --armor --export"):
         assert begriff in text, f"docs/PAKETQUELLE.md erwähnt „{begriff}“ nicht"
 
 
 def test_readme_paketquelle():
     text = (WURZEL / "README.md").read_text(encoding="utf-8")
-    assert "apt purge crosswalk-apt-source" in text, (
+    assert re.search(r"apt purge crosswalk\s*$", text, re.MULTILINE), (
         "README: wie man die Paketquelle samt Schlüssel wieder entfernt")
-    assert "-apt-source" in text.split("## Installation", 1)[1].split("\n## ", 1)[0]

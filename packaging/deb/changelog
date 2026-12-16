@@ -1,3 +1,22 @@
+crosswalk (1.0.8-1) unstable; urgency=medium
+
+  * One package: crosswalk now installs the repository entry
+    (/etc/apt/sources.list.d/crosswalk.sources) and the public key
+    (/etc/apt/keyrings/crosswalk.asc) itself; both are conffiles, so
+    remove keeps them and purge removes them. crosswalk-apt-source is
+    gone. Exactly one justified lintian override
+    (package-installs-apt-sources); the rule targets packages in the
+    Debian archive.
+  * Autostart from first setup: finishing the setup wizard and every
+    start from the package set up the autostart entry exactly once
+    (marker in the state database). After a package installation the
+    backup now really runs after the next login; a disabled autostart
+    stays disabled.
+  * autostart.enable()/disable() return a boolean – the settings switch
+    no longer reports a false failure.
+
+ -- Stefan Fehr <4680256+raidieschen@users.noreply.github.com>  Wed, 16 Dec 2026 12:00:00 +0100
+
 crosswalk (1.0.7-1) unstable; urgency=medium
 
   * Own APT repository at https://crosswalk.f43.de/apt: the new

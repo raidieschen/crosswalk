@@ -10,7 +10,7 @@ eingebunden hast. Kein Konto, keine Cloud, kein Herstellerzwang: Der
 Sicherungsordner ist ein ganz normaler Ordner, den du auch ohne
 Crosswalk mit jedem Dateimanager lesen kannst.
 
-Aktueller Stand: **1.0.7** – stabile Version. Crosswalk
+Aktueller Stand: **1.0.8** – stabile Version. Crosswalk
 sichert deine Auswahl fortlaufend aufs Netzlaufwerk, behält ältere
 Stände und einen Papierkorb vor und holt einzelne Dateien und Ordner
 im Reiter „Wiederherstellung" zurück. Was noch fehlt, steht unter
@@ -76,53 +76,42 @@ z. B.: „Gesichert werden: 9 Ordner und 4 Programmdaten-Bausteine."
 
 ### Als Paket (empfohlen)
 
-Crosswalk kommt aus der eigenen Paketquelle: Einmal eingerichtet,
-bekommst du neue Versionen wie bei jedem anderen Programm über die
-Aktualisierungen des Software-Stores.
+Ein Paket, ein Doppelklick – danach kommen neue Versionen mit den
+normalen Aktualisierungen des Software-Stores von selbst.
 
-1. Die Datei **`crosswalk-apt-source_1.0-1_all.deb`** herunterladen
-   und per Doppelklick öffnen – der Software-Store zeigt das Paket
-   an, auf **„Installieren"** klicken. Das Paket trägt genau zwei
-   Dinge ein: die Paketquelle und ihren öffentlichen Schlüssel.
-2. Den Software-Store einmal **aktualisieren** (bei den
-   Aktualisierungen nachsehen oder den Store neu starten) – danach
-   findest du **Crosswalk** dort und installierst es mit einem
-   Klick.
-3. **Abmelden und wieder anmelden** – danach läuft Crosswalk
-   automatisch. Du erkennst es am Symbol im Benachrichtigungsfeld
-   (Tray) oben rechts.
+1. Die Datei **`crosswalk_1.0.8-1_all.deb`** herunterladen und per
+   Doppelklick öffnen – der Software-Store zeigt das Paket an, auf
+   **„Installieren"** klicken. Das Paket richtet alles ein: Programm,
+   Starter, Menüeintrag, Symbol, die Systemgrenze für die
+   Echtzeit-Überwachung – und die eigene Paketquelle samt öffentlichem
+   Schlüssel, damit der Store Crosswalk anzeigen, aktualisieren und
+   sauber deinstallieren kann. Es gilt für alle Benutzerkonten des
+   Rechners.
+2. **Crosswalk im Anwendungsmenü starten** – der Assistent führt dich
+   durch die Einrichtung (bis **„Fertig"**).
 
-Das Paket richtet alles ein: Programm, Starter, Menüeintrag, Symbol
-und die Systemgrenze für die Echtzeit-Überwachung. Es gilt für alle
-Benutzerkonten des Rechners.
+Danach startet Crosswalk **bei jeder Anmeldung** von selbst (im
+Benachrichtigungsfeld oben rechts sichtbar; abschaltbar in den
+Einstellungen), und Aktualisierungen kommen mit den normalen
+Aktualisierungen des Systems.
 
-> **Die Warnung des Software-Stores:** Nur die eine Paketdatei aus
-> Schritt 1 warnt der Store, weil sie nicht aus einer bereits
-> eingerichteten Paketquelle kommt. Prüfe sie vorher:
-> `sha256sum crosswalk-apt-source_1.0-1_all.deb` im Terminal
-> aufrufen und die Zahl mit der Prüfsumme auf der Download-Seite
-> vergleichen. Stimmt sie, kannst du die Warnung bestätigen; stimmt
-> sie nicht, die Datei nicht installieren. Crosswalk selbst kommt
-> danach aus der signierten Paketquelle – ohne Warnung.
-
-> **Warum zwei Pakete?** Eine Debian-Regel erlaubt nur Paketen, die
-> auf „-apt-source" enden, eine Paketquelle einzutragen. Darum bringt
-> `crosswalk-apt-source` Quelle und Schlüssel mit, und das Programm
-> `crosswalk` empfiehlt es. Wer die Paketquelle nicht will, lädt
-> stattdessen `crosswalk_1.0.7-1_all.deb` herunter und öffnet sie per
-> Doppelklick – dann allerdings ohne Aktualisierungen über den Store,
-> und der Store kann das so installierte Paket nicht wieder
-> entfernen.
+> **Die Warnung des Software-Stores:** Der Store warnt einmal, weil
+> die Paketdatei nicht aus einer bereits eingerichteten Paketquelle
+> kommt. Prüfe sie vorher: `sha256sum crosswalk_1.0.8-1_all.deb` im
+> Terminal aufrufen und die Zahl mit der Prüfsumme auf der
+> Download-Seite vergleichen. Stimmt sie, kannst du die Warnung
+> bestätigen; stimmt sie nicht, die Datei nicht installieren.
 
 > **Umstieg von einer früheren Installation aus dem Quelltext:**
 > Wer Crosswalk bisher mit `install.sh` eingerichtet hat, entfernt das
 > vorher einmal mit `bash uninstall.sh` (Einstellungen und Sicherungen
 > bleiben erhalten) und installiert danach das Paket. `install.sh`
-> verweigert sich neben einem installierten Paket.
+> verweigert sich neben einem installierten Paket. Den Autostart holt
+> das Paket beim ersten Start nach.
 
 ### Aus dem Quelltext
 
-1. Das Quellcode-Paket `Crosswalk-Quellcode-1.0.7.zip` entpacken,
+1. Das Quellcode-Paket `Crosswalk-Quellcode-1.0.8.zip` entpacken,
    z. B. nach `~/Crosswalk`.
 2. Terminal im entpackten Ordner öffnen und ausführen:
 
@@ -372,7 +361,7 @@ Aktualisierungen weiter an, falls du Crosswalk später erneut
 installierst. Wer beides ebenfalls entfernen will:
 
 ```bash
-sudo apt purge crosswalk-apt-source
+sudo apt purge crosswalk
 ```
 
 **Installation aus dem Quelltext:**
@@ -381,10 +370,12 @@ sudo apt purge crosswalk-apt-source
 bash uninstall.sh
 ```
 
-Beide Wege entfernen Programm, Starter und Autostart. Einstellungen
-und Protokolle bleiben erhalten. **Deine Daten im
-Sicherungsordner – inklusive älterer Stände und Papierkorb – werden
-nie angefasst.**
+`uninstall.sh` entfernt Programm, Starter und Autostart-Eintrag. Das
+Paket entfernt Programm und Starter; der Autostart-Eintrag bleibt
+liegen, ist aber dank seiner `TryExec`-Zeile wirkungslos – ohne
+installiertes Programm startet er nichts. Einstellungen und Protokolle
+bleiben erhalten. **Deine Daten im Sicherungsordner – inklusive älterer
+Stände und Papierkorb – werden nie angefasst.**
 
 ## Für Entwickler: Quellcode & Tests
 

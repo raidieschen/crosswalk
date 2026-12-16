@@ -1,0 +1,2 @@
+# Paket eines Drittanbieters mit eigener Paketquelle: Die Regel gilt für Pakete im Debian-Archiv.
+crosswalk: package-installs-apt-sources [etc/apt/sources.list.d/crosswalk.sources]

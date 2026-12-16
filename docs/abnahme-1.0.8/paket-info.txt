@@ -1,0 +1,28 @@
+== sha256 ==
+6fd0211f0113fcb56ffe2116c1fd1681acb6f11e892a7107905f2b6eca6a15d4  /tmp/pkg-108/crosswalk_1.0.8-1_all.deb
+
+== dpkg-deb -I crosswalk ==
+ new Debian package, version 2.0.
+ size 925284 bytes: control archive=2864 bytes.
+      74 bytes,     2 lines      conffiles            
+     701 bytes,    14 lines      control              
+    4913 bytes,    62 lines      md5sums              
+     464 bytes,    16 lines   *  postinst             #!/bin/sh
+ Package: crosswalk
+ Version: 1.0.8-1
+ Architecture: all
+ Maintainer: Stefan Fehr <4680256+raidieschen@users.noreply.github.com>
+ Section: utils
+ Priority: optional
+ Homepage: https://crosswalk.f43.de
+ Depends: python3 (>= 3.12), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, gir1.2-ayatanaappindicator3-0.1, adwaita-icon-theme, python3-watchdog, dconf-cli
+ Recommends: pkexec
+ Description: Real-time backup of your home folder to a NAS
+  Crosswalk watches your home folder and copies new and changed files to
+  your network storage (NAS) right away. Older versions of files and a
+  recycle bin protect you against mistakes. Made for families with a
+  Synology NAS: set up once, then it runs quietly in the background.
+
+== DEBIAN/conffiles ==
+/etc/apt/sources.list.d/crosswalk.sources
+/etc/apt/keyrings/crosswalk.asc

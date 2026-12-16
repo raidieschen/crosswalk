@@ -1,0 +1,29 @@
+--- /tmp/tree-n1/packaging/apt/paketquelle.py	2026-12-11 16:50:30.000000000 +0800
++++ /mnt/agents/output/Crosswalk/packaging/apt/paketquelle.py	2026-12-16 01:02:46.000000000 +0800
+@@ -210,6 +210,10 @@
+             kategorien = [t for t in zeile.partition("=")[2].split(";") if t]
+ 
+     z: list[str] = []
++    # Führender Dokumentanfang: Ohne „---" erkennt AppStream die Datei
++    # nicht als DEP-11-Katalog („No origin found") und entpackt das
++    # Symbolarchiv nie – der Store zeigt dann kein Symbol.
++    z.append("---")
+     z.append("File: DEP-11")
+     z.append("Version: '0.16'")
+     z.append("Origin: crosswalk")
+@@ -246,10 +250,14 @@
+     for breite, dichte in ((64, 1), (128, 1), (64, 2), (128, 2)):
+         z.append(f"    - name: {SYMBOLNAME}")
+         z.append(f"      width: {breite}")
++        # Ohne height verwirft appstreamcli das Symbol beim Laden.
++        z.append(f"      height: {breite}")
+         if dichte != 1:
+             z.append(f"      scale: {dichte}")
++    # Schema als Schlüssel, leere Map als Wert (DEP-11) – „type:" würde
++    # als Schema „type" gelesen und die Altersfreigabe wäre unbekannt.
+     z.append("ContentRating:")
+-    z.append(f"  type: {_plain(bewertung)}")
++    z.append(f"  {bewertung}: {{}}")
+     z.append("Releases:")
+     for version, datum in staende:
+         z.append(f"  - version: '{version}'")

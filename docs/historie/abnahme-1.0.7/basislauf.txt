@@ -1,0 +1,98 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+..........................sss...................ss....FFFFssF........... [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+........................................................................ [ 70%]
+........................................................................ [ 80%]
+........................................................................ [ 90%]
+.....................................................................    [100%]
+=================================== FAILURES ===================================
+________________ test_katalog_beginnt_mit_dokumentanfang[amd64] ________________
+
+repo = PosixPath('/tmp/pytest-of-kimi/pytest-0/repo1'), arch = 'amd64'
+
+    @pytest.mark.parametrize("arch", ARCHS)
+    def test_katalog_beginnt_mit_dokumentanfang(repo, arch):
+        """Ohne ``---`` in Zeile 1 findet AppStream ``Origin`` nicht."""
+        zeilen = _katalog(repo, arch).splitlines()
+>       assert zeilen[0] == "---", f"Erste Zeile ist „{zeilen[0]}“, erwartet „---“"
+E       AssertionError: Erste Zeile ist „File: DEP-11“, erwartet „---“
+E       assert 'File: DEP-11' == '---'
+E         
+E         - ---
+E         + File: DEP-11
+
+acceptance/test_abnahme_paketquelle_symbole.py:51: AssertionError
+________________ test_katalog_beginnt_mit_dokumentanfang[arm64] ________________
+
+repo = PosixPath('/tmp/pytest-of-kimi/pytest-0/repo1'), arch = 'arm64'
+
+    @pytest.mark.parametrize("arch", ARCHS)
+    def test_katalog_beginnt_mit_dokumentanfang(repo, arch):
+        """Ohne ``---`` in Zeile 1 findet AppStream ``Origin`` nicht."""
+        zeilen = _katalog(repo, arch).splitlines()
+>       assert zeilen[0] == "---", f"Erste Zeile ist „{zeilen[0]}“, erwartet „---“"
+E       AssertionError: Erste Zeile ist „File: DEP-11“, erwartet „---“
+E       assert 'File: DEP-11' == '---'
+E         
+E         - ---
+E         + File: DEP-11
+
+acceptance/test_abnahme_paketquelle_symbole.py:51: AssertionError
+______________________ test_symbole_mit_breite_und_hoehe _______________________
+
+repo = PosixPath('/tmp/pytest-of-kimi/pytest-0/repo1')
+
+    def test_symbole_mit_breite_und_hoehe(repo):
+        block = re.search(r"^  cached:\n((?:    .*\n)+)", _katalog(repo), re.MULTILINE)
+        assert block, "Abschnitt Icon/cached fehlt"
+        eintraege = [e for e in re.split(r"^    - ", block.group(1), flags=re.MULTILINE) if e]
+        assert len(eintraege) == 4
+        gefunden = set()
+        for e in eintraege:
+            f = dict(re.findall(r"^\s*(\w+): (\S+)\s*$", e, re.MULTILINE))
+            assert f.get("name") == SYMBOLNAME
+>           assert f.get("height") == f.get("width"), f"height fehlt oder ≠ width: {f}"
+E           AssertionError: height fehlt oder ≠ width: {'name': 'crosswalk_de.f43.Crosswalk.png', 'width': '64'}
+E           assert None == '64'
+E            +  where None = <built-in method get of dict object at 0x7f43b4a5aec0>('height')
+E            +    where <built-in method get of dict object at 0x7f43b4a5aec0> = {'name': 'crosswalk_de.f43.Crosswalk.png', 'width': '64'}.get
+E            +  and   '64' = <built-in method get of dict object at 0x7f43b4a5aec0>('width')
+E            +    where <built-in method get of dict object at 0x7f43b4a5aec0> = {'name': 'crosswalk_de.f43.Crosswalk.png', 'width': '64'}.get
+
+acceptance/test_abnahme_paketquelle_symbole.py:68: AssertionError
+________________________ test_altersfreigabe_nach_dep11 ________________________
+
+repo = PosixPath('/tmp/pytest-of-kimi/pytest-0/repo1')
+
+    def test_altersfreigabe_nach_dep11(repo):
+        block = re.search(r"^ContentRating:\n((?:  .*\n)+)", _katalog(repo), re.MULTILINE)
+>       assert block and block.group(1).strip() == "oars-1.1: {}", (
+            f"ContentRating: {block.group(1).strip() if block else 'fehlt'} – "
+            "erwartet „oars-1.1: {}“")
+E       AssertionError: ContentRating: type: oars-1.1 – erwartet „oars-1.1: {}“
+E       assert (<re.Match object; span=(1417, 1449), match='ContentRating:\n  type: oars-1.1\n'> and 'type: oars-1.1' == 'oars-1.1: {}'
+E         
+E         - oars-1.1: {}
+E         + type: oars-1.1)
+
+acceptance/test_abnahme_paketquelle_symbole.py:75: AssertionError
+____________________________ test_doku_nennt_fallen ____________________________
+
+    def test_doku_nennt_fallen():
+        text = " ".join((WURZEL / "docs" / "PAKETQUELLE.md").read_text(encoding="utf-8").split())
+>       assert "/var/lib/swcatalog/icons/crosswalk/64x64/" in text, (
+            "PAKETQUELLE.md: Gegenprobe, ob das Symbol auf dem Rechner angekommen ist")
+E       AssertionError: PAKETQUELLE.md: Gegenprobe, ob das Symbol auf dem Rechner angekommen ist
+E       assert '/var/lib/swcatalog/icons/crosswalk/64x64/' in '# Paketquelle pflegen (nur Stefan) Die eigene Paketquelle unter `https://crosswalk.f43.de/apt` liefert Crosswalk-Aktu...tfernt Quell-Eintrag und Schlüssel; das Programm selbst geht über den Software-Store oder `sudo apt remove crosswalk`.'
+
+acceptance/test_abnahme_paketquelle_symbole.py:137: AssertionError
+=========================== short test summary info ============================
+FAILED acceptance/test_abnahme_paketquelle_symbole.py::test_katalog_beginnt_mit_dokumentanfang[amd64]
+FAILED acceptance/test_abnahme_paketquelle_symbole.py::test_katalog_beginnt_mit_dokumentanfang[arm64]
+FAILED acceptance/test_abnahme_paketquelle_symbole.py::test_symbole_mit_breite_und_hoehe
+FAILED acceptance/test_abnahme_paketquelle_symbole.py::test_altersfreigabe_nach_dep11
+FAILED acceptance/test_abnahme_paketquelle_symbole.py::test_doku_nennt_fallen
+5 failed, 705 passed, 9 skipped in 692.69s (0:11:32)

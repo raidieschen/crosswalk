@@ -1,0 +1,5 @@
+Schalter-Nachweis (xvfb, temporäres HOME, echte Einstellungsseite):
+
+EIN:  Eintrag vorhanden: True  | Toasts: 0
+AUS:  Eintrag vorhanden: False | Toasts: 0
+OK: Schalter ein/aus ohne Fehlermeldung, Eintrag folgt dem Schalter.

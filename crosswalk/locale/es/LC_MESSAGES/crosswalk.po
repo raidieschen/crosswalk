@@ -2210,3 +2210,12 @@ msgstr ""
 "comprueba normalmente que la unidad de red esté realmente conectada. "
 "Crosswalk determina el dato necesario por sí mismo al pulsar «Listo»; se "
 "puede cambiar más tarde en los ajustes, en «Avanzado»."
+
+msgid "Autostart eingerichtet – Crosswalk startet ab jetzt bei jeder Anmeldung."
+msgstr "Inicio automático configurado – Crosswalk ahora se inicia en cada inicio de sesión."
+
+msgid "Autostart konnte nicht eingerichtet werden: %s"
+msgstr "No se pudo configurar el inicio automático: %s"
+
+msgid "Autostart konnte nicht entfernt werden: %s"
+msgstr "No se pudo eliminar la entrada de inicio automático: %s"

@@ -21,6 +21,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+from . import autostart
+
 
 @dataclass(frozen=True)
 class Bestand:
@@ -180,5 +182,9 @@ class Einrichtung:
         # Zeitpunkt der Einrichtung – steuert u. a. den entschärften
         # Notbremse-Dialog in den ersten 24 Stunden (K1.3).
         self.engine.state_db.stat_set("setup_ts", str(time.time()))
+        # Autostart genau einmal einrichten (1.0.8): Nach einer Paket-
+        # Installation legt sonst niemand den Eintrag an und es läuft
+        # nach dem nächsten Neustart keine Sicherung.
+        autostart.einmal_einrichten(self.engine)
         self.engine.set_paused(False)
         self.engine.reload_config()

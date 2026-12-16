@@ -25,9 +25,8 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Gtk
 
 from ..i18n import _
-from .. import APP_NAME, __version__, aktualisierung
+from .. import APP_NAME, __version__, aktualisierung, autostart
 from ..anzeige import problemdateien_text
-from ..autostart import laeuft_aus_paket
 from ..engine import EngineState, SyncEngine
 from .pages import STATE_COLORS
 from .window import CrosswalkWindow
@@ -73,9 +72,12 @@ class CrosswalkApp(Adw.Application):
         self._register_actions()
         # 1.0.7: Nur aus dem Paket heraus auf Updates prüfen – Quelltext-
         # und Heimordner-Installationen starten wir nicht selbst neu.
-        if laeuft_aus_paket():
+        if autostart.laeuft_aus_paket():
             GLib.timeout_add_seconds(
                 aktualisierung.PRUEF_TAKT, self._update_pruefen)
+            # 1.0.8: Autostart nachholen – etwa beim Umstieg von
+            # install.sh (Einrichtung vorhanden, Eintrag fehlt).
+            autostart.einmal_einrichten(self.engine)
         # Theme-Wechsel des Systems folgt automatisch (StyleManager).
 
     def _update_pruefen(self) -> bool:

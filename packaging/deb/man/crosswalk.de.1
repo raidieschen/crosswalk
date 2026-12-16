@@ -1,5 +1,5 @@
 .\" Handbuchseite Crosswalk(1) – Deutsch.
-.TH CROSSWALK 1 "2026-12-11" "Crosswalk 1.0.7" "Crosswalk Handbuch"
+.TH CROSSWALK 1 "2026-12-16" "Crosswalk 1.0.8" "Crosswalk Handbuch"
 .SH BEZEICHNUNG
 crosswalk \- sichert deinen persönlichen Ordner in Echtzeit auf ein NAS
 .SH ÜBERSICHT
@@ -54,7 +54,8 @@ Programmdaten: \fBcrosswalk.log\fR (das Protokoll aus der Anwendung),
 (Startfehler des Paket-Starters).
 .TP
 .I ~/.config/autostart/de.f43.Crosswalk.desktop
-Der Autostart-Eintrag, angelegt über die Einstellungen.
+Der Autostart-Eintrag, angelegt beim Abschluss der Einrichtung (seit
+1.0.8) oder über die Einstellungen.
 .TP
 .I /usr/lib/sysctl.d/60-crosswalk-inotify.conf
 Empfohlene Systemgrenzen für die Dateiüberwachung, wirksam ab dem
@@ -63,10 +64,10 @@ Vorrang.
 .TP
 .I /etc/apt/sources.list.d/crosswalk.sources
 Die Crosswalk-Paketquelle samt öffentlichem Schlüssel
-(\fI/etc/apt/keyrings/crosswalk.asc\fR), eingerichtet vom Paket
-\fBcrosswalk\-apt\-source\fR. Mit der Paketquelle zeigt der
-Software-Store Crosswalk an, liefert Aktualisierungen und kann das
-Paket auch wieder entfernen.
+(\fI/etc/apt/keyrings/crosswalk.asc\fR), eingerichtet von diesem
+Paket selbst. Mit der Paketquelle zeigt der Software-Store Crosswalk
+an, liefert Aktualisierungen und kann das Paket auch wieder
+entfernen.
 .TP
 .I <Sicherungsordner>/.crosswalk/
 Im Sicherungsordner: ältere Fassungen der Dateien und der Papierkorb.
@@ -77,8 +78,7 @@ Einstellungen und vor allem dein Sicherungsordner mit den älteren
 Fassungen und dem Papierkorb bleiben immer erhalten.
 .PP
 Beim Entfernen von crosswalk bleibt auch die Paketquelle erhalten;
-\fBsudo apt purge crosswalk\-apt\-source\fR entfernt sie samt
-Schlüssel.
+\fBsudo apt purge crosswalk\fR entfernt sie samt Schlüssel.
 .PP
 Aktualisierungen kommen mit den normalen Systemaktualisierungen.
 Danach startet sich ein laufendes Crosswalk innerhalb einer Minute

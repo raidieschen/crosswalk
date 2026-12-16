@@ -16,9 +16,11 @@ Keine automatische Ablösung einer Benutzer-Installation (Entscheidung
 Stefan, 01.12.2026): Wer mit ``install.sh`` installiert hat, entfernt das
 vorher mit ``uninstall.sh``. ``install.sh`` verweigert sich neben dem Paket.
 
-1.0.7 (Prüfer): README nennt zur Erstinstallation die Paketdatei
-``crosswalk-apt-source_…_all.deb`` (test_readme_beschreibt_das_paket);
-``usr/lib/crosswalk/VERSION`` ist im Programmordner erlaubt
+1.0.8 (Prüfer): Ein Paket statt zwei – README nennt wieder die Paketdatei
+von crosswalk selbst; Quell-Eintrag, Schlüssel und lintian-Ausnahme sind
+erlaubte Paketdateien (Einzelheiten in test_abnahme_paketquelle).
+
+1.0.7 (Prüfer): ``usr/lib/crosswalk/VERSION`` ist im Programmordner erlaubt
 (test_programmordner_entspricht_der_quelle, siehe test_abnahme_neustart).
 
 1.0.5 (Prüfer): Handbuchseiten als erlaubte Paketdateien ergänzt; die
@@ -66,6 +68,10 @@ ERLAUBTE_WURZELN = (
     # 1.0.5: Handbuchseiten (test_abnahme_paketpflege)
     "usr/share/man/man1/crosswalk.1.gz",
     "usr/share/man/de/man1/crosswalk.1.gz",
+    # 1.0.8: eigene Paketquelle im selben Paket (test_abnahme_paketquelle)
+    "etc/apt/sources.list.d/crosswalk.sources",
+    "etc/apt/keyrings/crosswalk.asc",
+    "usr/share/lintian/overrides/crosswalk",
 )
 
 
@@ -423,9 +429,10 @@ def test_install_sh_verweigert_neben_dem_paket(umgebung):
 def test_readme_beschreibt_das_paket():
     text = (WURZEL / "README.md").read_text(encoding="utf-8")
     abschnitt = text.split("## Installation", 1)[1].split("\n## ", 1)[0]
-    # 1.0.7 (Prüfer): Erstinstallation über das Paket der Paketquelle.
-    assert re.search(r"crosswalk-apt-source_[0-9][^ `]*_all\.deb", abschnitt), (
-        "README/Installation nennt die Paketdatei crosswalk-apt-source nicht")
+    # 1.0.8 (Prüfer): ein Paket, ein Download.
+    datei = f"crosswalk_{crosswalk.__version__}-{REVISION}_all.deb"
+    assert datei in abschnitt, f"README/Installation nennt {datei} nicht"
+    assert f"sha256sum {datei}" in abschnitt, "README: Prüfsumme genau dieser Datei"
     assert re.search(r"(?<!un)install\.sh", abschnitt), "Installation aus dem Quelltext bleibt beschrieben"
     assert "uninstall.sh" in abschnitt, (
         "Wer mit install.sh installiert hat, entfernt das vor dem Paket mit uninstall.sh")
